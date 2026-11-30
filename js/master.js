@@ -13,7 +13,8 @@
   if (!document.head || !document.createElement) return;
 
   var BASE = "https://morpheus-eko.github.io/Capital-Wastelands/";
-  var VERSION = "0.9.0";
+  var VERSION = "0.10.0";
+  window.CW_VERSION = VERSION;
   var IS_INDEX = /^(?:\/|\/index(?:\.forum)?|\/forum)$/i.test(location.pathname);
   var IS_FORUM = /^\/f\d+(?:p\d+)?(?:-|\/|$)/i.test(location.pathname);
   var IS_TOPIC = /^\/t\d+(?:p\d+)?(?:-|\/|$)/i.test(location.pathname);
@@ -59,6 +60,16 @@
       else document.addEventListener("DOMContentLoaded", resolve, { once: true });
     });
   }
+  function optionalCSS(path) {
+    return css(path).catch(function (error) {
+      log("El estilo opcional no pudo cargarse: " + path, error);
+    });
+  }
+  function optionalJS(path) {
+    return js(path).catch(function (error) {
+      log("El módulo opcional no pudo cargarse: " + path, error);
+    });
+  }
   function markStylesPreloaded() {
     // The migrated legacy runtime looks for this marker to skip the old
     // /h2-estilos-1 CSS fetch. Actual CSS is already served from GitHub.
@@ -92,8 +103,8 @@
     .then(function () { return (IS_MEMBERS || IS_PROFILE) ? css("css/personnel.css") : Promise.resolve(); })
     .then(function () { return (IS_PRIVMSG || IS_POSTING) ? css("css/dispatch.css") : Promise.resolve(); })
     .then(function () { return css("css/navigation-terminal.css"); })
-    .then(function () { return css("css/settlement-hub.css"); })
-    .then(function () { return css("css/global-hotkeys.css"); })
+    .then(function () { return optionalCSS("css/settlement-hub.css"); })
+    .then(function () { return optionalCSS("css/global-hotkeys.css"); })
     .then(function () {
       markStylesPreloaded();
       document.documentElement.classList.add("cw-assets-loaded");
@@ -102,20 +113,30 @@
     .then(function () {
       return whenDOM().then(function () {
         document.body.classList.add("cw-v2");
-        return js("js/modules/recent-topics.js");
+        return optionalJS("js/modules/recent-topics.js");
       });
     })
     .then(function () { return js("js/modules/enhancements.js"); })
     .then(function () { return js("js/modules/navigation-terminal.js"); })
-    .then(function () { return js("js/modules/global-hotkeys.js"); })
-    .then(function () { return js("js/modules/settlement-hub.js"); })
-    .then(function () { return IS_INDEX ? js("js/modules/activity-feed.js") : Promise.resolve(); })
+    .then(function () { return optionalJS("js/modules/global-hotkeys.js"); })
+    .then(function () { return optionalJS("js/modules/settlement-hub.js"); })
+    .then(function () { return IS_INDEX ? optionalJS("js/modules/activity-feed.js") : Promise.resolve(); })
     .then(function () { return IS_FORUM ? js("js/modules/viewforum.js") : Promise.resolve(); })
     .then(function () { return IS_TOPIC ? js("js/modules/viewtopic.js") : Promise.resolve(); })
     .then(function () { return (IS_MEMBERS || IS_PROFILE) ? js("js/modules/personnel.js") : Promise.resolve(); })
     .then(function () { return (IS_PRIVMSG || IS_POSTING) ? js("js/modules/dispatch.js") : Promise.resolve(); })
     .then(function () {
       document.dispatchEvent(new CustomEvent("cw:modules-loaded", { detail: { version: VERSION } }));
+      if (DEBUG) {
+        var badge = document.getElementById("cw-debug-build");
+        if (!badge) {
+          badge = document.createElement("div");
+          badge.id = "cw-debug-build";
+          badge.style.cssText = "position:fixed;left:9px;bottom:9px;z-index:2147483640;background:#14271d;color:#d2e8b3;border:1px solid #9fbd84;padding:9px 12px;font:700 11px monospace;box-shadow:0 5px 17px #0009";
+          document.body.appendChild(badge);
+        }
+        badge.textContent = "Capital Wastelands v" + VERSION + " · módulos cargados";
+      }
       log("Skin cargada correctamente");
     })
     .catch(showError);
