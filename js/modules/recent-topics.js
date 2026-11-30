@@ -4,7 +4,7 @@
  */
 (function () {
   "use strict";
-  var LIMIT = 10;
+  var LIMIT = 16;
   var host = document.querySelector("[data-cw-latest-side]");
   if (!host) return;
 
@@ -79,10 +79,10 @@
       }
       host.appendChild(li);
     });
-    var caption = parent.querySelector(".cw-latest-note");
+    var caption = parent.querySelector(".cw-latest-source");
     if (!caption) {
       caption = document.createElement("p");
-      caption.className = "cw-latest-note";
+      caption.className = "cw-latest-source cw-latest-note";
       parent.appendChild(caption);
     }
     caption.textContent = note;
