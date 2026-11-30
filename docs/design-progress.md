@@ -58,3 +58,14 @@ El proyecto toma el lenguaje técnico y visual del retrofuturismo y el Yermo Cap
 - `js/master.js`: v0.4.0 y carga específica en rutas de tema, incluidas URLs paginadas `/t123p15-`.
 - Instrucciones de instalación/reversión: `docs/install-viewtopic.md`.
 - **Pendiente:** validar el funcionamiento en Foroactivo de votos, moderación, multicita y SCEditor antes de considerarlo finalizado.
+
+## Fase 4: directorio de supervivientes y perfil RPG (v0.5)
+
+- `templates/modernbb/memberlist_body.tpl` mantiene búsqueda, ordenación, grupos, enlaces y paginación nativos de ModernBB; presenta los miembros en fichas ornamentadas.
+- `templates/modernbb/profile_view_body.tpl` preserva los bloques nativos del perfil y el script AJAX original de edición, incorporando cabecera documental, SPECIAL, equipamiento, mochila y medallero.
+- `css/personnel.css`, `js/modules/personnel.js`: identidad industrial, diseño responsive, filtro local por nombre/grupo/intereses y accesibilidad del modal de inventario.
+- `assets/ui/personnel-badge.svg`, `equipment-slot.svg`, `personnel-divider.svg`: tres assets originales.
+- `preview-members.html`, `preview-profile.html`: demostraciones independientes con datos ficticios.
+- El maestro v0.5 carga recursos solo en `/memberlist` o `/uN...` y `/profile?mode=viewprofile`.
+- **Instalación manual pendiente:** actualizar las plantillas nativas `memberlist_body` y `profile_view_body` tras respaldarlas.
+- Guía completa: `docs/install-personnel.md`. No se alteró Aeternalis.
