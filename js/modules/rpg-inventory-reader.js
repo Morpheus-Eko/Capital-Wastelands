@@ -20,8 +20,8 @@
   var TAGS={
     head:"head",cabeza:"head",casco:"head",sombrero:"head",
     chest:"chest",pecho:"chest",torso:"chest",armadura:"chest",chaleco:"chest",body:"chest",
-    arms:"arms",arm:"arms",brazos:"arms",brazales:"arms",guantes:"arms",
-    legs:"legs",leg:"legs",piernas:"legs",grebas:"legs",botas:"legs",
+    arms:"arms",arm:"arms",brazo:"arms",brazos:"arms",brazales:"arms",guantes:"arms",
+    legs:"legs",leg:"legs",pierna:"legs",piernas:"legs",grebas:"legs",botas:"legs",
     weapon:"weapon",arma:"weapon",mainhand:"weapon",principal:"weapon",
     offhand:"offhand",off:"offhand",escudo:"offhand",secundaria:"offhand",
     backpack:"backpack",mochila:"backpack",bolsa:"backpack",
@@ -73,9 +73,23 @@
       var rawName=(pieces[0]||"").trim();
       if(!rawName)return records;
       var nameData=extractTags(rawName);
-      var rawTail=pieces.slice(4).join("|");
-      var descData=extractTags(rawTail);
-      var tags=Array.from(new Set(nameData.tags.concat(descData.tags)));
+      var rest=pieces.slice(4),tailTags=[];
+      // Optional sixth field may contain raw tags, such as
+      // "Casco|1|—|...|Descripción|head,equipped".
+      if(rest.length>1) {
+        var last=rest[rest.length-1].trim();
+        var candidates=last.replace(/^\[|\]$/g,"").split(/[,;\s]+/).filter(Boolean);
+        if(candidates.length && candidates.every(function(t) {
+          return !!canonical(t.replace(/^(?:slot|tag|tipo)=/i,"").replace(/^[#@]/,""));
+        })) {
+          tailTags=candidates.map(function(t) {
+            return canonical(t.replace(/^(?:slot|tag|tipo)=/i,"").replace(/^[#@]/,""));
+          });
+          rest.pop();
+        }
+      }
+      var descData=extractTags(rest.join("|"));
+      var tags=Array.from(new Set(nameData.tags.concat(descData.tags,tailTags)));
       records.push({
         name:nameData.text || "Objeto sin identificar",
         quantity:(pieces[1]||"").trim()||"1",
