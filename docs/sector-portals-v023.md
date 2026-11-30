@@ -1,4 +1,4 @@
-# Capital Wastelands v0.23 — Portadas de sectores, páginas propias y subforos interiores
+# Capital Wastelands v0.23c — Portadas cinematográficas y páginas de sector
 
 ## Principio definitivo
 
@@ -17,7 +17,7 @@ El índice NO tiene acordeones. Cada categoría de Foroactivo se representa como
 - Fondo ilustrado a partir de la imagen ya utilizada por el primer subforo visible, con transparencia, oscurecimiento selectivo y retícula sobre el cristal.
 - Chapa metálica/bronce, número de sector, título grande, vista previa de hasta cuatro nombres de subforos reales, y último tema cuando el índice entrega un enlace a él.
 - Acción **ENTRAR AL SECTOR** con botón integrado, pero la superficie completa de la tarjeta es clicable.
-- Distribución de dos columnas en escritorio cuando existe ancho suficiente y una columna en tablet/móvil, sin paneles que se abran hacia abajo.
+- Distribución en **una sola columna** a cualquier ancho, con portadas rectangulares de aproximadamente 310 px de alto en escritorio, sin paneles desplegables.
 - La vista previa `preview.html` incluye tres categorías con **datos ficticios**, para probar distintos tamaños y fondos.
 
 ## Fase 3 — Interior del sector
@@ -59,3 +59,13 @@ Al abrir una portada, el navegador carga la misma ruta del índice con un parám
 5. Visitar el índice real con una sesión de Foroactivo y confirmar que los nombres, imágenes y enlaces reflejan las categorías autorizadas.
 
 Los archivos de GitHub se publicaron sin modificar los templates existentes. Se han comprobado sintaxis, carga de módulos y rutas por pruebas automáticas. La verificación visual del foro real con sesión no se ha realizado desde el entorno de GitHub.
+
+## Revisión v0.23c (0.23.3)
+
+- Una sola columna de portadas anchas, sin cuadrícula de dos columnas.
+- Imagen de fondo al 85 % de opacidad; degradado oscuro concentrado en el lado del texto, dejando visibles el arte y los detalles a la derecha.
+- Título Fallout de 40 a 78 px en escritorio y una escala legible en móvil; lectura robusta del encabezado real de Foroactivo y respaldo con un nombre de foro real o número de sector si estuviera vacío.
+- Subforos presentados **en la zona inferior como indicadores**, sin caja pesada ni texto del último tema dentro de cada etiqueta.
+- «Entrar al sector» como control compacto alineado a la derecha, con marco metálico y acento al pasar el cursor. La portada completa sigue siendo un único enlace.
+- La ruta propia de cada sector, los datos y controles nativos, el inventario RPG y el perfil no se modifican.
+- Prueba de regresión automatizada ajustada para exigir una columna, título visible, imagen más clara, indicadores inferiores y CTA compacto.
