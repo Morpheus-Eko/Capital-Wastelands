@@ -16,7 +16,7 @@ Skin original y modular para un foro narrativo de **Fallout**, situado antes de 
 Abre la terminal desde el botón flotante **TERMINAL** o con **Ctrl+K** (fuera de un editor). Permite localizar zonas reales desde enlaces disponibles, consultar recientes y guardar favoritos en el navegador. Sin solicitudes adicionales al servidor y sin transmitir el historial a GitHub.
 
 ## Estado
-**v0.10 — Accesos al Yermo muestra cuatro tarjetas con scroll; Nuevos temas consulta fuentes de Foroactivo con refresco, y se ha añadido un diagnóstico de versión. Todo desde GitHub.**
+**v0.11 — La botonera horizontal original acompaña el desplazamiento por todo el foro; se retira la ventana desplegable adicional. Nuevos temas usa la ruta nativa correcta `activetopics`, enlaces de últimas publicaciones del índice y orden por creación.**
 
 ## Filosofía visual
 Retrofuturismo de preguerra + ruinas industriales del Yermo Capital: metal oxidado, papel oficial envejecido, pantallas RobCo, señales de radio, tipografía legible y acentos verdes/ámbar. No convertir cada sección en una pantalla verde; alternar materiales e intensidades.
@@ -98,3 +98,9 @@ Portada/tablón; categorías; últimos temas (widget nativo y fallbacks); navega
 - `js/modules/recent-topics.js` v0.10: consulta real de `/latest`, RSS y temas activos; refresco sin caché, automático cada 120 segundos mientras esté visible y manual con **Actualizar**.
 - `css/settlement-hub.css` v0.10: cuatro accesos visibles (2×2) con scroll interno; en móvil cuatro tarjetas apiladas.
 - `js/master.js` v0.10: módulos opcionales toleran fallos temporales; `?cw_debug=1` muestra la versión del cargador en pantalla.
+
+## Corrección v0.11
+- `js/modules/sticky-navigation.js` y `css/sticky-navigation.css`: convierte la barra horizontal original de nueve enlaces en navegación fija solo después de pasar su posición inicial. Sin clonar la barra ni modificar templates.
+- `js/master.js`: deja de cargar `global-hotkeys` y carga `sticky-navigation`. Los archivos antiguos quedan en el repositorio como histórico, sin ejecución.
+- `js/modules/recent-topics.js`: reemplaza `active_topics` (incorrecto) por `activetopics`, añade las últimas publicaciones visibles en el índice y ordena por ID de tema descendente para representar temas recién creados. Refresca sin caché.
+- Para diagnosticar la versión en el foro: `?cw_debug=1`. Se requiere verificar en la sesión real que el tema de prueba sea visible según permisos.
