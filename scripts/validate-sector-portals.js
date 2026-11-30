@@ -84,14 +84,44 @@ for(const c of [
   ".cw-forum-stats",".cw-forum-last"
 ])assert.ok(interiorCSS.includes(c),"Falta CSS del foro interior: "+c);
 assert.ok(native.includes(".cw-sector-subforums"));
-assert.ok(native.includes('link.href=title.href'),"Los enlaces interiores deben usar la ruta original");
+assert.ok(native.includes(".cw-sector-selected"),
+  "El dossier debe estar también en la página interior de categoría");
+assert.ok(native.includes("cw-sector-destination"),
+  "El interior solo debe remodelarse cuando se ha elegido un sector");
+assert.ok(native.includes("cw-subforum-reverse"),
+  "Las imágenes deben alternar para evitar fichas idénticas");
+assert.ok(native.includes("cw-subforum-dossier-activity"),
+  "La actividad real debe conservarse");
+assert.ok(native.includes("cw-subforum-last-transmission"),
+  "La última publicación debe tener una presentación propia");
+assert.ok(native.includes("cw-subforum-status-image"),
+  "El estado del foro debe preservarse como imagen");
+assert.ok(native.includes("cw-subforum-background-photo"),
+  "Debe poder utilizarse el arte original de la descripción");
+assert.ok(native.includes('main.appendChild(link)'),
+  "El botón nuevo debe ser solo un enlace adicional");
+assert.doesNotMatch(native,/fetch\s*\(|XMLHttpRequest|\.submit\s*\(|\.post\s*\(/,
+  "El módulo de subforos no debe consultar ni escribir datos");
+assert.ok(native.includes('link.href=title.getAttribute("href")'),"Los enlaces interiores deben usar la ruta original");
 assert.ok(native.includes("if(!cards.length)return"),"No mostrar módulo si no hay subforos");
 assert.ok(!runtime.includes('optionalJS("js/modules/sector-tabs.js")'),"Sigue cargándose el acordeón antiguo");
 assert.ok(!runtime.includes('optionalCSS("css/sector-tabs.css")'),"Sigue cargándose el CSS del acordeón");
 assert.ok(runtime.includes('IS_INDEX ? optionalJS("js/modules/sector-portals.js")'));
 assert.ok(runtime.includes('IS_INDEX ? optionalCSS("css/sector-portals.css")'));
-assert.ok(runtime.includes('IS_FORUM ? optionalJS("js/modules/subforum-interior.js")'));
-assert.ok(runtime.includes('IS_FORUM ? optionalCSS("css/subforum-interior.css")'));
+assert.ok(runtime.includes('(IS_INDEX || IS_FORUM) ? optionalJS("js/modules/subforum-interior.js")'),
+  "El módulo debe actuar en interiores de sector y en /fNN");
+assert.ok(runtime.includes('(IS_INDEX || IS_FORUM) ? optionalCSS("css/subforum-interior.css")'),
+  "Los estilos deben cubrir ambos interiores");
+
+assert.ok(interiorCSS.includes("grid-template-columns:minmax(0,1fr)!important"),
+  "Los subforos deben disponerse en una columna de fichas");
+for(const token of [
+  "cw-subforum-reverse","cw-subforum-scene","cw-subforum-status-image",
+  "cw-subforum-background-photo","cw-subforum-dossier-links",
+  "cw-subforum-dossier-stats","cw-subforum-last-transmission",
+  ".lastpost-avatar","@media(max-width:650px)"
+])assert.ok(interiorCSS.includes(token),"Falta un elemento del diseño editorial: "+token);
+
 const index=read("preview.html"),forum=read("preview-forum.html");
 assert.ok(index.includes('id="cw-index-root"'));
 assert.ok(index.includes("sector-portals.css")&&index.includes("sector-portals.js"));
@@ -99,6 +129,9 @@ assert.ok(!index.includes('js/modules/sector-tabs.js'));
 assert.ok((index.match(/class="cw-category cw-frame"/g)||[]).length>=3,
   "La vista previa debe mostrar al menos tres portadas distintas");
 assert.ok(forum.includes("subforum-interior.css")&&forum.includes("subforum-interior.js"));
+assert.ok(index.includes("subforum-interior.css")&&index.includes("subforum-interior.js"));
+assert.ok((forum.match(/<article class="cw-forum-card"/g)||[]).length>=3,
+  "La demostración debe tener tres subforos para probar la alternancia");
 assert.ok(forum.includes('class="cw-sector-subforums"'));
 const template=read("templates/modernbb/index_box.tpl");
 for(const t of [
@@ -107,4 +140,4 @@ for(const t of [
   "catrow.forumrow.TOPICS","catrow.forumrow.POSTS",
   "catrow.forumrow.U_LATEST_TOPIC"
 ])assert.ok(template.includes(t),"Falta fuente nativa: "+t);
-process.stdout.write("✓ v0.23c: una columna, títulos grandes, imágenes visibles, indicadores inferiores y páginas enlazadas.\n");
+process.stdout.write("✓ v0.24: portadas preservadas y subforos editoriales tipo dossier, alternancia, información nativa y dos rutas.\n");
