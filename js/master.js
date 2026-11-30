@@ -1,5 +1,5 @@
 /*
- * CAPITAL WASTELANDS / LOADER v0.1
+ * CAPITAL WASTELANDS / GITHUB MASTER LOADER
  * One bootstrap in Foroactivo; styles and code live in this repository.
  * Native Foroactivo templates must still be installed in the admin panel.
  */
