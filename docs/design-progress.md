@@ -113,3 +113,11 @@ El proyecto toma el lenguaje técnico y visual del retrofuturismo y el Yermo Cap
 - Solo GitHub: `css/settlement-hub.css`, `js/modules/settlement-hub.js`, `js/modules/activity-feed.js`, `css/global-hotkeys.css`, `js/modules/global-hotkeys.js`, `css/navigation-terminal.css` y `js/master.js` v0.9.0.
 - Vistas previas `preview.html` y `preview-terminal.html`; guía `docs/terminal-updates-v09.md`.
 - Pendiente validar visualmente en el foro real tras despliegue de GitHub Pages.
+
+## Corrección v0.10 — Frescura de temas, cuatro accesos y comprobación de despliegue
+
+- `recent-topics.js`: deja de depender principalmente de `search_id=active_topics`; consulta `/latest` cuando está disponible en la versión de Foroactivo, RSS `/feed` y búsqueda de temas activos con caché deshabilitada, y mantiene el widget como respaldo. Preserva permisos y enlaces reales.
+- El botón **Actualizar** vuelve a consultar las fuentes; mientras la página está visible se comprueba la actividad periódicamente (120 s).
+- `settlement-hub.css`: panel de Accesos al Yermo compacto, 4 tarjetas visibles por ventana, con scroll para las demás. En pantallas muy estrechas se pasa a una columna.
+- `js/master.js` v0.10 usa `window.CW_VERSION` y, al abrir el foro con `?cw_debug=1`, muestra una pequeña etiqueta de versión. Módulos opcionales pueden fallar sin bloquear el resto.
+- GitHub Actions Pages tuvo ejecuciones correctas verificadas por API; no se pudo inspeccionar el HTML efectivo del foro real mediante la herramienta pública. Requiere comprobar que el navegador esté cargando v0.10 y que la página de actividad sea accesible con los permisos del usuario.
