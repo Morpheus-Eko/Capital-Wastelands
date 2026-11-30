@@ -1,4 +1,4 @@
-name: Validate navigation, RPG inventory and profile editor
+name: Validate navigation, RPG inventory, profile editor and sectors
 
 on:
   push:
@@ -19,6 +19,10 @@ on:
       - "css/profile-editor.css"
       - "preview-profile-editor.html"
       - "scripts/validate-profile-editor.js"
+      - "js/modules/sector-tabs.js"
+      - "css/sector-tabs.css"
+      - "preview.html"
+      - "scripts/validate-sector-tabs.js"
       - ".github/workflows/navigation-checks.yml"
   pull_request:
     paths:
@@ -37,6 +41,10 @@ on:
       - "css/profile-editor.css"
       - "preview-profile-editor.html"
       - "scripts/validate-profile-editor.js"
+      - "js/modules/sector-tabs.js"
+      - "css/sector-tabs.css"
+      - "preview.html"
+      - "scripts/validate-sector-tabs.js"
       - ".github/workflows/navigation-checks.yml"
 
 permissions:
@@ -57,3 +65,5 @@ jobs:
         run: node scripts/validate-rpg-inventory.js
       - name: Validate profile editor without extra dependencies
         run: node scripts/validate-profile-editor.js
+      - name: Validate expandable sector navigation
+        run: node scripts/validate-sector-tabs.js
