@@ -156,9 +156,10 @@
     document.addEventListener("keydown",function(e){
       if(e.key==="Escape" && dock && !dock.hidden){e.preventDefault();closeDock(true);return;}
       if(isTyping() || e.altKey || e.metaKey || !e.ctrlKey || !e.shiftKey)return;
-      if(!/^[1-9]$/.test(e.key))return;
+      var digit=/^Digit([1-9])$/.exec(e.code||"") || /^([1-9])$/.exec(e.key||"");
+      if(!digit)return;
       var items=grid.querySelectorAll("a.cw-hotkey-entry");
-      var n=Number(e.key)-1;
+      var n=Number(digit[1])-1;
       if(n>=items.length)return;
       e.preventDefault();
       location.assign(items[n].href);
