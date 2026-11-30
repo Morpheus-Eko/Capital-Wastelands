@@ -1,0 +1,467 @@
+{
+  "description": "Referencias a imágenes/íconos presentes en los códigos antiguos; conservar URL no equivale a guardar el archivo binario ni acreditar licencia de redistribución.",
+  "image_url_count": 51,
+  "forum_images": {
+    "reglamento": "https://i.pinimg.com/736x/8e/62/27/8e6227403981c52aa20a2a56880b9637.jpg",
+    "ambientacion": "https://i.pinimg.com/1200x/35/6b/fa/356bfa2ca84ca3635978ad2707d64dbc.jpg",
+    "zona de contencion": "https://i.pinimg.com/736x/33/27/00/332700ab41a2d0cd48b74c5f259e6ec4.jpg",
+    "razas": "https://i.pinimg.com/736x/c2/b3/fe/c2b3fea82f11d827dabbaedfaf257c8e.jpg",
+    "holocintas": "https://i.pinimg.com/736x/67/09/ca/6709ca3aa8d3ccd795c577afbc1b545e.jpg",
+    "s.p.e.c.i.a.l": "https://i.pinimg.com/736x/61/97/d2/6197d2126786253a6fa582ee7e2271e1.jpg",
+    "special": "https://i.pinimg.com/736x/61/97/d2/6197d2126786253a6fa582ee7e2271e1.jpg",
+    "sistemas": "https://i.pinimg.com/1200x/1e/4a/da/1e4ada714cbac71b8605c7d4189a9100.jpg",
+    "registro unico": "https://i.pinimg.com/736x/40/ef/3b/40ef3bae2c296aa83913d272e8c2b767.jpg",
+    "eventos": "https://i.pinimg.com/1200x/67/8b/c7/678bc7485c8306b7b750900e8360f147.jpg",
+    "mercado negro": "https://i.pinimg.com/736x/47/61/00/476100873c2b4d63bdfeb862a63a0d29.jpg",
+    "mercado": "https://i.pinimg.com/736x/b4/82/fa/b482fa1f137d437621f82a92a36148af.jpg",
+    "looteo": "https://i.pinimg.com/736x/89/f5/5c/89f55c1aaa373ccc59b7a438c5f1aa8b.jpg",
+    "taller": "https://i.pinimg.com/736x/9c/b7/10/9cb710df9ad4a06e70b031009a8141ce.jpg",
+    "mascotas": "https://i.pinimg.com/1200x/90/94/13/90941353bf8fed2a0941eae621adfa34.jpg",
+    "refugios": "https://i.pinimg.com/736x/8d/ad/a8/8dada8a8a36ea3a9d4051f64bed0de71.jpg",
+    "hermandad": "https://i.pinimg.com/736x/b2/9d/10/b29d10dd9cb31e8509246024b63a780a.jpg",
+    "enclave": "https://i.pinimg.com/1200x/6a/c4/e1/6ac4e1a7473ea59fb248a246547f044e.jpg",
+    "ferrocarril": "https://i.pinimg.com/736x/88/61/21/886121b984766271832bb0eb446e33a6.jpg",
+    "vault": "https://i.pinimg.com/736x/9c/52/d4/9c52d4d18ffeb9331e0cee79ebb472f1.jpg",
+    "mapa": "https://i.pinimg.com/736x/9b/e4/83/9be483c3fcdcb67d49d753a6e09e1af9.jpg",
+    "megaton": "https://i.pinimg.com/1200x/c6/37/9f/c6379f9368552a303a645baa56cfcb08.jpg",
+    "rivet city": "https://i.pinimg.com/736x/a4/16/f2/a416f2787f8845e6b927b3d60343d3be.jpg",
+    "paradise falls": "https://i.pinimg.com/736x/f9/25/b5/f925b5a9b898ed8feaaf9103ecce7b3e.jpg",
+    "capitolio": "https://i.pinimg.com/1200x/d9/63/29/d963296a6690b123be8dd416097a1d94.jpg",
+    "little lamplight": "https://i.pinimg.com/1200x/c2/cb/c7/c2cbc79b61832ee397a1eed6445b33bf.jpg",
+    "naturales": "https://i.pinimg.com/736x/b7/82/da/b782dac5851cec46fd6eaae1d5dc012c.jpg",
+    "subterraneo": "https://i.pinimg.com/736x/ab/fe/32/abfe32976fc0f21a1cef532d5f9af675.jpg",
+    "carreteras": "https://i.pinimg.com/1200x/be/a3/0f/bea30f1b7313b73eeaa4af22112923d5.jpg",
+    "ruinas": "https://i.pinimg.com/736x/a1/f5/45/a1f545dd2f9f92d5bbcc9c65ea576380.jpg",
+    "inexploradas": "https://i.pinimg.com/736x/f9/85/52/f98552bd1647d4dab44a2ad45f9ee93d.jpg",
+    "buzon": "https://i.pinimg.com/736x/65/f6/d6/65f6d6ff968ac222644f22a05606942e.jpg",
+    "noticias": "https://i.pinimg.com/736x/e4/b7/1f/e4b71f44eb2331676dd823d9bb603a32.jpg",
+    "ocio": "https://i.pinimg.com/736x/35/04/27/350427ab593bc3aacd847b46068cf0d8.jpg",
+    "graficos": "https://i.pinimg.com/1200x/c9/17/ab/c917ab359c650390a0983b8558bb1bce.jpg",
+    "afiliaciones": "https://i.pinimg.com/736x/15/d2/d0/15d2d0a62c835c17a2833b9eec69c600.jpg"
+  },
+  "assets": [
+    {
+      "url": "https://i.pinimg.com/1200x/6d/ac/08/6dac08079481122b2883c8b4688a637c.jpg",
+      "source_files": [
+        "legacy/css-original.html"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/736x/14/3c/8b/143c8b03a348f1dfac3522731e511df9.jpg",
+      "source_files": [
+        "legacy/css-original.html"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/736x/34/27/e1/3427e15bde212ac93cd4af82971a37ff.jpg",
+      "source_files": [
+        "legacy/css-original.html"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/736x/30/cc/bd/30ccbd7e63eb7d88535a29bd9b2bb037.jpg",
+      "source_files": [
+        "legacy/css-original.html",
+        "legacy/js-original.js"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.postimg.cc/prZd7dHs/boton-apagado-pip-boy.jpg",
+      "source_files": [
+        "legacy/css-original.html"
+      ],
+      "kind": "button-or-icon",
+      "host": "i.postimg.cc"
+    },
+    {
+      "url": "https://i.postimg.cc/sg8gb8tk/pip-boy-boton-prendido.jpg",
+      "source_files": [
+        "legacy/css-original.html"
+      ],
+      "kind": "button-or-icon",
+      "host": "i.postimg.cc"
+    },
+    {
+      "url": "https://i.postimg.cc/yY9LcCKk/boton-nuka.png",
+      "source_files": [
+        "legacy/css-original.html"
+      ],
+      "kind": "button-or-icon",
+      "host": "i.postimg.cc"
+    },
+    {
+      "url": "https://i.pinimg.com/736x/5e/c7/b2/5ec7b2ee6c26d0c4eebf7c6157a2aefd.jpg",
+      "source_files": [
+        "legacy/css-original.html"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/736x/38/79/c9/3879c9ac6f176e09e9d6d937db809821.jpg",
+      "source_files": [
+        "legacy/js-original.js",
+        "legacy/index_body-original.tpl"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/1200x/c7/4e/bf/c74ebf701c2378defadf49d257cb30bb.jpg",
+      "source_files": [
+        "legacy/js-original.js",
+        "legacy/index_body-original.tpl"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/736x/db/83/d3/db83d34b7606cd66da1bf25f05261d6d.jpg",
+      "source_files": [
+        "legacy/js-original.js"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/736x/7d/7c/6c/7d7c6c0daa62f4319f293955b7862b74.jpg",
+      "source_files": [
+        "legacy/js-original.js"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/736x/90/28/38/9028382e234ab79a880fe68b80c43273.jpg",
+      "source_files": [
+        "legacy/js-original.js"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/736x/8e/62/27/8e6227403981c52aa20a2a56880b9637.jpg",
+      "source_files": [
+        "legacy/js-original.js",
+        "legacy/index_body-original.tpl"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/1200x/35/6b/fa/356bfa2ca84ca3635978ad2707d64dbc.jpg",
+      "source_files": [
+        "legacy/js-original.js",
+        "legacy/index_body-original.tpl"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/736x/33/27/00/332700ab41a2d0cd48b74c5f259e6ec4.jpg",
+      "source_files": [
+        "legacy/js-original.js"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/736x/c2/b3/fe/c2b3fea82f11d827dabbaedfaf257c8e.jpg",
+      "source_files": [
+        "legacy/js-original.js"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/736x/67/09/ca/6709ca3aa8d3ccd795c577afbc1b545e.jpg",
+      "source_files": [
+        "legacy/js-original.js",
+        "legacy/index_body-original.tpl"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/736x/61/97/d2/6197d2126786253a6fa582ee7e2271e1.jpg",
+      "source_files": [
+        "legacy/js-original.js",
+        "legacy/index_body-original.tpl"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/1200x/1e/4a/da/1e4ada714cbac71b8605c7d4189a9100.jpg",
+      "source_files": [
+        "legacy/js-original.js"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/736x/40/ef/3b/40ef3bae2c296aa83913d272e8c2b767.jpg",
+      "source_files": [
+        "legacy/js-original.js"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/1200x/67/8b/c7/678bc7485c8306b7b750900e8360f147.jpg",
+      "source_files": [
+        "legacy/js-original.js",
+        "legacy/index_body-original.tpl"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/736x/47/61/00/476100873c2b4d63bdfeb862a63a0d29.jpg",
+      "source_files": [
+        "legacy/js-original.js",
+        "legacy/index_body-original.tpl"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/736x/b4/82/fa/b482fa1f137d437621f82a92a36148af.jpg",
+      "source_files": [
+        "legacy/js-original.js",
+        "legacy/index_body-original.tpl"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/736x/89/f5/5c/89f55c1aaa373ccc59b7a438c5f1aa8b.jpg",
+      "source_files": [
+        "legacy/js-original.js"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/736x/9c/b7/10/9cb710df9ad4a06e70b031009a8141ce.jpg",
+      "source_files": [
+        "legacy/js-original.js",
+        "legacy/index_body-original.tpl"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/1200x/90/94/13/90941353bf8fed2a0941eae621adfa34.jpg",
+      "source_files": [
+        "legacy/js-original.js"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/736x/8d/ad/a8/8dada8a8a36ea3a9d4051f64bed0de71.jpg",
+      "source_files": [
+        "legacy/js-original.js",
+        "legacy/index_body-original.tpl"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/736x/b2/9d/10/b29d10dd9cb31e8509246024b63a780a.jpg",
+      "source_files": [
+        "legacy/js-original.js"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/1200x/6a/c4/e1/6ac4e1a7473ea59fb248a246547f044e.jpg",
+      "source_files": [
+        "legacy/js-original.js"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/736x/88/61/21/886121b984766271832bb0eb446e33a6.jpg",
+      "source_files": [
+        "legacy/js-original.js"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/736x/9c/52/d4/9c52d4d18ffeb9331e0cee79ebb472f1.jpg",
+      "source_files": [
+        "legacy/js-original.js"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/736x/9b/e4/83/9be483c3fcdcb67d49d753a6e09e1af9.jpg",
+      "source_files": [
+        "legacy/js-original.js"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/1200x/c6/37/9f/c6379f9368552a303a645baa56cfcb08.jpg",
+      "source_files": [
+        "legacy/js-original.js"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/736x/a4/16/f2/a416f2787f8845e6b927b3d60343d3be.jpg",
+      "source_files": [
+        "legacy/js-original.js"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/736x/f9/25/b5/f925b5a9b898ed8feaaf9103ecce7b3e.jpg",
+      "source_files": [
+        "legacy/js-original.js"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/1200x/d9/63/29/d963296a6690b123be8dd416097a1d94.jpg",
+      "source_files": [
+        "legacy/js-original.js"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/1200x/c2/cb/c7/c2cbc79b61832ee397a1eed6445b33bf.jpg",
+      "source_files": [
+        "legacy/js-original.js"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/736x/b7/82/da/b782dac5851cec46fd6eaae1d5dc012c.jpg",
+      "source_files": [
+        "legacy/js-original.js"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/736x/ab/fe/32/abfe32976fc0f21a1cef532d5f9af675.jpg",
+      "source_files": [
+        "legacy/js-original.js"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/1200x/be/a3/0f/bea30f1b7313b73eeaa4af22112923d5.jpg",
+      "source_files": [
+        "legacy/js-original.js"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/736x/a1/f5/45/a1f545dd2f9f92d5bbcc9c65ea576380.jpg",
+      "source_files": [
+        "legacy/js-original.js"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/736x/f9/85/52/f98552bd1647d4dab44a2ad45f9ee93d.jpg",
+      "source_files": [
+        "legacy/js-original.js",
+        "legacy/index_body-original.tpl"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/736x/65/f6/d6/65f6d6ff968ac222644f22a05606942e.jpg",
+      "source_files": [
+        "legacy/js-original.js",
+        "legacy/index_body-original.tpl"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/736x/e4/b7/1f/e4b71f44eb2331676dd823d9bb603a32.jpg",
+      "source_files": [
+        "legacy/js-original.js",
+        "legacy/index_body-original.tpl"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/736x/35/04/27/350427ab593bc3aacd847b46068cf0d8.jpg",
+      "source_files": [
+        "legacy/js-original.js"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/1200x/c9/17/ab/c917ab359c650390a0983b8558bb1bce.jpg",
+      "source_files": [
+        "legacy/js-original.js"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/736x/15/d2/d0/15d2d0a62c835c17a2833b9eec69c600.jpg",
+      "source_files": [
+        "legacy/js-original.js"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/736x/88/0e/18/880e18f89d2700a9f839a642af4dc75d.jpg",
+      "source_files": [
+        "legacy/js-original.js"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/736x/04/8f/17/048f17e7b25de9392b1af0760f7fbc44.jpg",
+      "source_files": [
+        "legacy/index_body-original.tpl"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    },
+    {
+      "url": "https://i.pinimg.com/736x/6c/9c/39/6c9c39f8c19e464bf5aa3eaf3c1207d5.jpg",
+      "source_files": [
+        "legacy/index_body-original.tpl"
+      ],
+      "kind": "image",
+      "host": "i.pinimg.com"
+    }
+  ]
+}
