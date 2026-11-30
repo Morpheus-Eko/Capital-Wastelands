@@ -171,3 +171,12 @@ El proyecto toma el lenguaje técnico y visual del retrofuturismo y el Yermo Cap
 - Categorías cerradas por defecto, con título y hasta tres enlaces de vista previa; recuadro alrededor de 50 % más bajo que antes, ajustando tipografía, márgenes, iconos y controles sin escalar la interacción.
 - Apertura del sector para consultar la lista completa de foros. Los subforos reales aparecen inmediatamente como botones con relieve; botón independiente ACTIVIDAD muestra estadísticas y último post.
 - Compatibilidad con enlaces y contenido nativo de Foroactivo; solo se aplica en índice y desde GitHub. Añadido `sector-tabs.js`, `sector-tabs.css`, `scripts/validate-sector-tabs.js` y `docs/sector-tabs-v022.md`; vista previa en `preview.html`.
+
+## v0.23 — Portadas por sector y páginas interiores (sin acordeón)
+
+- Índice con portadas artísticas que son enlaces completos, imagen semitransparente, título de sector, hasta 4 subforos visibles como vista previa y último tema cuando Foroactivo lo expone.
+- Cada portada abre una ruta compartible del mismo foro con `?cw_sector=<slug>` y muestra exclusivamente los subforos completos de la categoría; incluye **Volver al índice** y conserva el panel de Operador.
+- Interiores `/fNN...`: fichas ilustradas de subforos nativos, botón **Abrir subforo**, información de temas, mensajes y última actividad. Los temas, paginación y moderación conservan sus templates nativos.
+- Código JS/CSS nuevo: `sector-portals`, `subforum-interior`. Cargador `runtime-master.js` v0.23 ya no carga `sector-tabs` ni `forum-centering`.
+- Vistas de demostración `preview.html` y `preview-forum.html`, con datos claramente ficticios; pruebas `scripts/validate-sector-portals.js` y guía `docs/sector-portals-v023.md`.
+- No se modificó ninguna plantilla de Foroactivo.
