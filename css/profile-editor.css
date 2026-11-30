@@ -531,3 +531,17 @@ body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface :is(.notification,.pref
 @media(prefers-reduced-motion:reduce) {
   body.cw-v2.cw-page-profile-edit * {scroll-behavior:auto!important;animation:none!important;transition:none!important;}
 }
+/* Distinguishable preview-only notice. Never appears in Foroactivo. */
+body.cw-v2.cw-page-profile-edit .cw-profile-demo-disclaimer {
+  display:block;
+  margin:0 0 18px;
+  padding:12px 17px;
+  border:1px dashed #af9b6a;
+  border-left:5px solid #c0a676;
+  background:linear-gradient(125deg,#293e2b,#172a1d);
+  color:#d7deb9;
+  font:11px/1.55 "Courier New",monospace;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-demo-disclaimer strong {
+  color:#f1dfb5;
+}
