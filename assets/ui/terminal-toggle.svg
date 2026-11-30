@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="84" height="84" viewBox="0 0 84 84">
+<defs><radialGradient id="disc"><stop stop-color="#4b6c4b"/><stop offset=".62" stop-color="#233b2e"/><stop offset="1" stop-color="#131d17"/></radialGradient></defs>
+<circle cx="42" cy="42" r="39" fill="#242c24" stroke="#cdb384" stroke-width="4"/>
+<circle cx="42" cy="42" r="31" fill="url(#disc)" stroke="#6b956a" stroke-width="2"/>
+<circle cx="42" cy="42" r="26" fill="none" stroke="#d2e3b2" stroke-width="1" opacity=".45" stroke-dasharray="2 5"/>
+<path d="M42 24v18m-10-9a15 15 0 1 0 20 0" fill="none" stroke="#c9e7a8" stroke-width="4" stroke-linecap="round"/>
+<circle cx="42" cy="42" r="38" fill="none" stroke="#1b211b" stroke-width="1" stroke-dasharray="4 6"/>
+</svg>
