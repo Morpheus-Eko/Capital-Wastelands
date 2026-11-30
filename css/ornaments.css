@@ -191,7 +191,7 @@ body.cw-v2 .cw-latest-dock .cw-latest-list {
   gap: 8px;
   height: 700px;
   min-height: 540px;
-  max-height: min(70vh,820px);
+  max-height: 760px;
   overflow-x: hidden;
   overflow-y: auto;
   padding: 3px 4px 3px 0;
