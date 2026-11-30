@@ -146,3 +146,14 @@ El proyecto toma el lenguaje técnico y visual del retrofuturismo y el Yermo Cap
 - No se encontró un motor propio de persistencia o transacciones en la rama actual, aunque puede haber scripts/configuración fuera de GitHub en Foroactivo.
 - Se implementó un lector read-only de las hojas de personaje RPG en `js/modules/rpg-inventory-reader.js`, CSS separado, preview `preview-rpg.html` y prueba independiente; lo carga `js/runtime-master.js` v0.18 en rutas RPG.
 - Sin cambios a plantillas nativas, editores, permisos, hojas de personajes ni inventarios almacenados. Auditoría y comprobaciones pendientes: `docs/inventory-rpg-audit-v018.md`.
+
+## v0.20 — Inventario RPG interactivo
+
+- Sustituida la antigua lista de tarjetas por el panel de superviviente con **7 slots alrededor de la ilustración**: Cabeza, Pecho, Brazos, Piernas, Arma, Off Hand y Mochila.
+- Columna izquierda con retrato, S.P.E.C.I.A.L. y botón Relicario; derecha con HP, DEF, transporte y ventana propia de vehículo/montura.
+- Clic de slot abre ventana de objetos compatibles según tags; mochila abre catálogo general con búsqueda, selección e inspección; relicario abre medallero.
+- Soporta tags entre corchetes o sexta columna, equivalentes castellano/inglés y campos RPG separados; conserva datos nativos.
+- Nuevo diseño responsive y dos assets SVG originales. Carga en perfiles públicos y hojas RPG desde `runtime-master.js` v0.20.
+- `preview-rpg.html` y `preview-profile.html` muestran interacciones con datos explícitamente ficticios.
+- Las operaciones de escritura/equipado persistente no se implementan sin confirmar permisos/editor del foro real.
+- Documentación en `docs/rpg-interactive-v020.md`; pruebas en `scripts/validate-rpg-inventory.js`.
