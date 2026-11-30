@@ -365,6 +365,7 @@
   }
 
   function fillLatestTopics() {
+    if (window.CW_USE_RECENT_V2) return;
     var hosts = qa("[data-cw-latest-side]");
     if (!hosts.length) return;
     var links = qa(".cw-forum-last a[href*='/t'], .lastpost a[href*='/t']");
