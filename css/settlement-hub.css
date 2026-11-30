@@ -601,3 +601,22 @@ body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-grid > .cw-portal-card:not(
     scroll-behavior:auto !important;
   }
 }
+
+/* Make every archival plate a full-width click target, not just its title. */
+body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-recent-panel .cw-latest-list > li a.cw-latest-topic::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:2;
+  cursor:pointer;
+}
+body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-recent-panel .cw-latest-list > li:focus-within {
+  outline:2px solid #d5c389;
+  outline-offset:2px;
+}
+/* If old rules force a two-column grid on list children, override both grid
+   and column-count explicitly in the integrated activity feed. */
+body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-recent-panel ul.cw-latest-list {
+  column-count:1!important;
+  columns:auto 1!important;
+}
