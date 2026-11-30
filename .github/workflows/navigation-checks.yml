@@ -1,0 +1,37 @@
+name: Validate navigation terminal
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "js/master.js"
+      - "js/modules/navigation-terminal.js"
+      - "css/navigation-terminal.css"
+      - "assets/ui/**"
+      - "preview-terminal.html"
+      - "scripts/validate-navigation.js"
+      - ".github/workflows/navigation-checks.yml"
+  pull_request:
+    paths:
+      - "js/master.js"
+      - "js/modules/navigation-terminal.js"
+      - "css/navigation-terminal.css"
+      - "assets/ui/**"
+      - "preview-terminal.html"
+      - "scripts/validate-navigation.js"
+      - ".github/workflows/navigation-checks.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Terminal source and asset integrity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate terminal without extra dependencies
+        run: node scripts/validate-navigation.js
