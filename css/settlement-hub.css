@@ -787,3 +787,124 @@ body.cw-v2 #cw-index-root.cw-settlement-merged .cw-portal-recent-panel ul.cw-lat
     max-height:349px !important;
   }
 }
+
+/* =============================================================
+   v0.14 — Single-column categories and lighter portal.
+   Loaded after foundation, wasteland and ornaments on every page.
+   ============================================================= */
+body.cw-v2 .cw-category-body {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) !important;
+  grid-auto-flow: row !important;
+  gap: 12px !important;
+}
+body.cw-v2 .cw-category-body > .cw-forum-card {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  min-height: 190px !important;
+  grid-template-columns: clamp(132px,18%,210px) minmax(0,1fr) !important;
+  grid-template-rows: minmax(120px,auto) auto !important;
+  height: auto !important;
+  box-sizing: border-box;
+}
+body.cw-v2 .cw-category-body > .cw-forum-card .cw-forum-media {
+  position: relative;
+  grid-row: 1 / -1;
+  min-height: 0 !important;
+}
+body.cw-v2 .cw-category-body > .cw-forum-card .cw-forum-media img {
+  position: absolute;
+  inset: 11px 9px 9px;
+  width: calc(100% - 18px) !important;
+  height: calc(100% - 20px) !important;
+  min-height: 0 !important;
+  object-fit: cover;
+}
+body.cw-v2 .cw-category-body > .cw-forum-card .cw-forum-main {
+  padding: 18px 22px 12px;
+}
+body.cw-v2 .cw-category-body > .cw-forum-card .cw-forum-footer {
+  min-height: 58px !important;
+  padding: 8px 13px;
+}
+body.cw-v2 #cw-index-root.cw-settlement-merged .cw-admin-showcase-replaced,
+body.cw-v2 .cw-index.cw-settlement-merged .cw-admin-showcase-replaced {
+  display: none !important;
+}
+body.cw-v2 #cw-index-root.cw-settlement-merged .cw-portal-grid > .cw-portal-activity-slot {
+  padding: 0 !important;
+  gap: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  min-width: 0;
+}
+body.cw-v2 #cw-index-root.cw-settlement-merged .cw-portal-grid > .cw-portal-activity-slot.cw-replaces-admin {
+  grid-column: span 6 !important;
+}
+body.cw-v2 #cw-index-root.cw-settlement-merged .cw-portal-activity-slot > .cw-portal-recent-panel {
+  min-height: 0 !important;
+  height: auto !important;
+  align-self: start;
+}
+body.cw-v2 #cw-index-root.cw-settlement-merged .cw-index-right > .cw-profile-access-dock {
+  min-height: 0 !important;
+  height: auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-top: 14px !important;
+  padding: 12px !important;
+  box-sizing: border-box;
+}
+body.cw-v2 #cw-index-root.cw-settlement-merged .cw-profile-access-dock > .cw-dock-title {
+  margin: -12px -12px 12px !important;
+  padding: 11px 9px 11px 36px !important;
+  font-size: 19px !important;
+  min-height: 46px !important;
+}
+body.cw-v2 #cw-index-root.cw-settlement-merged .cw-profile-access-dock > .cw-dock-title::before {
+  width: 18px !important;
+  height: 18px !important;
+  left: 9px !important;
+}
+body.cw-v2 #cw-index-root.cw-settlement-merged .cw-profile-access-dock .cw-dock-scroll {
+  height: 230px !important;
+  max-height: 230px !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+}
+body.cw-v2 #cw-index-root.cw-settlement-merged .cw-profile-access-dock .cw-dock-links {
+  grid-template-columns: minmax(0,1fr) !important;
+  grid-auto-rows: auto !important;
+  gap: 6px !important;
+}
+body.cw-v2 #cw-index-root.cw-settlement-merged .cw-profile-access-dock .cw-dock-link {
+  grid-template-columns: 40px minmax(0,1fr) !important;
+  gap: 8px !important;
+  min-height: 50px !important;
+  padding: 5px 7px !important;
+}
+body.cw-v2 #cw-index-root.cw-settlement-merged .cw-profile-access-dock .cw-dock-link img {
+  width: 40px !important;
+  height: 40px !important;
+}
+@media (max-width: 1100px) {
+  body.cw-v2 #cw-index-root.cw-settlement-merged .cw-index-right {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) !important;
+  }
+}
+@media (max-width: 720px) {
+  body.cw-v2 #cw-index-root.cw-settlement-merged .cw-portal-grid > .cw-portal-activity-slot.cw-replaces-admin {
+    grid-column: 1 / -1 !important;
+  }
+  body.cw-v2 .cw-category-body > .cw-forum-card {
+    grid-template-columns: minmax(90px,28%) minmax(0,1fr) !important;
+    min-height: 180px !important;
+  }
+  body.cw-v2 .cw-category-body > .cw-forum-card .cw-forum-main {
+    padding: 16px 10px 8px;
+  }
+}
