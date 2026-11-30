@@ -2,8 +2,21 @@
 
 Skin original y modular para un foro narrativo de **Fallout**, situado antes de los acontecimientos de *Fallout 3* y *Fallout: New Vegas*. Implementación para **Foroactivo ModernBB**.
 
+## Política de trabajo — GitHub primero
+
+**Regla general:** los módulos, CSS, JavaScript, assets y vistas previas se desarrollan y mantienen en GitHub. Solo se modifica un template de Foroactivo cuando acceder a variables o estructuras nativas lo vuelve imprescindible. Consulta [la política de desarrollo](docs/github-first.md).
+
+## Terminal de navegación v0.7 (sin templates)
+
+- [Vista previa interactiva](https://morpheus-eko.github.io/Capital-Wastelands/preview-terminal.html)
+- [Módulo de navegación](js/modules/navigation-terminal.js) y [estilos](css/navigation-terminal.css)
+- [Guía de uso, privacidad y pruebas](docs/navigation-terminal.md)
+- [Validación sin dependencias](scripts/validate-navigation.js), ejecutada por GitHub Actions cuando cambia este módulo
+
+Abre la terminal desde el botón flotante **TERMINAL** o con **Ctrl+K** (fuera de un editor). Permite localizar zonas reales desde enlaces disponibles, consultar recientes y guardar favoritos en el navegador. Sin solicitudes adicionales al servidor y sin transmitir el historial a GitHub.
+
 ## Estado
-**v0.6 — Terminal de mensajería y editor nativo ornamentado. La nueva capa está en GitHub; las plantillas de mensajes privados requieren instalación y validación en Foroactivo.** El repositorio es completamente independiente de Aeternalis.
+**v0.7 — Terminal global de navegación, favoritos y accesos recientes. Esta fase se instala enteramente desde GitHub y NO requiere modificar templates.** El repositorio es completamente independiente de Aeternalis.
 
 ## Filosofía visual
 Retrofuturismo de preguerra + ruinas industriales del Yermo Capital: metal oxidado, papel oficial envejecido, pantallas RobCo, señales de radio, tipografía legible y acentos verdes/ámbar. No convertir cada sección en una pantalla verde; alternar materiales e intensidades.
