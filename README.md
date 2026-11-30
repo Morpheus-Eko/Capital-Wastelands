@@ -16,7 +16,7 @@ Skin original y modular para un foro narrativo de **Fallout**, situado antes de 
 Abre la terminal desde el botón flotante **TERMINAL** o con **Ctrl+K** (fuera de un editor). Permite localizar zonas reales desde enlaces disponibles, consultar recientes y guardar favoritos en el navegador. Sin solicitudes adicionales al servidor y sin transmitir el historial a GitHub.
 
 ## Estado
-**v0.23c (0.23.3) — Portadas de sectores en una sola columna, imagen cinematográfica más visible, títulos Fallout grandes, indicadores al pie y botón de entrada compacto.**
+**v0.24 — Subforos con fichas editoriales Fallout inspiradas en Stardust y BoxCity Reload, con portadas de sector intactas.**
 
 ## Filosofía visual
 Retrofuturismo de preguerra + ruinas industriales del Yermo Capital: metal oxidado, papel oficial envejecido, pantallas RobCo, señales de radio, tipografía legible y acentos verdes/ámbar. No convertir cada sección en una pantalla verde; alternar materiales e intensidades.
@@ -182,3 +182,20 @@ Las páginas se alimentan de los foros y enlaces reales que entrega Foroactivo; 
 ### Ajuste cinematográfico v0.23c
 
 Las portadas del índice ocupan **una sola columna de rectángulos anchos**, conservando una altura cercana a 310 px en escritorio. El arte de fondo gana contraste y visibilidad, el nombre del sector se muestra con tipografía grande, los subforos aparecen como pequeñas etiquetas en la parte inferior y la acción **Entrar al sector** ocupa solo el espacio necesario. La vista interior y los enlaces reales de Foroactivo no cambian. Se incorporó un título de respaldo para categorías cuyo encabezado nativo venga vacío.
+
+
+## v0.24 — Subforos en fichas editoriales Fallout
+
+Referencias visuales: **Stardust, de Ana Codes**, y **BoxCity Reload, de Emme’s Codes**. Se adoptó la composición de imagen, título, resumen, enlaces secundarios, contadores y última publicación, creando CSS y JavaScript propios para la identidad RobCo de Capital Wastelands.
+
+- En la página de sector (?cw_sector=...), cada subforo aparece como una ficha horizontal ancha en una sola columna, con fotografía/arte o imagen de estado, nombre, descripción, accesos y panel de actividad.
+- En escritorio se alternan izquierda y derecha del arte y de las estadísticas; en tablet y móvil la composición se reorganiza en filas legibles.
+- En las páginas nativas /fNN..., cuando existen subforos, se usa el mismo diseño. La lista real de temas, acciones, permisos y paginación no se modifica.
+- Cuando la descripción incluye una imagen, se reutiliza un clon decorativo sin retirar el original; los iconos de estado pequeños no se amplían como fotografías.
+- Se conservaron enlaces originales, cifras reales, avatares y fecha/último tema de Foroactivo. La acción Explorar subforo apunta al mismo destino que el título.
+
+Vistas previas con datos ficticios:
+- https://morpheus-eko.github.io/Capital-Wastelands/preview.html?cw_sector=el-yermo-capital
+- https://morpheus-eko.github.io/Capital-Wastelands/preview-forum.html
+
+Implementación: js/modules/subforum-interior.js; css/subforum-interior.css; js/runtime-master.js v0.24; scripts/validate-sector-portals.js. Sin modificación de templates. No se copia código de terceros.
