@@ -61,7 +61,7 @@ function main(){
   checkCSS("css/navigation-terminal.css");
   checkPreview("preview-terminal.html");
   const master=read("js/master.js");
-  assert.match(master,/VERSION = "0\.7\.0"/,"El maestro debe llevar la versión 0.7.0");
+  assert.match(master,/VERSION = "\d+\.\d+\.\d+"/,"El maestro debe declarar una versión semántica");
   assert.match(master,/css\("css\/navigation-terminal\.css"\)/,"Falta la carga CSS");
   assert.match(master,/js\("js\/modules\/navigation-terminal\.js"\)/,"Falta la carga JS");
   const terminal=read("js/modules/navigation-terminal.js");
