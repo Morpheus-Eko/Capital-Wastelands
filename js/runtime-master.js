@@ -13,7 +13,7 @@
   if (!document.head || !document.createElement) return;
 
   var BASE = "https://morpheus-eko.github.io/Capital-Wastelands/";
-  var VERSION = "0.24.0";
+  var VERSION = "0.25.0";
   window.CW_VERSION = VERSION;
   var IS_INDEX = /^(?:\/|\/index(?:\.forum)?|\/forum)$/i.test(location.pathname);
   var IS_FORUM = /^\/f\d+(?:p\d+)?(?:-|\/|$)/i.test(location.pathname);
