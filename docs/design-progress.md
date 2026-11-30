@@ -81,3 +81,14 @@ El proyecto toma el lenguaje técnico y visual del retrofuturismo y el Yermo Cap
 - **No es necesario sustituir `posting_body` ni `posting_poll_body`.**
 - Instalación y pruebas: `docs/install-dispatch.md`.
 - Pendiente validar en foro real carpetas, borrado, cotas de permisos, editor SCEditor, adjuntos y encuestas.
+
+## Fase 6: terminal de navegación (v0.7)
+
+- Regla de trabajo documentada en `docs/github-first.md`: **GitHub por defecto y templates solo por necesidad técnica justificada**.
+- `js/modules/navigation-terminal.js`: panel modal accesible para navegación global, búsqueda de enlaces reales disponibles, marcadores y visitas recientes. No sustituye funciones nativas.
+- `css/navigation-terminal.css`: interfaz de terminal RobCo, paneles industriales y diseño móvil.
+- `assets/ui/terminal-console.svg`, `compass-dial.svg`: ilustraciones vectoriales originales.
+- `preview-terminal.html`: demostración funcional con destinos de ejemplo claramente señalados.
+- `js/master.js`: v0.7.0 y carga del nuevo módulo global en todo el foro.
+- `scripts/validate-navigation.js` y `.github/workflows/navigation-checks.yml`: verificación automática de sintaxis, recursos, enlaces y conexión del maestro, sin paquetes externos.
+- **No requiere nuevas plantillas en Foroactivo.** Estado: código y recursos verificados en GitHub; comportamiento de producción pendiente de revisar en el foro instalado.
