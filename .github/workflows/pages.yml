@@ -22,6 +22,9 @@ jobs:
     steps:
       - name: Obtener código
         uses: actions/checkout@v4
+      - name: Generar identificador de publicación para renovar caché
+        run: |
+          printf 'window.CW_DEPLOY_SHA = "%s";\n' "$GITHUB_SHA" > js/build-info.js
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
         with:
