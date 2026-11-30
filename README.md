@@ -16,7 +16,7 @@ Skin original y modular para un foro narrativo de **Fallout**, situado antes de 
 Abre la terminal desde el botón flotante **TERMINAL** o con **Ctrl+K** (fuera de un editor). Permite localizar zonas reales desde enlaces disponibles, consultar recientes y guardar favoritos en el navegador. Sin solicitudes adicionales al servidor y sin transmitir el historial a GitHub.
 
 ## Estado
-**v0.22 — Índice de sectores desplegables con título y vista previa mínima, subforos accesibles al abrir, botones Fallout renovados y recuadros compactos (~50 % menos altura).**
+**v0.23 — Portadas artísticas enlazadas para cada sector (sin desplegables), navegación a vistas propias y subforos completos con botones y actividad nativos.**
 
 ## Filosofía visual
 Retrofuturismo de preguerra + ruinas industriales del Yermo Capital: metal oxidado, papel oficial envejecido, pantallas RobCo, señales de radio, tipografía legible y acentos verdes/ámbar. No convertir cada sección en una pantalla verde; alternar materiales e intensidades.
@@ -167,3 +167,14 @@ Las grandes fichas repetidas del índice se sustituyeron por **sectores plegable
 - `js/modules/sector-tabs.js` y `css/sector-tabs.css` (solo índice).
 
 No cambian los enlaces reales, el inventario RPG, el perfil ni las plantillas nativas de Foroactivo.
+
+## Portadas de sectores (v0.23)
+
+El índice usa **portadas clicables completas** en lugar de acordeones: imagen semitransparente, título, una pequeña muestra de subforos y un botón **Entrar al sector**. Cada portada abre una vista compartible en el mismo foro (`?cw_sector=<slug>`), con la totalidad de subforos, enlaces y actividad de la categoría seleccionada. Las páginas normales de subforos `/fNN...` también muestran sus subforos secundarios como fichas ilustradas.
+
+- [Vista previa de portadas y páginas de sector](https://morpheus-eko.github.io/Capital-Wastelands/preview.html)
+- [Vista previa del interior de subforo](https://morpheus-eko.github.io/Capital-Wastelands/preview-forum.html)
+- [Arquitectura y comprobaciones](docs/sector-portals-v023.md)
+- `js/modules/sector-portals.js`, `css/sector-portals.css`, `js/modules/subforum-interior.js`, `css/subforum-interior.css`, `scripts/validate-sector-portals.js`.
+
+Las páginas se alimentan de los foros y enlaces reales que entrega Foroactivo; **no se editan sus templates**, no se crean categorías ficticias y el inventario RPG permanece sin cambios. Los antiguos `sector-tabs.js` y `sector-tabs.css` han dejado de cargarse.
