@@ -92,3 +92,14 @@ El proyecto toma el lenguaje técnico y visual del retrofuturismo y el Yermo Cap
 - `js/master.js`: v0.7.0 y carga del nuevo módulo global en todo el foro.
 - `scripts/validate-navigation.js` y `.github/workflows/navigation-checks.yml`: verificación automática de sintaxis, recursos, enlaces y conexión del maestro, sin paquetes externos.
 - **No requiere nuevas plantillas en Foroactivo.** Estado: código y recursos verificados en GitHub; comportamiento de producción pendiente de revisar en el foro instalado.
+
+## Fase 7: integración del Terminal del Asentamiento (v0.8)
+
+- Por solicitud del usuario, `Accesos al Yermo` y `Nuevos temas` (anteriormente `Transmisiones recientes`) se reubican dentro de `Terminal del Asentamiento` en el índice.
+- Se suprime la columna izquierda y el terminal se ensancha, aprovechando todo ese espacio. La columna derecha de Administración/Operador se conserva.
+- `js/modules/settlement-hub.js` mueve los nodos existentes, sin clonar ni inventar temas o enlaces. Los controles de desplazamiento y actualización se conservan.
+- `css/settlement-hub.css` realiza el nuevo layout, separa acceso/actividad dentro de un panel integrado y ofrece disposición adaptable.
+- `preview.html` carga los mismos archivos nuevos para enseñar el resultado con contenido ficticio.
+- `js/master.js` v0.8.0 distribuye todo desde GitHub.
+- **No se modifican templates de Foroactivo ni el módulo de navegación global v0.7**.
+- Guía `docs/install-settlement-hub.md`.
