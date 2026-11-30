@@ -798,3 +798,6 @@ body.cw-v2 .cw-rpg-preview-original dd {margin:0;}
  body.cw-v2 #cw-rpg-inventory-reader *,
  body.cw-v2 .cw-rpg-overlay * {transition:none!important;animation:none!important;}
 }
+/* Explicit state-specific skin for both real-value meters. */
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-meter-hp .cw-rpg-meter-line strong {color:#c5e3ad;}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-meter-def .cw-rpg-meter-line strong {color:#e0c18b;}
