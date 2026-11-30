@@ -46,7 +46,7 @@
       var url = new URL(value, location.href);
       if (url.origin !== location.origin) return "";
       if (url.protocol !== "https:" && url.protocol !== "http:") return "";
-      if (!/^\/(?:f\d+|t\d+|memberlist|privmsg|search|u\d+|profile|post|index|forum)(?:p\d+)?(?:[-/?#]|$)/i.test(url.pathname)) {
+      if (url.pathname !== "/" && !/^\/(?:f\d+|t\d+|memberlist|privmsg|search|u\d+|profile|post|index|forum)(?:p\d+)?(?:[-/?#]|$)/i.test(url.pathname)) {
         if (!PREVIEW || !/\/preview-(?:forum|topic|profile|members|dispatch|letter|compose|terminal)\.html$/i.test(url.pathname)) return "";
       }
       return url.pathname + url.search + url.hash;
@@ -173,7 +173,12 @@
     return url ? {label:label,url:url,kind:kind || "link"} : null;
   }
   function shortList() {
-    var items = [
+    var items = PREVIEW ? [
+      shortcut("Portada de demostración", "./preview.html", "home"),
+      shortcut("Directorio de ejemplo", "./preview-members.html", "member"),
+      shortcut("Bandeja de demostración", "./preview-dispatch.html", "pm"),
+      shortcut("Explorar una localidad", "./preview-forum.html", "search")
+    ].filter(Boolean) : [
       shortcut("Índice principal", "/", "home"),
       shortcut("Directorio de supervivientes", "/memberlist", "member"),
       shortcut("Mensajería privada", "/privmsg?folder=inbox", "pm"),
@@ -287,7 +292,7 @@
       var active=button.getAttribute("data-cw-terminal-tab") === state.mode;
       button.classList.toggle("is-active",active);
       button.setAttribute("aria-selected",active?"true":"false");
-      button.setAttribute("tabindex",active?"0":"-1");
+      button.setAttribute("tabindex","0");
     });
   }
   function updateBookmark() {
