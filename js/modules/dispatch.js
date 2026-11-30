@@ -21,12 +21,6 @@
     if (s.normalize) s = s.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
     return s.replace(/\s+/g, " ").trim();
   }
-  function safeNativeLink(url) {
-    var value = String(url || "").trim();
-    return value && value !== "#" && value.charAt(0) !== "{" &&
-      !/^(?:javascript:|data:)/i.test(value);
-  }
-
   function initInbox() {
     var root = document.querySelector("#cw-pm-root[data-cw-dispatch='inbox']");
     if (!root || root.dataset.cwDispatchReady) return;
@@ -98,7 +92,6 @@
   function locatePostingForm() {
     var f = document.querySelector('form[name="post"][action], form#post');
     if (!f) return null;
-    var action = (f.getAttribute("action") || "").toLowerCase();
     // Only legitimate native posting forms. Never decorate registration or
     // profile-edit forms that happen to also be named "post".
     var loc = location.pathname.toLowerCase();
