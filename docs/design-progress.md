@@ -46,3 +46,15 @@ El proyecto toma el lenguaje técnico y visual del retrofuturismo y el Yermo Cap
 - El JS maestro solo carga estos archivos en rutas `/fN...` y usa versión de caché `0.3.0`.
 - **Próxima acción en Foroactivo:** guardar copia de `viewforum_body`, pegar `templates/modernbb/viewforum_body.tpl`, guardar y publicar. No tocar `topics_list_box`.
 - Guía: `docs/install-viewforum.md`.
+
+## Fase 3: viewtopic / expedientes y Pip-Boy (v0.4)
+
+- `css/viewtopic.css`: cabeceras tipo archivo, lectura contrastada, firmas, adjuntos, controles industriales y paneles personales reversibles.
+- `js/modules/viewtopic.js`: códigos de publicación, acceso a respuesta, enlaces permanentes opcionales, etiquetas accesibles y controles ocultos cuando no existen.
+- `templates/modernbb/viewtopic_body.tpl`: nueva versión que recupera reporte, IP, agradecimiento, multicita, votaciones y moderación, además de los datos del personaje.
+- Se respaldó la plantilla anterior en `templates/modernbb/viewtopic_body-v03-backup.tpl`.
+- `assets/ui/`: cuatro nuevos símbolos originales: `pipboy-console.svg`, `archive-stamp.svg`, `radio-wave.svg` y `terminal-toggle.svg`.
+- `preview-topic.html`: vista previa interactiva, con ejemplos ficticios, botón PB/IMG funcional en la demostración.
+- `js/master.js`: v0.4.0 y carga específica en rutas de tema, incluidas URLs paginadas `/t123p15-`.
+- Instrucciones de instalación/reversión: `docs/install-viewtopic.md`.
+- **Pendiente:** validar el funcionamiento en Foroactivo de votos, moderación, multicita y SCEditor antes de considerarlo finalizado.
