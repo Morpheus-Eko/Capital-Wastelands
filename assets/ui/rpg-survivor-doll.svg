@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 650" role="img" aria-label="Esquema estilizado de un superviviente del yermo">
+<defs>
+ <radialGradient id="screen"><stop stop-color="#30553c" stop-opacity=".76"/><stop offset="1" stop-color="#0a1b13" stop-opacity=".1"/></radialGradient>
+ <linearGradient id="suit" x1=".15" x2=".92" y1="0" y2="1"><stop stop-color="#3b6990"/><stop offset=".48" stop-color="#203c55"/><stop offset="1" stop-color="#142a37"/></linearGradient>
+ <linearGradient id="skin" x1="0" x2="1"><stop stop-color="#e7d0a0"/><stop offset=".5" stop-color="#f4ddad"/><stop offset="1" stop-color="#bd9269"/></linearGradient>
+ <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="#8aba8b" opacity=".13" fill="none"/></pattern>
+ <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="1" dy="7" stdDeviation="6" flood-color="#000" flood-opacity=".65"/></filter>
+ </defs>
+ <rect width="430" height="650" fill="#091b12"/>
+ <rect x="13" y="14" width="404" height="619" rx="14" stroke="#69866c" stroke-width="2" fill="url(#screen)"/>
+ <rect x="18" y="19" width="394" height="609" fill="url(#grid)"/>
+ <g stroke="#b2c89e" opacity=".45" stroke-width="2" fill="none">
+ <path d="M26 64h38M26 64v36M404 64h-38M404 64v36M26 586h38M26 586v-36M404 586h-38M404 586v-36"/>
+ <circle cx="215" cy="335" r="166" stroke-dasharray="5 12"/><circle cx="215" cy="335" r="118" opacity=".3"/>
+ </g>
+ <path d="M215 120V582M41 335h348" stroke="#a0c59b" opacity=".19" stroke-dasharray="7 8" stroke-width="2"/>
+ <g filter="url(#shadow)" stroke="#151f1c" stroke-width="5" stroke-linejoin="round">
+   <!-- boots and trouser legs -->
+   <path d="M160 406l-11 121 0 49q-16 15-32 16-20 6-18 21 8 17 64 8 21-4 25-22l17-126 12-3 17 126q4 22 27 26 53 8 63-10-2-16-21-20-15-2-31-19l0-46-10-121Z" fill="url(#suit)"/>
+   <path d="M127 586q13 5 38 4l-2 29q-38 9-64-3 2-17 28-30Zm143 5q28 4 39 14l8 13q-38 11-61-2l-2-30Z" fill="#3d3830"/>
+   <path d="M168 396l-10 100M264 399l9 99" stroke="#bdab74" stroke-width="6" fill="none"/>
+   <!-- arms and gloves -->
+   <path d="M146 217q-38-2-46 27L72 368l-18 29 2 32 17 10 19-15 6-35 31-90 22-39Z" fill="url(#suit)"/>
+   <path d="M285 216q41-1 48 28l27 125 18 31-4 28-16 10-20-17-6-30-29-89-22-42Z" fill="url(#suit)"/>
+   <path d="M72 370l25 9-12 37-24-7Z" fill="#d8b274"/>
+   <path d="M341 378l23-8 14 41-25 9Z" fill="#d8b274"/>
+   <path d="M56 414l-10 13 16 25 23-7 6-33Z" fill="url(#skin)"/>
+   <path d="M376 412l11 13-14 26-24-6-7-30Z" fill="url(#skin)"/>
+   <!-- jacket, utility belt -->
+   <path d="M145 211q18-17 43-20h53q27 4 46 20l13 174-28 42H156l-27-43Z" fill="url(#suit)"/>
+   <path d="M183 201l31 44 34-44-8 136-26 28-30-28Z" fill="#2c526d"/>
+   <path d="M209 247h13v120h-13Z" fill="#c7b77b"/>
+   <path d="M139 381q75 25 155 0l-8 37q-73 21-139-1Z" fill="#3f392d"/>
+   <rect x="199" y="380" width="35" height="33" rx="3" fill="#c5a978"/>
+   <path d="M137 273l34 14-7 63-37-12ZM300 274l-34 12 6 64 38-12Z" fill="#192f3e" stroke="#a18a5b" stroke-width="2"/>
+   <path d="M147 275l-12 68M282 277l15 66" stroke="#d2b36a" stroke-width="5" fill="none"/>
+   <!-- pipboy wrist on left -->
+   <rect x="66" y="330" width="46" height="59" rx="8" transform="rotate(11 90 356)" fill="#655b3d" stroke="#c8b27d"/>
+   <rect x="73" y="340" width="30" height="34" rx="4" transform="rotate(11 90 356)" fill="#10231a" stroke="#92c997"/>
+   <path d="M78 351h20m-20 7h14m-14 7h11" stroke="#c0ed9c" stroke-width="3" transform="rotate(11 90 356)"/>
+   <!-- neck -->
+   <path d="M194 177v31q18 27 42 0v-30Z" fill="url(#skin)"/>
+   <!-- face -->
+   <path d="M165 102q-1-51 51-59 63 7 59 70l-9 44q-15 42-49 44-37-2-49-43Z" fill="url(#skin)"/>
+   <path d="M171 136q-11-3-10 11 3 16 17 14m89-25q12-4 11 9-2 17-17 16" fill="url(#skin)" stroke-width="4"/>
+   <path d="M176 103q21-11 40-3 26-12 49 3" stroke="#866a4f" fill="none" stroke-width="7"/>
+   <path d="M186 130q10-8 22 0m20 0q12-9 22 0" stroke="#463d30" stroke-width="5" stroke-linecap="round" fill="none"/>
+   <path d="M217 136l-4 17h11" stroke="#a27e5b" stroke-width="4" fill="none"/>
+   <path d="M193 169q23 21 47 0" stroke="#854b3b" stroke-width="4" fill="none" stroke-linecap="round"/>
+   <!-- signature retro swept hair -->
+   <path d="M164 128q-22-48 13-78 31-31 76-8 29 17 25 65-11-12-12-33-24 9-48-5-23 22-56 28Z" fill="#d2ac4f"/>
+   <path d="M169 85q22-42 76-28" stroke="#f4d06e" stroke-width="8" fill="none" stroke-linecap="round"/>
+   <!-- collar and number badge -->
+   <path d="M185 202l30 45-30 7-24-43Zm58 0-28 45 32 7 22-42Z" fill="#cdb276"/>
+   <rect x="255" y="298" width="36" height="31" rx="4" fill="#dfc687" stroke="#172219" stroke-width="3"/>
+   <text x="273" y="319" text-anchor="middle" font-size="18" fill="#162a20" stroke="none" font-family="monospace" font-weight="bold">CW</text>
+ </g>
+ <g font-family="monospace" fill="#bfd5a6" font-size="10" letter-spacing="2">
+  <text x="33" y="42">ROBCO PERSONNEL / 01</text>
+  <text x="397" y="611" text-anchor="end">ANÁLISIS CORPORAL</text>
+ </g>
+</svg>
