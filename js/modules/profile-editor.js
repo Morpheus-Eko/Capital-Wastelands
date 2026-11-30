@@ -8,6 +8,7 @@
   if(window.__cwProfileEditor) return;
   function onEditRoute() {
     var path=location.pathname||"";
+    if(/^\/preview-profile-editor\.html$/i.test(path)) return true;
     if(!/^\/profile(?:\.forum|\.php)?$/i.test(path))return false;
     var query=new URLSearchParams(location.search||"");
     var mode=(query.get("mode")||"").toLowerCase();
