@@ -37,7 +37,11 @@
       item.insertBefore(figure, item.firstChild);
       link.title = link.textContent.trim();
     });
-    if (toggle) toggle.disabled = list.querySelectorAll("li a.cw-latest-topic").length <= 4;
+    if (toggle) {
+      toggle.disabled = list.querySelectorAll("li a.cw-latest-topic").length <= 4 ||
+        !!(reducedMotion && reducedMotion.matches);
+      toggle.hidden = list.querySelectorAll("li a.cw-latest-topic").length <= 4;
+    }
   }
   function tickerStop() {
     if (ticker) { window.clearInterval(ticker); ticker = null; }
