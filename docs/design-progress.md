@@ -36,3 +36,13 @@ https://morpheus-eko.github.io/Capital-Wastelands/preview.html
 
 ## Créditos y referencias
 El proyecto toma el lenguaje técnico y visual del retrofuturismo y el Yermo Capital como ambientación. El CSS de Star Dust y demás terceros **no** fue copiado; las texturas vectoriales de esta fase son originales.
+
+## Fase 2: viewforum (v0.3)
+
+- Nuevo `templates/modernbb/viewforum_body.tpl` con cabecera de sector, búsqueda nativa, paginación y permisos.
+- `topics_list_box` permanece nativo; el JS `js/modules/viewforum.js` agrega presentación visual de expedientes y filtro de la página actual.
+- `css/viewforum.css` cubre ordenador/móvil y reutiliza los seis ornamentos SVG del repositorio.
+- `preview-forum.html` permite examinar la composición con ejemplos ficticios.
+- El JS maestro solo carga estos archivos en rutas `/fN...` y usa versión de caché `0.3.0`.
+- **Próxima acción en Foroactivo:** guardar copia de `viewforum_body`, pegar `templates/modernbb/viewforum_body.tpl`, guardar y publicar. No tocar `topics_list_box`.
+- Guía: `docs/install-viewforum.md`.
