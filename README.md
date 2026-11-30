@@ -3,7 +3,7 @@
 Skin original y modular para un foro narrativo de **Fallout**, situado antes de los acontecimientos de *Fallout 3* y *Fallout: New Vegas*. Implementación para **Foroactivo ModernBB**.
 
 ## Estado
-**v0.1 — Base de reconstrucción; no instalada todavía en el foro.** El repositorio es completamente independiente de Aeternalis.
+**v0.2 — Rediseño ornamental preparado en GitHub; todavía requiere pruebas en el foro.** El repositorio es completamente independiente de Aeternalis.
 
 ## Filosofía visual
 Retrofuturismo de preguerra + ruinas industriales del Yermo Capital: metal oxidado, papel oficial envejecido, pantallas RobCo, señales de radio, tipografía legible y acentos verdes/ámbar. No convertir cada sección en una pantalla verde; alternar materiales e intensidades.
@@ -38,6 +38,9 @@ Retrofuturismo de preguerra + ruinas industriales del Yermo Capital: metal oxida
 ### Estructura implementada
 - `css/legacy-foundation.css`: CSS heredado para conservar funciones y módulos.
 - `css/wasteland.css`: rediseño original con jerarquía visual, paneles, categorías, navegación, perfiles y comportamiento adaptable.
+- `css/ornaments.css`: detalles artísticos de la fase 1: placas metálicas, botones industriales, tarjetas de zonas/temas y panel de transmisiones ampliado.
+- `assets/ui/`: 6 SVG originales para botones y adornos (alojados en GitHub).
+- `docs/design-progress.md`: seguimiento del rediseño y comprobaciones pendientes.
 - `js/legacy-runtime.js`: lógica antigua migrada, sin dominio de pruebas fijado, con el listado antiguo de temas deshabilitado en favor del nuevo módulo.
 - `js/modules/recent-topics.js`: recientes desde widget nativo de Foroactivo o desde búsqueda pública de temas activos. Si no hay datos, muestra un enlace de consulta sin inventar publicaciones.
 - `js/modules/enhancements.js`: navegación, rótulos, accesibilidad y capas narrativas.
