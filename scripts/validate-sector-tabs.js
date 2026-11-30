@@ -17,7 +17,7 @@ assert.equal(context.window.__cwSectorTabsV022,true);
 for(const marker of [
   "cw-sector-tab-toggle","cw-sector-tab-preview","cw-sector-preview-link",
   "cw-forum-detail-tray","cw-forum-reveal","cw-forum-expanded",
-  "aria-expanded","body.hidden = true","tray.appendChild(links)","tray.appendChild(footer)",
+  "aria-expanded","body.hidden = true","links.classList.add(\"cw-forum-inline-links\")","tray.appendChild(footer)",
   "original.getAttribute(\"href\")","rows.slice(0, 3)"
 ])assert.ok(script.includes(marker),"Falta función: "+marker);
 assert.doesNotMatch(script,/fetch\s*\(|XMLHttpRequest|\.submit\s*\(|\.post\s*\(/,
@@ -25,7 +25,7 @@ assert.doesNotMatch(script,/fetch\s*\(|XMLHttpRequest|\.submit\s*\(|\.post\s*\(/
 for(const marker of [
   ".cw-sector-tab-toggle",".cw-sector-preview-link",".cw-sector-tab-preview",
   ".cw-forum-tab",".cw-forum-reveal",".cw-forum-detail-tray",
-  ".cw-subforum-links","[hidden]","@media(max-width:510px)"
+  ".cw-subforum-links",".cw-forum-inline-links","[hidden]","@media(max-width:510px)"
 ])assert.ok(style.includes(marker),"Falta estilo: "+marker);
 const runtime=read("js/runtime-master.js");
 assert.ok(runtime.includes('IS_INDEX ? optionalCSS("css/sector-tabs.css")'),
