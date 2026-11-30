@@ -16,7 +16,7 @@ Skin original y modular para un foro narrativo de **Fallout**, situado antes de 
 Abre la terminal desde el botón flotante **TERMINAL** o con **Ctrl+K** (fuera de un editor). Permite localizar zonas reales desde enlaces disponibles, consultar recientes y guardar favoritos en el navegador. Sin solicitudes adicionales al servidor y sin transmitir el historial a GitHub.
 
 ## Estado
-**v0.7 — Terminal global de navegación, favoritos y accesos recientes. Esta fase se instala enteramente desde GitHub y NO requiere modificar templates.** El repositorio es completamente independiente de Aeternalis.
+**v0.8 — Terminal del Asentamiento ampliado, con Nuevos temas y Accesos al Yermo integrados desde GitHub. No requiere modificar templates de Foroactivo.**
 
 ## Filosofía visual
 Retrofuturismo de preguerra + ruinas industriales del Yermo Capital: metal oxidado, papel oficial envejecido, pantallas RobCo, señales de radio, tipografía legible y acentos verdes/ámbar. No convertir cada sección en una pantalla verde; alternar materiales e intensidades.
@@ -71,6 +71,8 @@ Retrofuturismo de preguerra + ruinas industriales del Yermo Capital: metal oxida
 - `css/dispatch.css` y `js/modules/dispatch.js`: estilo postal industrial, filtro local de bandeja y adornos del editor nativo.
 - `preview-dispatch.html`, `preview-letter.html`, `preview-compose.html`: tres vistas previas ficticias de correspondencia y redacción.
 - `docs/install-dispatch.md`: guía de instalación de mensajes privados y pruebas del editor.
+- `css/settlement-hub.css` y `js/modules/settlement-hub.js`: integración de Accesos al Yermo y Nuevos temas dentro del Terminal del Asentamiento. Amplía el índice hacia la izquierda, sin modificar plantillas.
+- `docs/install-settlement-hub.md`: explicación de la reorganización v0.8 y comprobaciones.
 - `js/legacy-runtime.js`: lógica antigua migrada, sin dominio de pruebas fijado, con el listado antiguo de temas deshabilitado en favor del nuevo módulo.
 - `js/modules/recent-topics.js`: recientes desde widget nativo de Foroactivo o desde búsqueda pública de temas activos. Si no hay datos, muestra un enlace de consulta sin inventar publicaciones.
 - `js/modules/enhancements.js`: navegación, rótulos, accesibilidad y capas narrativas.
