@@ -16,7 +16,7 @@ Skin original y modular para un foro narrativo de **Fallout**, situado antes de 
 Abre la terminal desde el botón flotante **TERMINAL** o con **Ctrl+K** (fuera de un editor). Permite localizar zonas reales desde enlaces disponibles, consultar recientes y guardar favoritos en el navegador. Sin solicitudes adicionales al servidor y sin transmitir el historial a GitHub.
 
 ## Estado
-**v0.11 — La botonera horizontal original acompaña el desplazamiento por todo el foro; se retira la ventana desplegable adicional. Nuevos temas usa la ruta nativa correcta `activetopics`, enlaces de últimas publicaciones del índice y orden por creación.**
+**v0.17 — Cabina lateral derecha: Accesos rápidos + Terminal + Galaxy News Radio + UP/DN siguen el scroll bajo la barra horizontal, con controles compactos y sin cambiar templates de Foroactivo.**
 
 ## Filosofía visual
 Retrofuturismo de preguerra + ruinas industriales del Yermo Capital: metal oxidado, papel oficial envejecido, pantallas RobCo, señales de radio, tipografía legible y acentos verdes/ámbar. No convertir cada sección en una pantalla verde; alternar materiales e intensidades.
@@ -115,4 +115,13 @@ Portada/tablón; categorías; últimos temas (widget nativo y fallbacks); navega
 - `?cw_debug=1` en el índice muestra `Capital Wastelands v0.13.0 · build <SHA>`, permitiendo distinguir una versión actual de una copia anterior. El interruptor `?cw_off=1` sigue desactivando todo el cargador.
 
 **Importante:** la primera migración puede verse retrasada porque el navegador o la CDN todavía conserven el `master.js` antiguo sin parámetro de versión. Una vez recibida esta nueva versión del bootstrap, las siguientes publicaciones utilizarán automáticamente la versión exacta de los archivos y no requerirán cambios en Foroactivo. Un refresco forzado del navegador permite comprobar la caché local, pero no confirma por sí solo el estado de la CDN.
+
+
+## Cabina lateral fija en el índice (v0.17)
+
+El mismo botón Terminal, la tarjeta GNR Radio, la botonera UP/DN y la lista de Accesos rápidos se colocan juntos **debajo de Operador**, en el espacio derecho del índice. El conjunto acompaña el scroll con `position:sticky`, sin ocultar la barra de navegación superior. En otras páginas la terminal y UP/DN siguen flotantes como antes.
+
+- `js/modules/sidebar-control-hub.js`: mueve controles originales con sus eventos.
+- `css/sidebar-control-hub.css`: panel compacto adaptable y seguimiento de scroll.
+- `docs/sidebar-control-hub-v017.md`: estructura, comportamiento y pruebas.
 
