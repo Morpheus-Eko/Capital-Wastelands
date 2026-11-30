@@ -170,11 +170,19 @@
     parent.appendChild(img);return img;
   }
   function unique(records){
-    var seen=new Set();
-    return records.filter(function(r){
+    var seen=new Map(),out=[];
+    records.forEach(function(r){
       var key=norm(r.name)+"|"+r.quantity+"|"+r.image+"|"+r.description;
-      if(seen.has(key))return false;seen.add(key);return true;
+      var prior=seen.get(key);
+      if(prior){
+        // A duplicate is sometimes present in both the backpack and the
+        // dedicated "Arma principal" field. Merge equipment tags rather
+        // than discard the explicit equipped state.
+        prior.tags=Array.from(new Set((prior.tags||[]).concat(r.tags||[])));
+        prior.equipped=!!(prior.equipped||r.equipped);
+      } else {seen.set(key,r);out.push(r);}
     });
+    return out;
   }
   function readData(root) {
     var fields=collectFields(root);
