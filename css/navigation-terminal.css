@@ -65,7 +65,7 @@ body.cw-v2 #cw-command-terminal [hidden] {display:none!important;}
 body.cw-v2 #cw-command-terminal {
   position:fixed!important;
   inset:0!important;
-  z-index:2147470000!important;
+  z-index:2147483647!important;
   display:grid!important;
   place-items:center;
   padding:clamp(10px,2.6vw,30px)!important;
@@ -696,3 +696,5 @@ body.cw-v2 #cw-command-terminal .cw-terminal-local-note {
   body.cw-v2 #cw-command-terminal .cw-terminal-foot {padding:5px 9px;}
   body.cw-v2 #cw-command-terminal .cw-terminal-local-note {display:none;}
 }
+/* v0.15 — The open command terminal always wins the viewport stack. */
+body.cw-v2.cw-terminal-open > #cw-command-terminal {z-index:2147483647!important;}
