@@ -66,6 +66,26 @@
         li.hidden = true;
         li.style.display = "none";
       }
+      var multi = li.querySelector(".cw-native-multiquote");
+      if (multi) {
+        var inlineAction = (multi.getAttribute("onclick") || "").trim();
+        if (!inlineAction || inlineAction.charAt(0) === "{") {
+          li.hidden = true;
+          li.style.display = "none";
+        } else {
+          multi.addEventListener("keydown", function (event) {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              multi.click();
+            }
+          });
+        }
+      }
+      // Report buttons are native markup that may be absent for some users.
+      if (li.classList.contains("cw-native-report") && !li.querySelector("a[href],button")) {
+        li.hidden = true;
+        li.style.display = "none";
+      }
       var clickable = li.querySelector("a[href], button, [role='button']");
       if (clickable && !clickable.getAttribute("aria-label")) {
         clickable.setAttribute("aria-label", clickable.getAttribute("title") || "Acción de publicación");
