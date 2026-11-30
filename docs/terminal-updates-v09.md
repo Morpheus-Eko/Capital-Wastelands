@@ -54,3 +54,10 @@ Vista previa del terminal completo: https://morpheus-eko.github.io/Capital-Waste
 6. Repetir en móvil y con opción de reducción de movimiento activada.
 
 Las vistas previas contienen datos de muestra, no actividad real. Sigue pendiente la comprobación visual definitiva en Foroactivo.
+
+## Actualización de reparación v0.10
+
+- Accesos al Yermo: **4 tarjetas visibles (2 columnas × 2 filas)** con desplazamiento interno; en móvil estrecho una columna.
+- Nuevos temas: usa primero `/latest` si está disponible, después RSS `/feed`, búsqueda de temas activos y módulo original. Una nueva publicación visible al usuario debería aparecer cuando la fuente del foro la publique; los permisos pueden limitar el resultado. Refresco sin caché al pulsar **Actualizar** y periódico cada dos minutos mientras la página esté visible.
+- Depuración de despliegue: abre el índice con `?cw_debug=1`. Si el cargador **v0.10.0** funciona, verás una etiqueta con su versión. Si sigue sin aparecer, verifica la versión pública del master, la caché y el último despliegue en https://github.com/Morpheus-Eko/Capital-Wastelands/actions/workflows/pages.yml.
+- No se requiere editar templates de Foroactivo.
