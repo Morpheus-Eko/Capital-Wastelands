@@ -19,7 +19,6 @@
   var PREVIEW = /(?:^|\/)preview-terminal\.html$/i.test(location.pathname);
   var state = { mode: "all", term: "", results: [], visible: [], previousFocus: null, isOpen: false };
   var ui = {};
-  var assetRoot = "https://morpheus-eko.github.io/Capital-Wastelands/";
   var categories = {
     home: "Accesos", member: "Accesos", pm: "Accesos", search: "Accesos",
     zone: "Localidades", topic: "Expedientes", saved: "Guardados", recent: "Recientes"
@@ -347,7 +346,7 @@
     var element = document.activeElement;
     var editing = element && (element.matches("input,textarea,select") || element.isContentEditable ||
       (element.closest && element.closest('[contenteditable="true"],.sceditor-container')));
-    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k" && !editing) {
       event.preventDefault();toggle();return;
     }
     if (event.key === "/" && !event.altKey && !event.metaKey && !event.ctrlKey &&
@@ -359,6 +358,9 @@
     if (event.key === "Tab") {
       var items=focusables(),first=items[0],last=items[items.length-1];
       if (!items.length) {event.preventDefault();ui.search.focus();return;}
+      if (!ui.overlay.contains(document.activeElement)) {
+        event.preventDefault();first.focus();return;
+      }
       if (event.shiftKey && document.activeElement === first) {
         event.preventDefault();last.focus();
       } else if (!event.shiftKey && document.activeElement === last) {
