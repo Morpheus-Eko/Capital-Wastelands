@@ -16,7 +16,7 @@ Skin original y modular para un foro narrativo de **Fallout**, situado antes de 
 Abre la terminal desde el botón flotante **TERMINAL** o con **Ctrl+K** (fuera de un editor). Permite localizar zonas reales desde enlaces disponibles, consultar recientes y guardar favoritos en el navegador. Sin solicitudes adicionales al servidor y sin transmitir el historial a GitHub.
 
 ## Estado
-**v0.8 — Terminal del Asentamiento ampliado, con Nuevos temas y Accesos al Yermo integrados desde GitHub. No requiere modificar templates de Foroactivo.**
+**v0.9 — Feed Pip-Boy compacto (4 temas visibles con scroll automático), módulos anteriores restaurados, atajos desplegables globales y terminal completo ampliado para 5+ accesos. Todo desde GitHub.**
 
 ## Filosofía visual
 Retrofuturismo de preguerra + ruinas industriales del Yermo Capital: metal oxidado, papel oficial envejecido, pantallas RobCo, señales de radio, tipografía legible y acentos verdes/ámbar. No convertir cada sección en una pantalla verde; alternar materiales e intensidades.
@@ -90,3 +90,7 @@ Portada/tablón; categorías; últimos temas (widget nativo y fallbacks); navega
 - Los enlaces de imágenes antiguas dependen de Pinterest y Postimg y pueden dejar de funcionar; el manifiesto conserva su referencia para auditoría y sustitución. No se han redistribuido imágenes de terceros en este repositorio.
 - La función antigua de últimos temas reconstruía una lista desde el índice y `/search?search_id=newposts`, que puede limitarse al usuario conectado. El nuevo módulo priorizará el widget de Foroactivo cuando exista, con estados de error claros.
 - No se han importado ni modificado archivos de Aeternalis.
+
+- `js/modules/activity-feed.js`: lista vertical Pip-Boy con ilustraciones originales, desplazamiento automático y botón Pausar.
+- `js/modules/global-hotkeys.js` y `css/global-hotkeys.css`: hotkeys desplegables desde la parte superior en todo el foro.
+- `docs/terminal-updates-v09.md`: explicación del rediseño v0.9, pruebas y reversión.
