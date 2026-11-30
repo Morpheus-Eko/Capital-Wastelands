@@ -139,3 +139,10 @@ El proyecto toma el lenguaje técnico y visual del retrofuturismo y el Yermo Cap
 - En móvil queda en el flujo de la página y no tapa el contenido. Fuera del índice Terminal/GNR/UP/DN siguen con su posición anterior.
 - Archivo `css/sidebar-control-hub.css` y módulo `js/modules/sidebar-control-hub.js`, cargados condicionalmente desde `js/runtime-master.js` v0.17. Vista previa `preview.html`, guía `docs/sidebar-control-hub-v017.md`.
 - No se editaron templates de Foroactivo; los nodos originales conservan sus listeners.
+
+## v0.18 — Auditoría y conexión con la hoja RPG nativa
+
+- Se inspeccionaron los respaldos `legacy`, la lógica `initInventoryProfile`, `parseRecords`, el perfil ModernBB y el directorio. El formato de registro es nombre | cantidad | usos | imagen | descripción.
+- No se encontró un motor propio de persistencia o transacciones en la rama actual, aunque puede haber scripts/configuración fuera de GitHub en Foroactivo.
+- Se implementó un lector read-only de las hojas de personaje RPG en `js/modules/rpg-inventory-reader.js`, CSS separado, preview `preview-rpg.html` y prueba independiente; lo carga `js/runtime-master.js` v0.18 en rutas RPG.
+- Sin cambios a plantillas nativas, editores, permisos, hojas de personajes ni inventarios almacenados. Auditoría y comprobaciones pendientes: `docs/inventory-rpg-audit-v018.md`.
