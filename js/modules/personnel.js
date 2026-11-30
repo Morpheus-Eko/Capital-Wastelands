@@ -117,7 +117,7 @@
         if(event.target===modal) restoreFocus();
       });
       document.addEventListener("keydown",function(event){
-        if(event.key==="Escape" && isOpen()) restoreFocus();
+        if(event.key==="Escape" && lastTrigger) restoreFocus();
       });
     }
     var emptyFields=root.querySelectorAll(".cw-profile-special-grid [data-cw-special]");
