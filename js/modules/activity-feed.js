@@ -81,8 +81,10 @@
     tickerStop();
     if (!userPaused && !(reducedMotion && reducedMotion.matches)) ticker = window.setInterval(step,INTERVAL_MS);
     if (toggle) {
-      toggle.setAttribute("aria-pressed", userPaused ? "false" : "true");
-      toggle.textContent = userPaused ? "Reanudar" : "Pausar";
+      var manualOnly = !!(reducedMotion && reducedMotion.matches);
+      toggle.disabled = manualOnly || list.querySelectorAll("li a.cw-latest-topic").length <= 4;
+      toggle.setAttribute("aria-pressed", manualOnly || userPaused ? "false" : "true");
+      toggle.textContent = manualOnly ? "Desplazamiento manual" : userPaused ? "Reanudar" : "Pausar";
     }
   }
   function initialize() {
