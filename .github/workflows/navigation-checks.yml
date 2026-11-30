@@ -1,4 +1,4 @@
-name: Validate navigation terminal
+name: Validate navigation and RPG inventory
 
 on:
   push:
@@ -10,6 +10,11 @@ on:
       - "assets/ui/**"
       - "preview-terminal.html"
       - "scripts/validate-navigation.js"
+      - "js/runtime-master.js"
+      - "js/modules/rpg-inventory-reader.js"
+      - "css/rpg-inventory-reader.css"
+      - "preview-rpg.html"
+      - "scripts/validate-rpg-inventory.js"
       - ".github/workflows/navigation-checks.yml"
   pull_request:
     paths:
@@ -19,6 +24,11 @@ on:
       - "assets/ui/**"
       - "preview-terminal.html"
       - "scripts/validate-navigation.js"
+      - "js/runtime-master.js"
+      - "js/modules/rpg-inventory-reader.js"
+      - "css/rpg-inventory-reader.css"
+      - "preview-rpg.html"
+      - "scripts/validate-rpg-inventory.js"
       - ".github/workflows/navigation-checks.yml"
 
 permissions:
@@ -35,3 +45,5 @@ jobs:
           node-version: "22"
       - name: Validate terminal without extra dependencies
         run: node scripts/validate-navigation.js
+      - name: Validate RPG inventory without extra dependencies
+        run: node scripts/validate-rpg-inventory.js
