@@ -157,3 +157,11 @@ El proyecto toma el lenguaje técnico y visual del retrofuturismo y el Yermo Cap
 - `preview-rpg.html` y `preview-profile.html` muestran interacciones con datos explícitamente ficticios.
 - Las operaciones de escritura/equipado persistente no se implementan sin confirmar permisos/editor del foro real.
 - Documentación en `docs/rpg-interactive-v020.md`; pruebas en `scripts/validate-rpg-inventory.js`.
+
+## v0.21 — Edición de perfil (Informaciones, Preferencias, Avatar, etc.)
+
+- Se corrigió el vacío de estilos que afectaba a `/profile?mode=editprofile` y sus pestañas. Se detecta expresamente `IS_PROFILE_EDIT` para cargar el diseño de formulario de forma aislada.
+- Nuevo encabezado RobCo **Terminal de Identidad**; fondo con cuadrículas, marcos metálicos, encabezados con contraste, tabs nativos y filas organizadas con labels y controles más compactos.
+- Se conservan todos los formularios, inputs, permisos, validaciones, botones y rutas originales de Foroactivo. No hay envío, lectura de datos a red ni interceptación de guardados.
+- Adaptación responsive para dispositivos pequeños. Vistas previas: `preview-profile-editor.html` con valores ficticios y sin guardado.
+- Archivos: `js/modules/profile-editor.js`, `css/profile-editor.css`, `scripts/validate-profile-editor.js`, `docs/profile-editor-v021.md`. Sin cambios en templates.
