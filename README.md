@@ -17,7 +17,7 @@ Retrofuturismo de preguerra + ruinas industriales del Yermo Capital: metal oxida
 - `templates/`: instrucciones para adaptar las plantillas nativas de ModernBB.
 
 ## Instalación futura
-1. Activar GitHub Pages para la rama `main` y raíz `/`.
+1. Se incluye `.github/workflows/pages.yml`, que intenta habilitar y publicar GitHub Pages al hacer push en `main`. Si el flujo necesita configuración manual, ve a **Settings → Pages → Build and deployment → Source: GitHub Actions**, y vuelve a ejecutar el flujo.
 2. En Foroactivo, instalar los templates nativos que correspondan a la estructura diseñada.
 3. En **Módulos > HTML y JavaScript > Gestión de códigos JavaScript**, activar **en todas las páginas**:
    ```js
@@ -32,6 +32,20 @@ Retrofuturismo de preguerra + ruinas industriales del Yermo Capital: metal oxida
    })();
    ```
 4. Verificar los permisos, rutas y los módulos reales de Foroactivo antes de publicar. **No instalar el cargador mientras no estén preparados los templates**.
+5. Vista previa estática (cuando Pages esté activo): `https://morpheus-eko.github.io/Capital-Wastelands/preview.html`. Los datos de ejemplo no son actividad real.
+6. Retirar el JavaScript maestro anterior de Foroactivo antes de activar este, evitando la ejecución duplicada.
+
+### Estructura implementada
+- `css/legacy-foundation.css`: CSS heredado para conservar funciones y módulos.
+- `css/wasteland.css`: rediseño original con jerarquía visual, paneles, categorías, navegación, perfiles y comportamiento adaptable.
+- `js/legacy-runtime.js`: lógica antigua migrada, sin dominio de pruebas fijado, con el listado antiguo de temas deshabilitado en favor del nuevo módulo.
+- `js/modules/recent-topics.js`: recientes desde widget nativo de Foroactivo o desde búsqueda pública de temas activos. Si no hay datos, muestra un enlace de consulta sin inventar publicaciones.
+- `js/modules/enhancements.js`: navegación, rótulos, accesibilidad y capas narrativas.
+- `templates/modernbb/`: propuestas para `index_body`, `index_box` y `viewtopic_body` que requieren instalación y validación manual dentro de Foroactivo.
+
+### Antes de activar en el foro
+El sitio de pruebas mencionado en el código antiguo no se ha podido inspeccionar desde aquí. Ni la integración de plantillas, ni el comportamiento de los widgets, ni el despliegue de GitHub Pages están confirmados en producción. Primero probar en un foro de pruebas y conservar un respaldo desde el panel de Foroactivo.
+
 
 ## Módulos previstos
 Portada/tablón; categorías; últimos temas (widget nativo y fallbacks); navegación; vista de tema; perfiles y ficha RPG; miembros; mensajería; búsquedas; editor; estadísticas; facciones; panel de anuncios; créditos.
