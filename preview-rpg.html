@@ -3,34 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Capital Wastelands | Inventario RPG nativo (vista previa)</title>
+<title>Capital Wastelands | Inventario RPG interactivo Pip-Boy</title>
 <link rel="stylesheet" href="./css/legacy-foundation.css">
 <link rel="stylesheet" href="./css/wasteland.css">
 <link rel="stylesheet" href="./css/ornaments.css">
 <link rel="stylesheet" href="./css/rpg-inventory-reader.css">
-
 <script>window.CW_RPG_PREVIEW = true;</script>
 </head>
 <body class="cw-v2 cw-skin-ready">
-<div class="cw-rpg-preview-note"><strong>VISTA PREVIA · DATOS FICTICIOS</strong> · La interfaz superior lee los campos inferiores de ejemplo. En el foro real obtiene los valores de la ficha RPG visible y no modifica sus formularios ni permisos. <a href="./preview-profile.html">Ver perfil</a> · <a href="./preview.html">Volver al índice</a></div>
-<main id="main-content">
-<div class="panel cw-rpg-preview-original">
-<h2>Ficha RPG original · Expediente de demostración</h2>
-<p>Ejemplo de campos que administra Foroactivo. Esta zona permanece intacta y es la fuente de información del lector.</p>
-<dl class="details"><dt>Fuerza</dt><dd>6</dd></dl>
-<dl class="details"><dt>Percepción</dt><dd>7</dd></dl>
-<dl class="details"><dt>Resistencia</dt><dd>6</dd></dl>
-<dl class="details"><dt>Carisma</dt><dd>4</dd></dl>
-<dl class="details"><dt>Inteligencia</dt><dd>6</dd></dl>
-<dl class="details"><dt>Agilidad</dt><dd>5</dd></dl>
-<dl class="details"><dt>Suerte</dt><dd>6</dd></dl>
-<dl class="details"><dt>Arma</dt><dd>Carabina del yermo | 1 | 20 | ./assets/ui/equipment-slot.svg | Equipo de caza recuperado</dd></dl>
-<dl class="details"><dt>Armadura</dt><dd>Chaleco reforzado | 1 | — | ./assets/ui/personnel-badge.svg | Protege contra la metralla</dd></dl>
-<dl class="details"><dt>Accesorio</dt><dd>Brújula de campaña | 1 | — | ./assets/ui/compass-dial.svg | Señaliza el norte</dd></dl>
-<dl class="details"><dt>Consumible</dt><dd>RadAway | 2 | 1 | ./assets/ui/equipment-slot.svg | Tratamiento contra irradiación</dd></dl>
-<dl class="details"><dt>Mochila</dt><dd>Botiquín | 2 | 1 | ./assets/ui/equipment-slot.svg | Vendas y medicamentos<br>Agua purificada | 3 | 1 | ./assets/ui/equipment-slot.svg | Una reserva para el trayecto<br>Chatarra | 12 | — | | Piezas para reparación</dd></dl>
-<dl class="details"><dt>Medallas</dt><dd>Viajero de la Capital | 1 | — | ./assets/ui/personnel-badge.svg | Ha visitado varios asentamientos<br>Operador de radio | 1 | — | ./assets/ui/signal-glyph.svg | Ha restaurado una frecuencia</dd></dl>
+<div class="cw-rpg-preview-note">
+  <strong>DEMO INTERACTIVA · DATOS FICTICIOS.</strong>
+  Pulsa Cabeza, Pecho, Brazos, Piernas, Arma, Off Hand, Mochila, Relicario o Transporte.
+  Esta muestra no modifica los datos de Foroactivo.
+  <a href="./preview-profile.html">Ver perfil</a> · <a href="./preview.html">Volver al índice</a>
 </div>
+<main id="main-content">
+  <div class="panel cw-rpg-preview-original">
+    <h2 class="page-title">El Vigía · Hoja RPG de demostración</h2>
+    <div class="cw-profile-cover-media"><img src="./assets/ui/personnel-badge.svg" alt="Retrato ficticio del superviviente de muestra"></div>
+    <p>Estos campos representan datos que podría mostrar la hoja RPG de Foroactivo. El sistema interactivo los interpreta y mantiene los campos originales debajo.</p>
+    <dl class="details"><dt>Fuerza</dt><dd>6</dd></dl>
+    <dl class="details"><dt>Percepción</dt><dd>7</dd></dl>
+    <dl class="details"><dt>Resistencia</dt><dd>6</dd></dl>
+    <dl class="details"><dt>Carisma</dt><dd>4</dd></dl>
+    <dl class="details"><dt>Inteligencia</dt><dd>6</dd></dl>
+    <dl class="details"><dt>Agilidad</dt><dd>5</dd></dl>
+    <dl class="details"><dt>Suerte</dt><dd>6</dd></dl>
+    <dl class="details"><dt>Puntos de vida</dt><dd>86/120</dd></dl>
+    <dl class="details"><dt>Defensa</dt><dd>40/75</dd></dl>
+    <dl class="details"><dt>Arma principal</dt><dd>Carabina de caza|1|18|./assets/ui/equipment-slot.svg|Calibre 308 [weapon] [equipped]</dd></dl>
+    <dl class="details"><dt>Pecho</dt><dd>Chaleco reforzado|1|—|./assets/ui/personnel-badge.svg|Blindaje reforzado [chest]</dd></dl>
+    <dl class="details"><dt>Mochila</dt><dd>
+      Casco de combate [head]|1|—|./assets/ui/personnel-badge.svg|Casco reglamentario.
+      <br>Brazales de explorador|1|—|./assets/ui/equipment-slot.svg|Protecciones ligeras [arms]
+      <br>Botas de combate [legs]|1|—|./assets/ui/equipment-slot.svg|Calzado resistente
+      <br>Pistola de repuesto [offhand]|1|8|./assets/ui/equipment-slot.svg|Arma secundaria
+      <br>Escudo improvisado|1|—|./assets/ui/equipment-slot.svg|Plancha de metal [offhand]
+      <br>RadAway|2|1|./assets/ui/equipment-slot.svg|Tratamiento contra irradiación
+      <br>Agua purificada|3|1|./assets/ui/equipment-slot.svg|Reserva para el viaje
+      <br>Chatarra|12|—||Piezas y componentes
+    </dd></dl>
+    <dl class="details"><dt>Medallas</dt><dd>
+      Viajero de la Capital|1|—|./assets/ui/personnel-badge.svg|Ha visitado cinco asentamientos
+      <br>Operador de radio [medal]|1|—|./assets/ui/signal-glyph.svg|Ha restaurado una frecuencia
+      <br>Superviviente|1|—|./assets/ui/archive-stamp.svg|Ha completado una travesía
+    </dd></dl>
+    <dl class="details"><dt>Medio de transporte</dt><dd>Motocicleta de recuperación [transport]|1|—|./assets/ui/compass-dial.svg|Vehículo restaurado para rutas del Yermo</dd></dl>
+    <dl class="details"><dt>Estado del vehículo</dt><dd>Operativo · reparaciones pendientes</dd></dl>
+  </div>
 </main>
 <script src="./js/modules/rpg-inventory-reader.js"></script>
 </body>
