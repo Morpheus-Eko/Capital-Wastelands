@@ -691,3 +691,7 @@ body.cw-v2 #cw-viewtopic-root .cw-topic-rules {
     transition: none !important;
   }
 }
+/* Ensure the flip remains functional after the mobile grid override. */
+body.cw-v2 #cw-viewtopic-root .cw-post-profile.is-flipped .cw-post-face-front { display: none !important; }
+body.cw-v2 #cw-viewtopic-root .cw-post-profile.is-flipped .cw-post-face-back { display: block !important; }
+body.cw-v2 #cw-viewtopic-root .cw-post-profile:not(.is-flipped) .cw-post-face-back { display: none !important; }
