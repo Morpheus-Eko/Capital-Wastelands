@@ -69,3 +69,20 @@ Los archivos de GitHub se publicaron sin modificar los templates existentes. Se 
 - «Entrar al sector» como control compacto alineado a la derecha, con marco metálico y acento al pasar el cursor. La portada completa sigue siendo un único enlace.
 - La ruta propia de cada sector, los datos y controles nativos, el inventario RPG y el perfil no se modifican.
 - Prueba de regresión automatizada ajustada para exigir una columna, título visible, imagen más clara, indicadores inferiores y CTA compacto.
+
+
+## v0.24 — Subforos en fichas editoriales Fallout
+
+Referencias visuales: **Stardust, de Ana Codes**, y **BoxCity Reload, de Emme’s Codes**. Se adoptó la composición de imagen, título, resumen, enlaces secundarios, contadores y última publicación, creando CSS y JavaScript propios para la identidad RobCo de Capital Wastelands.
+
+- En la página de sector (?cw_sector=...), cada subforo aparece como una ficha horizontal ancha en una sola columna, con fotografía/arte o imagen de estado, nombre, descripción, accesos y panel de actividad.
+- En escritorio se alternan izquierda y derecha del arte y de las estadísticas; en tablet y móvil la composición se reorganiza en filas legibles.
+- En las páginas nativas /fNN..., cuando existen subforos, se usa el mismo diseño. La lista real de temas, acciones, permisos y paginación no se modifica.
+- Cuando la descripción incluye una imagen, se reutiliza un clon decorativo sin retirar el original; los iconos de estado pequeños no se amplían como fotografías.
+- Se conservaron enlaces originales, cifras reales, avatares y fecha/último tema de Foroactivo. La acción Explorar subforo apunta al mismo destino que el título.
+
+Vistas previas con datos ficticios:
+- https://morpheus-eko.github.io/Capital-Wastelands/preview.html?cw_sector=el-yermo-capital
+- https://morpheus-eko.github.io/Capital-Wastelands/preview-forum.html
+
+Implementación: js/modules/subforum-interior.js; css/subforum-interior.css; js/runtime-master.js v0.24; scripts/validate-sector-portals.js. Sin modificación de templates. No se copia código de terceros.
