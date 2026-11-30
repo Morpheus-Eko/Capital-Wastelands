@@ -47,7 +47,9 @@
   }
   function whenDOM() {
     return new Promise(function (resolve) {
-      if (document.body) resolve();
+      // A body element can exist before Foroactivo has parsed the posts.
+      // Defer all page-specific modules until its HTML is complete.
+      if (document.readyState === "interactive" || document.readyState === "complete") resolve();
       else document.addEventListener("DOMContentLoaded", resolve, { once: true });
     });
   }
