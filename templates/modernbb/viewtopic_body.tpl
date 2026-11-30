@@ -1,4 +1,4 @@
-<!-- Capital Wastelands / viewtopic_body / ModernBB.
+<!-- Capital Wastelands / viewtopic_body / ModernBB v0.4.
      Retains native post variables, permissions, attachments, RPG fields. -->
 <!-- BEGIN switch_plus_menu -->
 <script type="text/javascript">
@@ -63,14 +63,46 @@ showHiddenMessage = function(id) {
             </h2>
             <div class="cw-post-meta-row">
               <div class="cw-post-date">{postrow.displayed.POST_DATE_NEW}</div>
-              <ul class="cw-post-actions">
-                <li><a href="{postrow.displayed.QUOTE_URL}" title="Citar"><span class="cw-action-key"><span>CIT</span></span></a></li>
-                <li><a href="{postrow.displayed.EDIT_URL}" title="Editar"><span class="cw-action-key"><span>EDT</span></span></a></li>
-                <li><a href="{postrow.displayed.DELETE_URL}" title="Borrar"><span class="cw-action-key"><span>DEL</span></span></a></li>
+              <ul class="cw-post-actions" aria-label="Acciones del mensaje">
+                <li><a href="{postrow.displayed.QUOTE_URL}" title="Citar este mensaje"><span class="cw-action-key"><span>CIT</span></span></a></li>
+                <li><span class="cw-native-multiquote" onclick="{postrow.displayed.MULTIQUOTE_URL}" id="post_mq{TOPIC_ID}_{postrow.displayed.U_POST_ID}" role="button" tabindex="0" title="Multicitar mensaje" aria-label="Multicitar mensaje">+ CIT</span></li>
+                <li><a href="{postrow.displayed.EDIT_URL}" title="Editar mensaje"><span class="cw-action-key"><span>EDT</span></span></a></li>
+                <li><a href="{postrow.displayed.DELETE_URL}" title="Eliminar mensaje"><span class="cw-action-key"><span>DEL</span></span></a></li>
+                <li><a href="{postrow.displayed.THANK_URL}" title="Agradecer mensaje"><span class="cw-action-key"><span>GRX</span></span></a></li>
+                <li><a href="{postrow.displayed.IP_URL}" title="Información IP" class="cw-moderation-only"><span class="cw-action-key"><span>IP</span></span></a></li>
+                <li class="cw-native-report" title="Reportar mensaje">{postrow.displayed.REPORT_IMG}</li>
               </ul>
             </div>
           </header>
 
+          <div class="cw-native-votes">
+            <!-- BEGIN switch_vote_active -->
+            <div class="vote">
+              <!-- BEGIN switch_vote -->
+              <a href="{postrow.displayed.switch_vote_active.switch_vote.U_VOTE_PLUS}" class="cw-vote-plus" title="Voto positivo" aria-label="Voto positivo">+</a>
+              <!-- END switch_vote -->
+              <!-- BEGIN switch_vote -->
+              <a href="{postrow.displayed.switch_vote_active.switch_vote.U_VOTE_MINUS}" class="cw-vote-minus" title="Voto negativo" aria-label="Voto negativo">−</a>
+              <!-- END switch_vote -->
+              <!-- BEGIN switch_bar -->
+              <div class="vote-bar" title="{postrow.displayed.switch_vote_active.L_VOTE_TITLE}">
+                <div class="vote-bar-desc">{postrow.displayed.switch_vote_active.L_VOTE_TITLE}</div>
+                <div class="vote-bars">
+                  <!-- BEGIN switch_vote_plus -->
+                  <div class="vote-bar-plus" style="width:{postrow.displayed.switch_vote_active.switch_bar.switch_vote_plus.HEIGHT_PLUS}px;"></div>
+                  <!-- END switch_vote_plus -->
+                  <!-- BEGIN switch_vote_minus -->
+                  <div class="vote-bar-minus" style="width:{postrow.displayed.switch_vote_active.switch_bar.switch_vote_minus.HEIGHT_MINUS}px;"></div>
+                  <!-- END switch_vote_minus -->
+                </div>
+              </div>
+              <!-- END switch_bar -->
+              <!-- BEGIN switch_no_bar -->
+              <div title="{postrow.displayed.switch_vote_active.L_VOTE_TITLE}" class="vote-bar-empty"></div>
+              <!-- END switch_no_bar -->
+            </div>
+            <!-- END switch_vote_active -->
+          </div>
           <div class="cw-post-content content">
             {postrow.displayed.MESSAGE}
             <!-- BEGIN switch_attachments -->
@@ -115,6 +147,9 @@ showHiddenMessage = function(id) {
               <div class="cw-post-rank">{postrow.displayed.POSTER_RANK_NEW}{postrow.displayed.RANK_IMAGE}</div>
               <div class="cw-post-contact">
                 {postrow.displayed.PROFILE_IMG}{postrow.displayed.PM_IMG}{postrow.displayed.EMAIL_IMG}
+                <!-- BEGIN contact_field -->
+                {postrow.displayed.contact_field.CONTENT}
+                <!-- END contact_field -->
               </div>
               <button type="button" class="cw-profile-switch" data-cw-post-flip title="Abrir ficha Pip-Boy">
                 <span>PB</span>
@@ -172,8 +207,28 @@ showHiddenMessage = function(id) {
   <!-- END switch_user_logged_in -->
 
   <!-- BEGIN topicpagination -->
-  <div class="pagination" style="margin-top:12px">{PAGINATION}</div>
+  <div class="cw-topic-pager"><span class="cw-kicker">Páginas del expediente</span><div class="pagination">{PAGINATION}</div></div>
   <!-- END topicpagination -->
+  
+  <section class="cw-topic-admin" aria-label="Herramientas del tema">
+    <div>{S_WATCH_TOPIC}</div>
+    <!-- BEGIN viewtopic_bottom -->
+    <form method="get" action="{S_FORM_MOD_ACTION}" name="cw-moderation">
+      <input type="hidden" name="t" value="{TOPIC_ID}" />
+      <input type="hidden" name="{SECURE_ID_NAME}" value="{SECURE_ID_VALUE}" />
+      <label>{L_MOD_TOOLS}</label>
+      {S_SELECT_MOD}
+      <input class="button2" type="submit" value="{L_GO}" />
+    </form>
+    <div>{S_TOPIC_ADMIN}</div>
+    <!-- END viewtopic_bottom -->
+  </section>
+  <!-- BEGIN show_permissions -->
+  <section class="cw-topic-rules">
+    <span class="cw-kicker">{L_TABS_PERMISSIONS}</span>
+    {S_AUTH_LIST}
+  </section>
+  <!-- END show_permissions -->
 </div>
 
 <!-- BEGIN switch_image_resize -->
