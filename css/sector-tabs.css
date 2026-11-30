@@ -518,3 +518,142 @@ body.cw-v2 #cw-index-root.cw-sectors-compact-ready .cw-forum-detail-tray .cw-for
     transition:none!important;
   }
 }
+
+/* =============================================================
+   v0.22a — RECUADRO AL 50 % DE ALTURA VISUAL
+   Keep the original dark-metal look but reduce the uniform footprint
+   of closed sector tabs: header, typography, previews, spacing, controls.
+   Do not scale the entire DOM with transform (would break hit areas).
+   ============================================================= */
+body.cw-v2 #cw-index-root.cw-sectors-compact-ready .cw-indexbox {
+  gap:8px!important;
+}
+body.cw-v2 #cw-index-root.cw-sectors-compact-ready .cw-sector-tab {
+  border-width:1px!important;
+  border-top-width:3px!important;
+  box-shadow:inset 0 0 0 1px #d7c49117,0 5px 11px #0007!important;
+}
+body.cw-v2 #cw-index-root.cw-sectors-compact-ready .cw-sector-tab > .cw-category-header {
+  grid-template-columns:minmax(0,1fr) minmax(105px,150px)!important;
+  min-height:54px!important;
+  gap:6px!important;
+  padding:10px clamp(7px,1.4vw,14px) 7px!important;
+  border-bottom-width:1px!important;
+}
+body.cw-v2 #cw-index-root.cw-sectors-compact-ready .cw-sector-tab > .cw-category-header::before {
+  top:2px!important;
+  right:9px!important;
+  font-size:7px!important;
+  letter-spacing:.055em!important;
+}
+body.cw-v2 #cw-index-root.cw-sectors-compact-ready .cw-sector-tab > .cw-category-header .cw-sector-number {
+  top:3px!important;left:8px!important;font-size:7px!important;
+}
+body.cw-v2 #cw-index-root.cw-sectors-compact-ready .cw-sector-tab > .cw-category-header > .cw-category-heading,
+body.cw-v2 #cw-index-root.cw-sectors-compact-ready .cw-sector-tab > .cw-category-header > div:first-child {
+  padding:4px 6px 3px!important;
+}
+body.cw-v2 #cw-index-root.cw-sectors-compact-ready .cw-sector-tab > .cw-category-header .cw-kicker {
+  font-size:8px!important;
+  margin-bottom:1px!important;
+  letter-spacing:.08em!important;
+}
+body.cw-v2 #cw-index-root.cw-sectors-compact-ready .cw-sector-tab > .cw-category-header h2 {
+  font-size:clamp(20px,2.2vw,29px)!important;
+  line-height:1!important;
+  letter-spacing:.02em!important;
+}
+body.cw-v2 #cw-index-root.cw-sectors-compact-ready .cw-sector-tab > .cw-category-header .cw-sector-tab-toggle {
+  min-height:30px!important;
+  padding:4px 5px 4px 8px!important;
+  border-width:1px!important;
+  border-bottom-width:2px!important;
+  gap:5px!important;
+  font-size:9px!important;
+  letter-spacing:.03em!important;
+  box-shadow:inset 0 0 0 1px #e8d6a71e,0 3px 7px #0007!important;
+}
+body.cw-v2 #cw-index-root.cw-sectors-compact-ready .cw-sector-tab .cw-sector-toggle-glyph {
+  width:22px!important;
+  height:22px!important;
+  flex-basis:22px!important;
+  font-size:15px!important;
+}
+body.cw-v2 #cw-index-root.cw-sectors-compact-ready .cw-sector-tab-preview {
+  min-height:29px!important;
+  gap:4px!important;
+  padding:4px 8px!important;
+}
+body.cw-v2 #cw-index-root.cw-sectors-compact-ready .cw-sector-tab-count {
+  padding:3px 5px!important;
+  margin-right:2px!important;
+  font-size:8px!important;
+}
+body.cw-v2 #cw-index-root.cw-sectors-compact-ready .cw-sector-preview-link,
+body.cw-v2 #cw-index-root.cw-sectors-compact-ready .cw-sector-preview-more {
+  min-height:24px!important;
+  padding:3px 7px!important;
+  border-width:1px!important;
+  font-size:9px!important;
+  line-height:1.25!important;
+}
+body.cw-v2 #cw-index-root.cw-sectors-compact-ready .cw-sector-tab > .cw-category-body {
+  gap:5px!important;
+  padding:7px clamp(6px,1vw,10px) 9px!important;
+}
+body.cw-v2 #cw-index-root.cw-sectors-compact-ready .cw-sector-tab .cw-category-body > .cw-forum-card.cw-forum-tab {
+  grid-template-columns:clamp(45px,5vw,60px) minmax(0,1fr) clamp(73px,10vw,100px)!important;
+  grid-template-rows:minmax(56px,auto) auto!important;
+  min-height:58px!important;
+  border-left-width:3px!important;
+}
+body.cw-v2 #cw-index-root.cw-sectors-compact-ready .cw-forum-tab > .cw-forum-media {
+  min-height:56px!important;
+  max-height:76px!important;
+  padding:5px!important;
+}
+body.cw-v2 #cw-index-root.cw-sectors-compact-ready .cw-forum-tab > .cw-forum-media img {
+  height:43px!important;
+  max-width:45px!important;
+  padding:3px!important;
+}
+body.cw-v2 #cw-index-root.cw-sectors-compact-ready .cw-forum-tab > .cw-forum-main {
+  padding:7px clamp(7px,1.2vw,12px)!important;
+}
+body.cw-v2 #cw-index-root.cw-sectors-compact-ready .cw-forum-tab .cw-forum-main .forumtitle {
+  font-size:clamp(18px,1.7vw,23px)!important;
+}
+body.cw-v2 #cw-index-root.cw-sectors-compact-ready .cw-forum-tab .cw-forum-main > .cw-forum-desc {
+  font-size:10px!important;
+  margin-top:2px!important;
+}
+body.cw-v2 #cw-index-root.cw-sectors-compact-ready .cw-forum-tab > .cw-forum-reveal {
+  min-height:31px!important;
+  padding:4px!important;
+  gap:4px!important;
+  border-width:1px!important;
+  border-bottom-width:2px!important;
+  font-size:9px!important;
+}
+body.cw-v2 #cw-index-root.cw-sectors-compact-ready .cw-forum-tab > .cw-forum-reveal .cw-forum-reveal-chevron {
+  width:19px!important;height:19px!important;flex-basis:19px!important;
+}
+@media(max-width:760px) {
+  body.cw-v2 #cw-index-root.cw-sectors-compact-ready .cw-sector-tab > .cw-category-header {
+    grid-template-columns:1fr!important;
+    gap:5px!important;
+    padding-top:22px!important;
+  }
+  body.cw-v2 #cw-index-root.cw-sectors-compact-ready .cw-sector-tab > .cw-category-header .cw-sector-tab-toggle {
+    min-height:31px!important;
+    width:min(190px,100%)!important;
+  }
+}
+@media(max-width:510px) {
+  body.cw-v2 #cw-index-root.cw-sectors-compact-ready .cw-sector-tab .cw-category-body > .cw-forum-tab {
+    grid-template-columns:42px minmax(0,1fr) 39px!important;
+  }
+  body.cw-v2 #cw-index-root.cw-sectors-compact-ready .cw-forum-tab .cw-forum-main .forumtitle {
+    font-size:17px!important;
+  }
+}
