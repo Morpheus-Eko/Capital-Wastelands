@@ -27,7 +27,7 @@
         {S_ORDER_SELECT}
       </label>
       {S_HIDDEN_SID}
-      <button class="cw-personnel-submit button2" type="submit" name="submit">{L_SUBMIT}</button>
+      <input class="cw-personnel-submit button2" type="submit" name="submit" value="{L_SUBMIT}" />
     </form>
     <div class="cw-personnel-local">
       <label for="cw-member-page-filter">Filtrar fichas de esta página</label>
