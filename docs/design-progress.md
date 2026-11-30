@@ -121,3 +121,11 @@ El proyecto toma el lenguaje técnico y visual del retrofuturismo y el Yermo Cap
 - `settlement-hub.css`: panel de Accesos al Yermo compacto, 4 tarjetas visibles por ventana, con scroll para las demás. En pantallas muy estrechas se pasa a una columna.
 - `js/master.js` v0.10 usa `window.CW_VERSION` y, al abrir el foro con `?cw_debug=1`, muestra una pequeña etiqueta de versión. Módulos opcionales pueden fallar sin bloquear el resto.
 - GitHub Actions Pages tuvo ejecuciones correctas verificadas por API; no se pudo inspeccionar el HTML efectivo del foro real mediante la herramienta pública. Requiere comprobar que el navegador esté cargando v0.10 y que la página de actividad sea accesible con los permisos del usuario.
+
+## Corrección v0.11 — Navegación persistente sin ventana y temas creados recientemente
+
+- El usuario rechazó la ventana adicional de hotkeys. Se conserva **la botonera horizontal original** creada por el runtime, en su posición natural dentro de la cabecera. Cuando la página se desplaza más allá de ella, `sticky-navigation.js` la fija en el borde superior con una transición breve. Cuando se vuelve arriba, regresa al sitio original. Los nueve enlaces y sus destinos se conservan, así como Ctrl+Shift+1–9.
+- `js/master.js` carga `css/sticky-navigation.css` y `js/modules/sticky-navigation.js` en vez de los módulos `global-hotkeys` anteriores. Sin cambios de templates.
+- `recent-topics.js` corrigió la ruta de Foroactivo: `/search?search_id=activetopics` sin guion bajo, documentada por usuarios de la plataforma. Añade enlaces de última publicación del índice como respaldo fiable y ordena por identificador de tema descendente para representar nuevos temas, no últimos comentarios.
+- El código no inventa datos; utiliza fuentes públicas o accesibles a la sesión activa. **No se pudo inspeccionar el foro objetivo directamente con las herramientas de consulta**, por lo que es necesario confirmar que el nuevo tema de prueba esté efectivamente disponible en una fuente para la sesión del usuario.
+- La vista previa del índice y del terminal carga la nueva barra sticky. Versiones de referencia v0.11.
