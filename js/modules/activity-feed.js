@@ -54,11 +54,16 @@
     });
     if (rows.length <= 4 || list.scrollHeight <= list.clientHeight + 12) return;
     var current = list.scrollTop;
-    var next = rows.find(function(row) { return row.offsetTop - list.offsetTop > current + 4; });
+    var listTop=list.getBoundingClientRect().top;
+    var next = rows.find(function(row) {
+      var position=row.getBoundingClientRect().top-listTop+list.scrollTop;
+      return position>current+4;
+    });
     // Smooth one-message progression. Reset to the first row only after
     // reaching the bottom; no endless, unreadable continuous marquee.
     if (next) {
-      list.scrollTo({top: Math.min(next.offsetTop-list.offsetTop, list.scrollHeight-list.clientHeight),behavior:"smooth"});
+      var target=next.getBoundingClientRect().top-list.getBoundingClientRect().top+list.scrollTop;
+      list.scrollTo({top:Math.min(target,list.scrollHeight-list.clientHeight),behavior:"smooth"});
     } else {
       list.scrollTo({top:0,behavior:"auto"});
     }
