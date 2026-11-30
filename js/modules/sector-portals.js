@@ -44,8 +44,16 @@
     }):[];
   }
   function titleFor(category) {
+    // Foroactivo can leave the category heading empty on some ModernBB
+    // boards; prefer the real category name, then its actual aria label.
     var head=category.querySelector(".cw-category-header h2, .cw-category-header h3");
-    return head?head.textContent.trim():"";
+    var heading=head ? head.textContent.trim() : "";
+    if(heading)return heading;
+    var label=(category.getAttribute("aria-label")||"").trim();
+    if(label && !/^(?:foros|forum|forums|categoria|category)$/i.test(label))return label;
+    var headingLink=category.querySelector(".cw-category-header a[href]");
+    if(headingLink && headingLink.textContent.trim())return headingLink.textContent.trim();
+    return "";
   }
   function imageFor(rows) {
     for(var i=0;i<rows.length;i++){
@@ -89,7 +97,13 @@
     return key;
   }
   function buildCover(category,rows,index,key) {
+    var number=String(index+1).padStart(2,"0");
     var title=titleFor(category);
+    if(!title) {
+      // A real forum name is a safer last resort than a blank cover.
+      var first=rows[0]&&rows[0].querySelector(".cw-forum-main .forumtitle");
+      title=first&&first.textContent.trim() || "SECTOR "+number;
+    }
     var art=imageFor(rows);
     var cover=make("a","cw-sector-cover");
     cover.href=linkTo(key);
@@ -101,7 +115,7 @@
     cover.appendChild(artBox);
     var seal=make("span","cw-sector-cover-seal");
     seal.appendChild(make("span","cw-cover-seal-line","CIVIL DEFENSE / CAPITAL WASTELAND"));
-    seal.appendChild(make("span","cw-cover-seal-number",String(index+1).padStart(2,"0")));
+    seal.appendChild(make("span","cw-cover-seal-number",number));
     cover.appendChild(seal);
     var copy=make("span","cw-sector-cover-copy");
     copy.appendChild(make("span","cw-sector-cover-kicker","ARCHIVO TERRITORIAL · SECTOR "+String(index+1).padStart(2,"0")));
@@ -205,7 +219,7 @@
       group.insertBefore(note,group.firstChild);
     }
   }
-  window.CWSectorPortals=Object.freeze({version:"0.23.0",slug:slug,linkTo:linkTo});
+  window.CWSectorPortals=Object.freeze({version:"0.23.3",slug:slug,linkTo:linkTo});
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});
   else init();
 })();
