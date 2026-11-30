@@ -62,17 +62,27 @@
     group.appendChild(access);
     group.appendChild(recent);
 
-    // Place both modules after the mission carousel and before the other
-    // terminal widgets. No change to board or category render paths.
-    var searches = grid.querySelector(".cw-searches");
-    if (searches) searches.insertAdjacentElement("afterend", group);
-    else grid.insertBefore(group, grid.firstChild);
+    // Keep the existing field manual, administrative notices, external
+    // frequencies and radio cards ABOVE the communications tray. The v0.8
+    // insertion after the carousel pushed them below a very tall panel.
+    // Never replace these cards or native board/category content.
+    grid.appendChild(group);
+
+    // Do not discard any additional modules that might exist in a customized
+    // left rail. Rehome those sections rather than hiding them with the rail.
+    Array.prototype.slice.call(left.children).forEach(function (remaining) {
+      if (remaining === access || remaining === recent) return;
+      if (remaining.nodeType === 1) {
+        remaining.classList.add("cw-portal-recovered-module");
+        group.appendChild(remaining);
+      }
+    });
 
     left.hidden = true;
     root.classList.add("cw-settlement-merged");
     root.dataset.cwSettlementMerged = "true";
     document.dispatchEvent(new CustomEvent("cw:settlement-merged", {
-      detail: { access: true, recent: true, version: "0.8.0" }
+      detail: { access: true, recent: true, version: "0.9.0" }
     }));
   }
   onReady(init);
