@@ -776,3 +776,20 @@ body.cw-v2 :is(
     transition:none!important;
   }
 }
+
+/* Native class names remain on the same elements, so existing Foroactivo
+   topic/post/last-post records are never replaced by decorative clones. */
+body.cw-v2 :is(
+  #cw-index-root.cw-subforum-interior-ready.cw-sector-destination .cw-sector-selected,
+  #cw-viewforum-root.cw-subforum-interior-ready .cw-subforum-archive
+) .cw-subforum-poster .cw-forum-stats.cw-subforum-dossier-stats {
+  flex-shrink:0;
+  min-width:0;
+}
+body.cw-v2 :is(
+  #cw-index-root.cw-subforum-interior-ready.cw-sector-destination .cw-sector-selected,
+  #cw-viewforum-root.cw-subforum-interior-ready .cw-subforum-archive
+) .cw-subforum-poster .cw-forum-last.cw-subforum-last-transmission {
+  min-width:0!important;
+  overflow-wrap:anywhere;
+}
