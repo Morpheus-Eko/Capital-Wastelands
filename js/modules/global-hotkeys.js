@@ -20,7 +20,7 @@
     {label:"Índice",href:"./preview.html",icon:"⌂"},
     {label:"Tablón",href:"./preview.html#cw-settlement-communications",icon:"▤"},
     {label:"Zonas",href:"./preview-forum.html",icon:"⌖"},
-    {label:"Actividad",href:"./preview.html#cw-activity",icon:"◉"},
+    {label:"Actividad",href:"./preview.html#actividad",icon:"◉"},
     {label:"Supervivientes",href:"./preview-members.html",icon:"✦"},
     {label:"Perfil",href:"./preview-profile.html",icon:"♙"},
     {label:"Mensajes",href:"./preview-dispatch.html",icon:"✉"},
