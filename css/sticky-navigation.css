@@ -79,3 +79,6 @@ body.cw-v2 > nav.cw-global-nav.cw-nav-following {
   visibility:visible!important;
   pointer-events:auto!important;
 }
+
+/* A modal terminal takes precedence over the following navigation. */
+body.cw-v2.cw-terminal-open > .cw-global-nav.cw-nav-following {z-index:2147479000!important;pointer-events:none!important;}
