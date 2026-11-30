@@ -435,3 +435,6 @@ body.cw-v2 .cw-new-shortcuts a:hover { background: #38543a; }
 @media (prefers-reduced-motion: reduce) {
   body.cw-v2 * { scroll-behavior: auto !important; transition-duration: .01ms !important; animation: none !important; }
 }
+/* Taller de composición: no cortar fichas largas como en la skin previa. */
+body.cw-v2 .cw-forum-card { height: auto !important; grid-template-rows: minmax(130px,1fr) auto; }
+body.cw-v2 .cw-forum-desc { max-height: none; overflow: visible; }
