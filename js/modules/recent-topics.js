@@ -20,16 +20,17 @@
   }
   function normalizeLabel(text) { return (text || "").replace(/\s+/g, " ").trim(); }
   function getTitle(anchor) {
-    return normalizeLabel(anchor.getAttribute("title") || anchor.textContent || "");
+    return normalizeLabel(anchor.textContent || anchor.getAttribute("title") || "");
   }
   function fromLinks(root, selector, source) {
     var list = [], known = new Set();
     Array.prototype.forEach.call(root.querySelectorAll(selector), function (link) {
       if (list.length >= LIMIT) return;
       var url = topicURL(link.getAttribute("href"));
+      var key = url.split("?")[0].split("#")[0];
       var title = getTitle(link);
-      if (!url || title.length < 3 || known.has(url)) return;
-      known.add(url);
+      if (!url || title.length < 3 || known.has(key)) return;
+      known.add(key);
       var region = link.closest(".mod-recent-row, .topic-row, .topicslist-row, .row, li, tr") || link.parentElement;
       var metaEl = region && region.querySelector("time, .topic-author, .topic-time, .lastpost-author, .date");
       var meta = metaEl ? normalizeLabel(metaEl.textContent).slice(0, 80) : "";
