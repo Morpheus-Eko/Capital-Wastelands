@@ -1,0 +1,181 @@
+/* ==============================================================
+   CAPITAL WASTELANDS / GLOBAL HOTKEY HATCH v0.9
+   Fixed fold-down quick-access window visible from ANY forum page.
+   This is independent of the large command terminal dialog.
+   ============================================================== */
+body.cw-v2 .cw-top-hotkey-launcher {
+  position:fixed !important;
+  top:0 !important;
+  left:50% !important;
+  transform:translateX(-50%) !important;
+  z-index:2147465000 !important;
+  display:inline-flex !important;
+  flex-flow:row nowrap;
+  justify-content:center;align-items:center;
+  gap:11px;
+  width:min(365px,calc(100vw - 42px)) !important;
+  min-width:0 !important;
+  min-height:45px !important;
+  padding:8px 20px 10px !important;
+  margin:0 !important;
+  border:2px solid #b5a070 !important;
+  border-top:0 !important;
+  border-radius:0 0 10px 10px !important;
+  background:
+    linear-gradient(110deg,rgba(20,36,25,.55),rgba(36,37,25,.55)),
+    url("../assets/ui/plate-rivet.svg") center/100% 100% !important;
+  color:#f1dfb6 !important;
+  box-shadow:0 9px 24px #000c,inset 0 0 0 1px #e0c78b4a !important;
+  font:900 11px/1.1 "Courier New",monospace;
+  letter-spacing:.095em;
+  cursor:pointer;
+  text-shadow:0 2px #0e1b12;
+}
+body.cw-v2 .cw-top-hotkey-launcher:is(:hover,:focus-visible) {
+  border-color:#ead1a0 !important;
+  filter:brightness(1.15);
+}
+body.cw-v2 .cw-hotkey-latch-icon {
+  width:25px;height:25px;
+  display:grid;place-items:center;
+  font-size:23px;color:#d1e8aa;
+  text-shadow:0 0 10px #94d79588;
+}
+body.cw-v2 .cw-hotkey-latch-chevron {
+  font-size:18px;color:#d7c895;
+}
+body.cw-v2 .cw-top-hotkeys[hidden] {display:none!important;}
+body.cw-v2 .cw-top-hotkeys {
+  position:fixed!important;
+  z-index:2147466000!important;
+  top:0!important;
+  left:50%!important;
+  transform:translateX(-50%);
+  width:min(1140px,calc(100vw - 22px))!important;
+  min-width:0;
+  max-height:min(690px,calc(100dvh - 24px));
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:17px!important;
+  border:4px ridge #a79164!important;
+  border-top:9px solid #a48859!important;
+  border-radius:0 0 11px 11px;
+  background:
+    linear-gradient(126deg,rgba(39,46,33,.98),rgba(13,31,21,.99) 65%,rgba(38,35,26,.98)),
+    url("../assets/ui/terminal-grid.svg") center/cover !important;
+  box-shadow:0 28px 75px #000e,inset 0 0 0 2px #e4d1a429;
+  animation:cw-hatch-drop .18s ease-out both;
+}
+@keyframes cw-hatch-drop {
+  from {opacity:.55;translate:0 -35px;}
+  to {opacity:1;translate:0 0;}
+}
+body.cw-v2 .cw-top-hotkeys::before {
+  content:"";
+  position:absolute;left:0;right:0;top:0;height:8px;
+  background:url("../assets/ui/hazard-stripe.svg") left / auto 100% repeat-x;
+}
+body.cw-v2 .cw-hotkey-head {
+  display:flex;justify-content:space-between;gap:14px;
+  align-items:center;
+  min-height:68px;
+  padding:9px 12px 17px;
+  border-bottom:2px solid #8f845e;
+}
+body.cw-v2 .cw-hotkey-eyebrow {
+  display:block;margin:0 0 5px;
+  color:#aeca9d;
+  font:800 10px/1.3 "Courier New",monospace;
+  letter-spacing:.15em;text-transform:uppercase;
+}
+body.cw-v2 .cw-hotkey-title {
+  display:block;
+  color:#f1e0ba;
+  font:900 clamp(28px,3.1vw,42px)/1 var(--cw-title-font,Impact,sans-serif);
+  text-transform:uppercase;letter-spacing:.03em;
+}
+body.cw-v2 .cw-hotkey-close {
+  width:44px;height:44px;flex:none;
+  display:grid;place-items:center;
+  border:1px solid #bea579!important;
+  background:url("../assets/ui/plate-rivet.svg") center/100% 100% !important;
+  color:#f4e6c3!important;
+  font:900 28px/1 "Courier New",monospace;
+  cursor:pointer;
+}
+body.cw-v2 .cw-hotkey-grid {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:10px;
+  padding:16px 0 12px;
+}
+body.cw-v2 .cw-hotkey-entry {
+  display:grid!important;
+  grid-template-columns:43px minmax(0,1fr);
+  align-items:center;justify-content:start;
+  gap:9px;
+  min-width:0;min-height:80px;
+  margin:0;padding:9px;
+  border:2px solid #768868!important;
+  border-left:5px solid #bea16d!important;
+  border-radius:3px;
+  background:linear-gradient(115deg,#344635,#15291d)!important;
+  box-shadow:inset 0 0 0 1px #c9d6a01a,0 5px 13px #0008;
+  color:#ede2c0!important;
+  cursor:pointer;
+  text-decoration:none!important;
+  text-align:left;
+}
+body.cw-v2 .cw-hotkey-entry:is(:hover,:focus-visible) {
+  border-color:#c5b385!important;
+  border-left-color:#cfe5aa!important;
+  background:linear-gradient(115deg,#455a40,#213a27)!important;
+}
+body.cw-v2 .cw-hotkey-icon {
+  display:grid;place-items:center;
+  width:43px;height:43px;
+  border:1px solid #9cac7f;
+  border-radius:2px;
+  background:#12271a;
+  color:#d9e5b4;
+  font:900 26px/1 "Courier New",monospace;
+}
+body.cw-v2 .cw-hotkey-copy {display:grid;gap:5px;min-width:0;}
+body.cw-v2 .cw-hotkey-copy strong {
+  color:#f3e3c0;
+  font:900 13px/1.3 "Courier New",monospace;
+  text-transform:uppercase;
+  overflow-wrap:anywhere;
+}
+body.cw-v2 .cw-hotkey-copy small {
+  color:#aaca9d;
+  font:800 9px/1.2 "Courier New",monospace;
+}
+body.cw-v2 .cw-hotkey-command {
+  border-left-color:#a6c292!important;
+}
+body.cw-v2 .cw-hotkey-footer {
+  padding:12px 10px 3px;
+  border-top:1px dashed #827e5a;
+  color:#b5c5a3;
+  font:800 10px/1.4 "Courier New",monospace;
+  text-align:center;
+}
+@media(max-width:1030px) {
+  body.cw-v2 .cw-hotkey-grid {grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+@media(max-width:660px) {
+  body.cw-v2 .cw-top-hotkeys {padding:10px!important;}
+  body.cw-v2 .cw-hotkey-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}
+  body.cw-v2 .cw-hotkey-entry {grid-template-columns:31px minmax(0,1fr);min-height:67px;gap:7px;padding:7px;border-left-width:3px!important;}
+  body.cw-v2 .cw-hotkey-icon {width:31px;height:34px;font-size:21px;}
+  body.cw-v2 .cw-hotkey-copy strong {font-size:10px;}
+  body.cw-v2 .cw-hotkey-copy small {font-size:8px;}
+  body.cw-v2 .cw-hotkey-head {min-height:52px;}
+  body.cw-v2 .cw-hotkey-title {font-size:27px;}
+  body.cw-v2 .cw-hotkey-eyebrow {font-size:8px;}
+  body.cw-v2 .cw-top-hotkey-launcher {min-height:39px!important;padding:6px 12px!important;}
+}
+@media(prefers-reduced-motion:reduce) {
+  body.cw-v2 .cw-top-hotkeys {animation:none!important;}
+}
