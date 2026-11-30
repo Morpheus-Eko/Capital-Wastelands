@@ -198,3 +198,12 @@ body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-inventory-footer {
 @media(prefers-reduced-motion:reduce){
   body.cw-v2 #cw-rpg-inventory-reader * {scroll-behavior:auto!important;animation:none!important;}
 }
+
+/* Presentation-only styles for preview-rpg.html. Production RPG pages do not use these demo classes. */
+body.cw-v2 .cw-rpg-preview-note {max-width:1180px;margin:14px auto 0;padding:12px 17px;border:1px solid #8b7d5c;background:#182a1e;color:#e8dcbd;font:11px/1.5 "Courier New",monospace}
+body.cw-v2 #main-content {width:min(1250px,calc(100% - 24px));margin:25px auto 55px}
+body.cw-v2 .cw-rpg-preview-original {padding:18px;margin-top:20px;border:2px solid #85775c;background:#1c2b20;color:#e0d7ba}
+body.cw-v2 .cw-rpg-preview-original h2 {margin:0 0 13px;font:900 28px Impact,sans-serif}
+body.cw-v2 .cw-rpg-preview-original dl {display:grid;grid-template-columns:minmax(120px,200px) 1fr;padding:9px 12px;gap:15px;border-bottom:1px dashed #7c8669;max-width:100%;overflow-wrap:anywhere}
+body.cw-v2 .cw-rpg-preview-original dt {font-weight:900;color:#aac69d}
+body.cw-v2 .cw-rpg-preview-original dd {margin:0}
