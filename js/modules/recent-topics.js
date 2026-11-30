@@ -101,16 +101,40 @@
         return fromLinks(panel, "a.topictitle[href], .topic-title-container a[href], a[href*='/t']", "search");
       });
   }
+  function mergeTopics(primary, secondary) {
+    var out = [];
+    var seen = new Set();
+    primary.concat(secondary).forEach(function (topic) {
+      if (out.length >= LIMIT) return;
+      var match = String(topic.href || "").match(/\/t(\d+)/i);
+      var id = match ? match[1] : String(topic.href).split("?")[0].split("#")[0];
+      if (!seen.has(id)) { seen.add(id); out.push(topic); }
+    });
+    return out;
+  }
   function refresh() {
     if (loading) return;
     loading = true;
     host.setAttribute("aria-busy", "true");
-    var own = nativeWidget();
-    var source = own.length ? Promise.resolve(own) : publicSearch();
+    var nativeItems = nativeWidget();
+    var source = nativeItems.length >= LIMIT
+      ? Promise.resolve(nativeItems)
+      : publicSearch().then(function (searchItems) {
+          return mergeTopics(nativeItems, searchItems);
+        }).catch(function () {
+          // Keep the native widget when the public search cannot be accessed.
+          return nativeItems;
+        });
     source.then(function (items) {
-      draw(items, items.length
-        ? (own.length ? "Fuente: módulo Últimos temas de Foroactivo" : "Fuente: búsqueda pública de temas activos")
-        : "Sin datos recientes disponibles para esta sesión");
+      var hasNative = items.some(function (item) { return item.source === "widget"; });
+      var hasSearch = items.some(function (item) { return item.source === "search"; });
+      var note = !items.length
+        ? "Sin datos recientes disponibles para esta sesión"
+        : hasNative && hasSearch
+          ? "Fuentes: widget de Foroactivo y temas activos"
+          : hasNative ? "Fuente: módulo Últimos temas de Foroactivo"
+          : "Fuente: búsqueda pública de temas activos";
+      draw(items.slice(0, LIMIT), note);
     }).catch(function () {
       draw([], "No se pudo cargar la actividad; accede a la búsqueda del foro");
     }).finally(function () {
