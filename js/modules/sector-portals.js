@@ -1,0 +1,211 @@
+/* CAPITAL WASTELANDS / SECTOR PORTALS v0.23
+ * Index: each entire category is ONE linked illustrated cover.
+ * Interior: a real, shareable same-domain URL (?cw_sector=slug) that shows
+ * the chosen category with ALL Foroactivo native forum/subforum links.
+ * No accordion, synthetic forum IDs, cross-origin scraping or template edits.
+ */
+(function () {
+  "use strict";
+  if (window.__cwSectorPortalsV023) return;
+  window.__cwSectorPortalsV023 = true;
+
+  var QUERY_KEY = "cw_sector";
+  function make(tag, cls, value) {
+    var node=document.createElement(tag);
+    if(cls)node.className=cls;
+    if(typeof value==="string")node.textContent=value;
+    return node;
+  }
+  function slug(value) {
+    var s=String(value||"").toLowerCase();
+    if(s.normalize)s=s.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+    return s.replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"sector";
+  }
+  function safeImage(value) {
+    if(!value)return "";
+    try {
+      var u=new URL(value,location.href);
+      return /^https?:$/.test(u.protocol)?u.href:"";
+    }catch(e){return "";}
+  }
+  function linkTo(slugName) {
+    // A query-based page deliberately lives inside Foroactivo. We reuse
+    // its original native index rendering, so private/visible forum
+    // permissions and the original U_VIEWFORUM links are always respected.
+    var u=new URL(location.pathname,location.origin);
+    if(slugName)u.searchParams.set(QUERY_KEY,slugName);
+    if(/(?:^|[?&])cw_debug=1(?:&|$)/.test(location.search))u.searchParams.set("cw_debug","1");
+    return u.pathname+u.search;
+  }
+  function rowsFor(category) {
+    var body=category.querySelector(":scope > .cw-category-body");
+    return body?Array.prototype.filter.call(body.children,function(n){
+      return n.classList && n.classList.contains("cw-forum-card");
+    }):[];
+  }
+  function titleFor(category) {
+    var head=category.querySelector(".cw-category-header h2, .cw-category-header h3");
+    return head?head.textContent.trim():"";
+  }
+  function imageFor(rows) {
+    for(var i=0;i<rows.length;i++){
+      var img=rows[i].querySelector(".cw-forum-media img");
+      var url=img&&safeImage(img.getAttribute("src"));
+      if(url)return url;
+    }
+    return "https://morpheus-eko.github.io/Capital-Wastelands/assets/ui/topic-wasteland.svg";
+  }
+  function previewsFor(rows) {
+    var shown=[],seen=new Set();
+    function add(name,topic) {
+      name=String(name||"").trim();
+      if(!name||seen.has(slug(name)))return;
+      seen.add(slug(name));
+      shown.push({name:name,topic:topic||""});
+    }
+    // One entry per parent first, so a category with multiple areas
+    // doesn't show only subforums of the first parent. Then child names.
+    rows.forEach(function(row){
+      var parent=row.querySelector(".cw-forum-main .forumtitle");
+      var child=row.querySelector(".cw-subforum-links a");
+      var last=row.querySelector('.cw-forum-last a[href*="/t"]');
+      add(child?child.textContent:parent&&parent.textContent,last?last.textContent.trim():"");
+    });
+    if(shown.length<4){
+      rows.forEach(function(row){
+        Array.prototype.forEach.call(row.querySelectorAll(".cw-subforum-links a"),function(a){add(a.textContent,"");});
+      });
+    }
+    if(shown.length<4)rows.forEach(function(row){
+      var parent=row.querySelector(".cw-forum-main .forumtitle");
+      add(parent&&parent.textContent,"");
+    });
+    return shown.slice(0,4);
+  }
+  function keyFor(category,index,used) {
+    var base=slug(titleFor(category)||"sector-"+(index+1)),key=base,number=2;
+    while(used.has(key))key=base+"-"+(number++);
+    used.add(key);
+    return key;
+  }
+  function buildCover(category,rows,index,key) {
+    var title=titleFor(category);
+    var art=imageFor(rows);
+    var cover=make("a","cw-sector-cover");
+    cover.href=linkTo(key);
+    cover.dataset.cwSectorKey=key;
+    cover.setAttribute("aria-label","Abrir sector "+title+" y consultar sus subforos");
+    var artBox=make("span","cw-sector-cover-art");
+    var img=make("img");img.loading="lazy";img.decoding="async";img.alt="";
+    img.src=art;artBox.appendChild(img);
+    cover.appendChild(artBox);
+    var seal=make("span","cw-sector-cover-seal");
+    seal.appendChild(make("span","cw-cover-seal-line","CIVIL DEFENSE / CAPITAL WASTELAND"));
+    seal.appendChild(make("span","cw-cover-seal-number",String(index+1).padStart(2,"0")));
+    cover.appendChild(seal);
+    var copy=make("span","cw-sector-cover-copy");
+    copy.appendChild(make("span","cw-sector-cover-kicker","ARCHIVO TERRITORIAL · SECTOR "+String(index+1).padStart(2,"0")));
+    copy.appendChild(make("strong","cw-sector-cover-title",title));
+    copy.appendChild(make("span","cw-sector-cover-description","Explora las localidades, rutas y comunicaciones de este sector."));
+    var preview=make("span","cw-sector-cover-preview");
+    preview.appendChild(make("span","cw-sector-cover-preview-heading","VISTA PREVIA DE SUBFOROS"));
+    var names=make("span","cw-sector-cover-preview-names");
+    previewsFor(rows).forEach(function(item){
+      var row=make("span","cw-sector-cover-preview-entry");
+      row.appendChild(make("strong","",item.name));
+      if(item.topic)row.appendChild(make("small","","Último tema · "+item.topic));
+      names.appendChild(row);
+    });
+    preview.appendChild(names);
+    if(rows.length>4)preview.appendChild(make("span","cw-sector-cover-more","Y otros archivos del sector"));
+    copy.appendChild(preview);
+    cover.appendChild(copy);
+    var cta=make("span","cw-sector-cover-action");
+    cta.appendChild(make("strong","","ENTRAR AL SECTOR"));
+    cta.appendChild(make("span","cw-sector-cover-arrow","↗"));
+    cover.appendChild(cta);
+    return cover;
+  }
+  function buildRouteHeading(category,rows,key) {
+    var outer=make("div","cw-sector-destination-head");
+    var nav=make("nav","cw-sector-destination-nav");
+    nav.setAttribute("aria-label","Navegación del sector");
+    var back=make("a","cw-sector-destination-back","← VOLVER AL ÍNDICE");
+    back.href=linkTo("");
+    nav.appendChild(back);
+    nav.appendChild(make("span","","ROBCO / MAPA DE SECTORES"));
+    outer.appendChild(nav);
+    var hero=make("header","cw-sector-destination-hero");
+    var art=make("div","cw-sector-destination-art");
+    var img=make("img");img.src=imageFor(rows);img.alt="";img.decoding="async";
+    art.appendChild(img);hero.appendChild(art);
+    var copy=make("div","cw-sector-destination-copy");
+    copy.appendChild(make("span","cw-sector-destination-kicker","ARCHIVO TERRITORIAL / VISTA COMPLETA"));
+    var h=make("h1","",titleFor(category));h.id="cw-sector-destination-title";
+    copy.appendChild(h);
+    copy.appendChild(make("p","","Subforos, asentamientos y transmisiones disponibles en este sector."));
+    var meta=make("div","cw-sector-destination-meta");
+    meta.appendChild(make("span","",rows.length+(rows.length===1?" localidad":" localidades")));
+    meta.appendChild(make("span","","Enlaces y registros actualizados por Foroactivo"));
+    copy.appendChild(meta);
+    hero.appendChild(copy);outer.appendChild(hero);
+    var guide=make("div","cw-sector-destination-guide");
+    guide.appendChild(make("strong","","EXPEDIENTES DEL SECTOR"));
+    guide.appendChild(make("span","","Pulsa una localidad o subforo para acceder a sus temas y mensajes."));
+    outer.appendChild(guide);
+    return outer;
+  }
+  function mountRoute(root,group,entries,requested) {
+    var active=entries.find(function(x){return x.key===requested;});
+    if(!active)return false;
+    var board=root.querySelector(".cw-board-anchor");
+    if(!board)return false;
+    root.classList.add("cw-sector-destination");
+    document.body.classList.add("cw-sector-page-active");
+    root.dataset.cwSectorActive=active.key;
+    active.category.classList.add("cw-sector-selected");
+    var heading=buildRouteHeading(active.category,active.rows,active.key);
+    board.insertBefore(heading,group);
+    // All other category sections are still present in the DOM; they are
+    // only excluded from this dedicated view by CSS. No native link,
+    // stat, description, subforum or permission information is deleted.
+    var main=root.querySelector(".cw-index-center");
+    if(main)main.setAttribute("aria-label","Subforos de "+titleFor(active.category));
+    return true;
+  }
+  function mountIndex(root,entries){
+    root.classList.add("cw-sector-cover-index");
+    entries.forEach(function(entry,index){
+      var cat=entry.category;
+      cat.classList.add("cw-sector-as-cover");
+      cat.dataset.cwSectorKey=entry.key;
+      var cover=buildCover(cat,entry.rows,index,entry.key);
+      cat.insertBefore(cover,cat.firstChild);
+    });
+  }
+  function init(){
+    var root=document.getElementById("cw-index-root");
+    if(!root)return;
+    var group=root.querySelector(".cw-board-anchor .cw-indexbox");
+    if(!group)return;
+    var categories=Array.prototype.slice.call(group.children).filter(function(n){
+      return n.classList&&n.classList.contains("cw-category")&&rowsFor(n).length;
+    });
+    if(!categories.length)return;
+    var seen=new Set();
+    var entries=categories.map(function(cat,i){
+      return {category:cat,rows:rowsFor(cat),key:keyFor(cat,i,seen)};
+    });
+    var requested=new URLSearchParams(location.search).get(QUERY_KEY);
+    if(requested && mountRoute(root,group,entries,requested))return;
+    mountIndex(root,entries);
+    // Bad or deleted slug must never strand the user on an empty page.
+    if(requested){
+      var note=make("p","cw-sector-missing","Este sector ya no está disponible. Elige otra portada del índice.");
+      group.insertBefore(note,group.firstChild);
+    }
+  }
+  window.CWSectorPortals=Object.freeze({version:"0.23.0",slug:slug});
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});
+  else init();
+})();
