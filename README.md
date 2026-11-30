@@ -3,7 +3,7 @@
 Skin original y modular para un foro narrativo de **Fallout**, situado antes de los acontecimientos de *Fallout 3* y *Fallout: New Vegas*. Implementación para **Foroactivo ModernBB**.
 
 ## Estado
-**v0.5 — Directorio de supervivientes y fichas personales completas. La base anterior funciona en el foro; las plantillas de las fases recientes requieren validación tras instalarlas en Foroactivo.** El repositorio es completamente independiente de Aeternalis.
+**v0.6 — Terminal de mensajería y editor nativo ornamentado. La nueva capa está en GitHub; las plantillas de mensajes privados requieren instalación y validación en Foroactivo.** El repositorio es completamente independiente de Aeternalis.
 
 ## Filosofía visual
 Retrofuturismo de preguerra + ruinas industriales del Yermo Capital: metal oxidado, papel oficial envejecido, pantallas RobCo, señales de radio, tipografía legible y acentos verdes/ámbar. No convertir cada sección en una pantalla verde; alternar materiales e intensidades.
@@ -54,6 +54,10 @@ Retrofuturismo de preguerra + ruinas industriales del Yermo Capital: metal oxida
 - `css/personnel.css` y `js/modules/personnel.js`: presentación y búsqueda local de fichas, mejoras del inventario.
 - `preview-members.html` y `preview-profile.html`: vistas previas de personal con datos ficticios.
 - `docs/install-personnel.md`: instalación de las plantillas de directorio y perfil y formato de campos RPG.
+- `templates/modernbb/privmsgs_body.tpl` y `privmsgs_read_body.tpl`: nueva bandeja y lector de mensajes privados.
+- `css/dispatch.css` y `js/modules/dispatch.js`: estilo postal industrial, filtro local de bandeja y adornos del editor nativo.
+- `preview-dispatch.html`, `preview-letter.html`, `preview-compose.html`: tres vistas previas ficticias de correspondencia y redacción.
+- `docs/install-dispatch.md`: guía de instalación de mensajes privados y pruebas del editor.
 - `js/legacy-runtime.js`: lógica antigua migrada, sin dominio de pruebas fijado, con el listado antiguo de temas deshabilitado en favor del nuevo módulo.
 - `js/modules/recent-topics.js`: recientes desde widget nativo de Foroactivo o desde búsqueda pública de temas activos. Si no hay datos, muestra un enlace de consulta sin inventar publicaciones.
 - `js/modules/enhancements.js`: navegación, rótulos, accesibilidad y capas narrativas.
