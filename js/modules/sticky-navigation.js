@@ -62,6 +62,7 @@
     // The existing buttons serve as keyboard hotkeys everywhere, including
     // during the body-level fixed position. Never invent destinations.
     document.addEventListener("keydown", function (event) {
+      if (document.body.classList.contains("cw-terminal-open")) return;
       if (!event.ctrlKey || !event.shiftKey || event.altKey || event.metaKey || event.repeat) return;
       var digit = /^Digit([1-9])$/.exec(event.code || "") || /^([1-9])$/.exec(event.key || "");
       if (!digit) return;
