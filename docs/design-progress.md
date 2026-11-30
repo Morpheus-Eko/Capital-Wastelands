@@ -129,3 +129,13 @@ El proyecto toma el lenguaje técnico y visual del retrofuturismo y el Yermo Cap
 - `recent-topics.js` corrigió la ruta de Foroactivo: `/search?search_id=activetopics` sin guion bajo, documentada por usuarios de la plataforma. Añade enlaces de última publicación del índice como respaldo fiable y ordena por identificador de tema descendente para representar nuevos temas, no últimos comentarios.
 - El código no inventa datos; utiliza fuentes públicas o accesibles a la sesión activa. **No se pudo inspeccionar el foro objetivo directamente con las herramientas de consulta**, por lo que es necesario confirmar que el nuevo tema de prueba esté efectivamente disponible en una fuente para la sesión del usuario.
 - La vista previa del índice y del terminal carga la nueva barra sticky. Versiones de referencia v0.11.
+
+## v0.17 — Cabina de navegación en el lateral derecho
+
+- Accesos rápidos deja de ser una isla separada: su misma lista se integra como la primera pieza de una cabina bajo el perfil de Operador.
+- El botón Terminal existente se traslada bajo Accesos, seguido de la tarjeta ilustrada de Galaxy News Radio y los botones de página UP/DN (más enlace administrativo si existe).
+- El conjunto ocupa el hueco derecho, con ancho compacto, scroll interno de accesos y `position:sticky` en escritorio; el margen superior se calcula según la barra horizontal pegajosa del foro.
+- Se conserva la ventana superpuesta original del Terminal como modal por encima de todos los controles. Se conserva el enlace original de la radio; no se agrega reproducción.
+- En móvil queda en el flujo de la página y no tapa el contenido. Fuera del índice Terminal/GNR/UP/DN siguen con su posición anterior.
+- Archivo `css/sidebar-control-hub.css` y módulo `js/modules/sidebar-control-hub.js`, cargados condicionalmente desde `js/runtime-master.js` v0.17. Vista previa `preview.html`, guía `docs/sidebar-control-hub-v017.md`.
+- No se editaron templates de Foroactivo; los nodos originales conservan sus listeners.
