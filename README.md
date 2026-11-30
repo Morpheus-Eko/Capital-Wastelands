@@ -16,7 +16,7 @@ Skin original y modular para un foro narrativo de **Fallout**, situado antes de 
 Abre la terminal desde el botón flotante **TERMINAL** o con **Ctrl+K** (fuera de un editor). Permite localizar zonas reales desde enlaces disponibles, consultar recientes y guardar favoritos en el navegador. Sin solicitudes adicionales al servidor y sin transmitir el historial a GitHub.
 
 ## Estado
-**v0.17 — Cabina lateral derecha: Accesos rápidos + Terminal + Galaxy News Radio + UP/DN siguen el scroll bajo la barra horizontal, con controles compactos y sin cambiar templates de Foroactivo.**
+**v0.18 — Revisión del inventario RPG original y visor Pip-Boy de solo lectura conectado a las hojas de personaje nativas de Foroactivo, preservando datos y permisos.**
 
 ## Filosofía visual
 Retrofuturismo de preguerra + ruinas industriales del Yermo Capital: metal oxidado, papel oficial envejecido, pantallas RobCo, señales de radio, tipografía legible y acentos verdes/ámbar. No convertir cada sección en una pantalla verde; alternar materiales e intensidades.
@@ -125,3 +125,15 @@ El mismo botón Terminal, la tarjeta GNR Radio, la botonera UP/DN y la lista de 
 - `css/sidebar-control-hub.css`: panel compacto adaptable y seguimiento de scroll.
 - `docs/sidebar-control-hub-v017.md`: estructura, comportamiento y pruebas.
 
+
+## Inventario RPG recuperado (v0.18)
+
+El respaldo del sistema original permite mostrar equipo, mochila, cantidades, usos, imágenes, S.P.E.C.I.A.L. y medallas desde los campos del perfil de Foroactivo. Se añadió un **lector complementario de solo lectura** para las rutas de hoja RPG nativa `/u<ID>rpgsheet`, sin tocar los formularios ni inventar contenidos.
+
+- `js/modules/rpg-inventory-reader.js` — lector del formato original de objetos `Nombre|Cantidad|Usos|Imagen|Descripción`.
+- `css/rpg-inventory-reader.css` — ficha visual Pip-Boy adaptable.
+- `preview-rpg.html` — demostración con datos ficticios.
+- `docs/inventory-rpg-audit-v018.md` — auditoría de lo encontrado, límites y pruebas pendientes en el foro real.
+- `scripts/validate-rpg-inventory.js` — pruebas automáticas de compatibilidad y lectura segura.
+
+El **estado de los inventarios reales y los permisos de edición no se ha podido verificar en el foro** desde esta conexión; la actualización no escribe en esos datos. GitHub gestiona la interfaz; la hoja RPG nativa continúa siendo la fuente de verdad.
