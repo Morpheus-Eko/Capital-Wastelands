@@ -321,3 +321,283 @@ body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-recent-panel .cw-latest-sou
     transition: none;
   }
 }
+
+/* ==================================================================
+   v0.9 · Compact integrated communications / recovered prior panels
+   The entire native topic feed remains available; only the viewport
+   shows four records. Auto-advance is handled by JS when appropriate.
+   ================================================================== */
+body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-grid > .cw-portal-recovered-module,
+body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-grid > .cw-portal-card {
+  min-width:0;
+}
+body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-subsystems {
+  grid-template-columns: minmax(0,1fr) minmax(0,1.15fr);
+  align-items:start !important;
+  margin-top: 3px;
+}
+body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-subsystems > .cw-portal-recovered-module {
+  grid-column:1 / -1;
+  min-width:0;
+}
+body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-subsystems > .cw-portal-access-panel,
+body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-subsystems > .cw-portal-recent-panel {
+  min-height:0 !important;
+  height:auto !important;
+  max-height:none !important;
+  overflow:visible !important;
+  align-self:start;
+  padding:13px !important;
+}
+body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-access-panel .cw-dock-scroll {
+  height:330px !important;
+  max-height:330px !important;
+  min-height:0 !important;
+  overflow-y:auto !important;
+}
+body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-access-panel .cw-dock-links {
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:8px;
+}
+body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-access-panel .cw-dock-link {
+  min-height:64px !important;
+  grid-template-columns:45px minmax(0,1fr) !important;
+  padding:7px !important;
+  gap:9px !important;
+}
+body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-access-panel .cw-dock-link img {
+  height:50px !important;
+  width:45px !important;
+  border-width:1px;
+}
+body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-subsystems :is(.cw-portal-access-panel,.cw-portal-recent-panel) > .cw-dock-title {
+  min-height:55px !important;
+  padding-top:10px;
+  padding-bottom:10px;
+  margin:-13px -13px 10px !important;
+}
+body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-recent-panel .cw-latest-heading {
+  min-height:40px !important;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+  gap:7px;
+  margin:5px 0 9px !important;
+}
+body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-recent-panel .cw-latest-heading .cw-latest-note {
+  max-width:none;
+}
+body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-recent-panel .cw-latest-heading button {
+  min-height:34px !important;
+  padding:7px 10px !important;
+  font:800 9px/1.2 "Courier New",monospace;
+}
+body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-recent-panel .cw-latest-autoscroll-toggle {
+  border:1px solid #8b9872 !important;
+  color:#def1bd !important;
+  background:linear-gradient(120deg,#304a34,#1a2f20) !important;
+  cursor:pointer;
+  border-radius:2px;
+}
+body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-recent-panel .cw-latest-autoscroll-toggle[aria-pressed="true"] {
+  border-color:#b8c596 !important;
+  color:#e5d5ad !important;
+}
+body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-recent-panel .cw-latest-list {
+  /* Four records, about 80 px each. The rest remain scrollable. */
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) !important;
+  grid-auto-rows:max-content !important;
+  align-content:start !important;
+  gap:7px !important;
+  height:346px !important;
+  min-height:0 !important;
+  max-height:346px !important;
+  width:100% !important;
+  margin:0 !important;
+  padding:2px 5px 2px 0 !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  scroll-padding-top:3px;
+  scrollbar-width:thin;
+  scrollbar-color:#91b58b #15251a;
+  overscroll-behavior:contain;
+}
+body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-recent-panel .cw-latest-list > li {
+  position:relative;
+  display:grid !important;
+  grid-template-columns:70px minmax(0,1fr) !important;
+  grid-template-rows:auto auto !important;
+  align-content:center !important;
+  align-items:center !important;
+  column-gap:12px !important;
+  row-gap:3px !important;
+  float:none !important;
+  clear:both !important;
+  width:100% !important;
+  min-width:0 !important;
+  min-height:78px !important;
+  height:auto !important;
+  margin:0 !important;
+  padding:7px 12px 7px 7px !important;
+  border:1px solid #657b62;
+  border-left:4px solid #9ebd8c;
+  border-radius:3px;
+  background:
+    linear-gradient(105deg,rgba(42,63,45,.97),rgba(13,31,22,.98)) !important;
+  box-shadow:inset 0 0 0 1px #d9e9ab10,0 4px 10px #0006;
+  overflow:hidden;
+}
+body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-recent-panel .cw-latest-list > li::before {
+  content: "" !important;
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:4px;
+  width:3px;
+  height:auto;
+  border:0;
+  background:#b9d29d;
+  opacity:.6;
+  pointer-events:none;
+}
+body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-recent-panel .cw-latest-list > li::after {
+  content:"" !important;
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:auto;
+  right:0;
+  width:3px;
+  height:auto;
+  background:linear-gradient(180deg,transparent,#82b88855,transparent);
+  pointer-events:none;
+}
+body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-recent-panel .cw-latest-list > li:is(:hover,:focus-within) {
+  border-color:#d2b478;
+  border-left-color:#c9d6a3;
+  background:linear-gradient(105deg,#38533d,#1c3323) !important;
+  box-shadow:0 0 0 1px #b4d78f4a,inset 0 0 18px #80b4851b;
+}
+body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-recent-panel .cw-latest-record-art {
+  grid-column:1;
+  grid-row:1 / 3;
+  align-self:stretch;
+  display:grid;
+  place-items:center;
+  width:68px;
+  height:65px;
+  margin:0 !important;
+  padding:4px;
+  border:1px solid #a28f66;
+  background:#17271d;
+  box-shadow:0 3px 9px #0008;
+  position:relative;
+}
+body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-recent-panel .cw-latest-record-art img {
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  object-fit:cover !important;
+  opacity:.96;
+  filter:sepia(.08);
+}
+body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-recent-panel .cw-latest-record-art::after {
+  content:"◉";
+  position:absolute;
+  top:-5px;
+  right:-5px;
+  display:grid;
+  place-items:center;
+  width:20px;
+  height:20px;
+  border:1px solid #92c187;
+  border-radius:50%;
+  background:#1a3320;
+  color:#c1e3a8;
+  font:800 12px "Courier New",monospace;
+  box-shadow:0 0 8px #90d17f42;
+}
+body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-recent-panel .cw-latest-list a.cw-latest-topic {
+  display:block !important;
+  grid-column:2;
+  grid-row:1;
+  width:100% !important;
+  min-width:0;
+  margin:0 !important;
+  padding:0 !important;
+  color:#f3e6c5 !important;
+  text-decoration:none;
+  font:900 clamp(13px,1.15vw,16px)/1.25 "Trebuchet MS","Segoe UI",sans-serif;
+  letter-spacing:.01em;
+  overflow-wrap:anywhere;
+}
+body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-recent-panel .cw-latest-list .cw-latest-meta {
+  display:block !important;
+  grid-column:2;
+  grid-row:2;
+  width:100% !important;
+  min-width:0;
+  margin:0 !important;
+  padding:0 !important;
+  color:#b6d2a2 !important;
+  font:10px/1.25 "Courier New",monospace;
+  overflow-wrap:anywhere;
+}
+body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-recent-panel .cw-latest-source {
+  min-height:24px;
+  margin:9px 0 0 !important;
+}
+body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-recent-panel .cw-latest-list > li:not(:has(.cw-latest-record-art)) {
+  grid-template-columns:1fr !important;
+  padding-left:15px !important;
+}
+body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-recent-panel .cw-latest-list > li:not(:has(.cw-latest-record-art)) > a {
+  grid-column:1;
+}
+/* Restore all other existing portal cards by showing them *before* this tray.
+   Previous v0.8 inserted the tall tray after the carousel and pushed the
+   manual, notices, external channels and radio far below the fold. */
+body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-grid > .cw-portal-card:not(.cw-searches) {
+  min-height:0 !important;
+}
+@media (max-width:1370px) {
+  body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-subsystems {
+    grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);
+  }
+  body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-access-panel .cw-dock-links {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  }
+}
+@media (max-width:1040px) {
+  body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-subsystems {
+    grid-template-columns:1fr !important;
+  }
+  body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-access-panel .cw-dock-scroll {
+    height:235px !important;
+    max-height:235px !important;
+  }
+}
+@media (max-width:470px) {
+  body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-access-panel .cw-dock-links {
+    grid-template-columns:1fr !important;
+  }
+  body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-recent-panel .cw-latest-list {
+    height:340px !important;
+    max-height:340px !important;
+  }
+  body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-recent-panel .cw-latest-list > li {
+    grid-template-columns:58px minmax(0,1fr) !important;
+    gap:9px !important;
+  }
+  body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-recent-panel .cw-latest-record-art {
+    width:56px;height:59px;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-recent-panel .cw-latest-list {
+    scroll-behavior:auto !important;
+  }
+}
