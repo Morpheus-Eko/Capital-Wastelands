@@ -26,7 +26,8 @@
     if (!layout || !left || !grid) return;
     // Both widgets must exist before collapsing the left column. Otherwise
     // leave the old layout unchanged rather than make live elements disappear.
-    var access = left.querySelector(".cw-dock:has(.cw-dock-links)");
+    var access = left.querySelector(".cw-dock");
+    if (access && !access.querySelector(".cw-dock-links")) access = null;
     var recent = left.querySelector(".cw-latest-dock");
     if (!access || !recent) return;
 
