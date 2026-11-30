@@ -5,6 +5,7 @@
 (function() {
   "use strict";
   var dock, trigger, grid, readyLinks = false;
+  var PREVIEW = /\/preview(?:-[a-z-]+)?\.html$/i.test(location.pathname);
   var sections = [
     {label:"Índice",href:"/",icon:"⌂"},
     {label:"Tablón",href:"/#cw-portal-title",icon:"▤"},
@@ -15,6 +16,16 @@
     {label:"Mensajes",href:"/privmsg?folder=inbox",icon:"✉"},
     {label:"Buscar",href:"/search",icon:"⌕"}
   ];
+  if (PREVIEW) sections = [
+    {label:"Índice",href:"./preview.html",icon:"⌂"},
+    {label:"Tablón",href:"./preview.html#cw-settlement-communications",icon:"▤"},
+    {label:"Zonas",href:"./preview-forum.html",icon:"⌖"},
+    {label:"Actividad",href:"./preview.html#cw-activity",icon:"◉"},
+    {label:"Supervivientes",href:"./preview-members.html",icon:"✦"},
+    {label:"Perfil",href:"./preview-profile.html",icon:"♙"},
+    {label:"Mensajes",href:"./preview-dispatch.html",icon:"✉"},
+    {label:"Buscar",href:"./preview-terminal.html",icon:"⌕"}
+  ];
   function element(name,className,text) {
     var node=document.createElement(name);
     if(className)node.className=className;
@@ -23,7 +34,7 @@
   }
   function safePath(href) {
     try {
-      var u=new URL(href,location.origin);
+      var u=new URL(href,location.href);
       if(u.origin!==location.origin || !/^https?:$/.test(u.protocol))return "";
       return u.pathname+u.search+u.hash;
     } catch(e){return "";}
@@ -93,6 +104,7 @@
       closeDock(false);
       var launcher=document.getElementById("cw-terminal-launcher");
       if(launcher)launcher.click();
+      else if(PREVIEW)location.assign(safePath("./preview-terminal.html"));
     });
     grid.appendChild(command);
     readyLinks=!!nativeNav;
