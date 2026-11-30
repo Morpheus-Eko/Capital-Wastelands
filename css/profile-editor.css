@@ -545,3 +545,17 @@ body.cw-v2.cw-page-profile-edit .cw-profile-demo-disclaimer {
 body.cw-v2.cw-page-profile-edit .cw-profile-demo-disclaimer strong {
   color:#f1dfb5;
 }
+
+/* Fall back to the class added by our adapter in case Foroactivo uses a
+   different ID for the profile edit tab strip. */
+body.cw-v2.cw-page-profile-edit .cw-editor-native-tabs {
+  clear:both!important;
+  float:none!important;
+  width:100%!important;
+  margin-bottom:18px!important;
+  border-color:#a79368!important;
+}
+body.cw-v2.cw-page-profile-edit .cw-editor-native-tabs a:focus-visible {
+  outline:2px solid #c5dc9f!important;
+  outline-offset:2px;
+}
