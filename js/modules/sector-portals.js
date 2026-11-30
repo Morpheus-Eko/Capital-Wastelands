@@ -21,6 +21,13 @@
     if(s.normalize)s=s.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
     return s.replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"sector";
   }
+  function cleanTitle(value) {
+    // Foroactivo may expose a literal escaped category heading such as
+    // "<H2> ZONA ADMIN </H2>". Treat it as a label, never as HTML.
+    return String(value||"").replace(/&lt;/gi,"<").replace(/&gt;/gi,">")
+      .replace(/<\/?\s*h[1-6](?:\s+[^>]*)?>/gi,"")
+      .replace(/\s+/g," ").trim();
+  }
   function safeImage(value) {
     if(!value)return "";
     try {
@@ -44,29 +51,46 @@
     }):[];
   }
   function titleFor(category) {
-    // Foroactivo can leave the category heading empty on some ModernBB
-    // boards; prefer the real category name, then its actual aria label.
     var head=category.querySelector(".cw-category-header h2, .cw-category-header h3");
-    var heading=head ? head.textContent.trim() : "";
+    var heading=head ? cleanTitle(head.textContent) : "";
     if(heading)return heading;
-    var label=(category.getAttribute("aria-label")||"").trim();
+    var label=cleanTitle(category.getAttribute("aria-label"));
     if(label && !/^(?:foros|forum|forums|categoria|category)$/i.test(label))return label;
     var headingLink=category.querySelector(".cw-category-header a[href]");
-    if(headingLink && headingLink.textContent.trim())return headingLink.textContent.trim();
+    if(headingLink && cleanTitle(headingLink.textContent))return cleanTitle(headingLink.textContent);
     return "";
   }
-  function imageFor(rows) {
+  function coverTone(title,rows,index) {
+    var words=slug(title+" "+rows.slice(0,2).map(function(r){
+      var a=r.querySelector(".forumtitle");return a ? a.textContent : "";
+    }).join(" "));
+    if(/admin|norma|reglamento|sistema|codigo|guia|protocolo|soporte|staff/.test(words))return "admin";
+    if(/comunidad|presentacion|bienvenida|buzon|rol|usuario|social|off-rol/.test(words))return "community";
+    if(/refugio|vault|bunker|tecnolog|subterraneo/.test(words))return "vault";
+    return index%2 ? "community" : "wasteland";
+  }
+  function imageFor(rows,category,index) {
+    // Images explicitly placed in forum descriptions take precedence.
+    // Folder-status icons are tiny and should never be blown up as scenery.
     for(var i=0;i<rows.length;i++){
-      var img=rows[i].querySelector(".cw-forum-media img");
-      var url=img&&safeImage(img.getAttribute("src"));
+      var photo=rows[i].querySelector(".cw-forum-desc img");
+      var url=photo&&safeImage(photo.getAttribute("src"));
       if(url)return url;
+      var own=rows[i].style&&rows[i].style.getPropertyValue("--cw-forum-image");
+      var match=own&&own.match(/^\s*url\(\s*["']?([^"'\)]+)["']?\s*\)\s*$/i);
+      if(match && safeImage(match[1]))return safeImage(match[1]);
+      var img=rows[i].querySelector(".cw-forum-media img");
+      var src=img&&img.getAttribute("src") || "";
+      if(src && !/(?:folder|status|icon|f_old|f_new|no_new|forum_[a-z]+)\b/i.test(src)
+          && img && img.naturalWidth>=260 && safeImage(src))return safeImage(src);
     }
-    return "https://morpheus-eko.github.io/Capital-Wastelands/assets/ui/topic-wasteland.svg";
+    var tone=coverTone(titleFor(category),rows,index||0);
+    return "https://morpheus-eko.github.io/Capital-Wastelands/assets/ui/sector-"+tone+".svg";
   }
   function previewsFor(rows) {
     var shown=[],seen=new Set();
     function add(name,topic) {
-      name=String(name||"").trim();
+      name=cleanTitle(name);
       if(!name||seen.has(slug(name)))return;
       seen.add(slug(name));
       shown.push({name:name,topic:topic||""});
@@ -102,10 +126,12 @@
     if(!title) {
       // A real forum name is a safer last resort than a blank cover.
       var first=rows[0]&&rows[0].querySelector(".cw-forum-main .forumtitle");
-      title=first&&first.textContent.trim() || "SECTOR "+number;
+      title=first&&cleanTitle(first.textContent) || "SECTOR "+number;
     }
-    var art=imageFor(rows);
+    var tone=coverTone(title,rows,index);
+    var art=imageFor(rows,category,index);
     var cover=make("a","cw-sector-cover");
+    cover.dataset.cwCoverTone=tone;
     cover.href=linkTo(key);
     cover.dataset.cwSectorKey=key;
     cover.setAttribute("aria-label","Abrir sector "+title+" y consultar sus subforos");
@@ -121,6 +147,9 @@
     copy.appendChild(make("span","cw-sector-cover-kicker","ARCHIVO TERRITORIAL · SECTOR "+String(index+1).padStart(2,"0")));
     copy.appendChild(make("strong","cw-sector-cover-title",title));
     copy.appendChild(make("span","cw-sector-cover-description","Explora las localidades, rutas y comunicaciones de este sector."));
+    copy.appendChild(make("span","cw-sector-cover-meta",rows.length+(rows.length===1?" archivo disponible":" archivos disponibles")));
+    cover.appendChild(copy);
+    var bottom=make("span","cw-sector-cover-bottom");
     var preview=make("span","cw-sector-cover-preview");
     preview.appendChild(make("span","cw-sector-cover-preview-heading","VISTA PREVIA DE SUBFOROS"));
     var names=make("span","cw-sector-cover-preview-names");
@@ -132,12 +161,12 @@
     });
     preview.appendChild(names);
     if(rows.length>4)preview.appendChild(make("span","cw-sector-cover-more","Y otros archivos del sector"));
-    copy.appendChild(preview);
-    cover.appendChild(copy);
+    bottom.appendChild(preview);
     var cta=make("span","cw-sector-cover-action");
     cta.appendChild(make("strong","","ENTRAR AL SECTOR"));
     cta.appendChild(make("span","cw-sector-cover-arrow","↗"));
-    cover.appendChild(cta);
+    bottom.appendChild(cta);
+    cover.appendChild(bottom);
     return cover;
   }
   function buildRouteHeading(category,rows,key) {
@@ -151,7 +180,7 @@
     outer.appendChild(nav);
     var hero=make("header","cw-sector-destination-hero");
     var art=make("div","cw-sector-destination-art");
-    var img=make("img");img.src=imageFor(rows);img.alt="";img.decoding="async";
+    var img=make("img");img.src=imageFor(rows,category,0);img.alt="";img.decoding="async";
     art.appendChild(img);hero.appendChild(art);
     var copy=make("div","cw-sector-destination-copy");
     copy.appendChild(make("span","cw-sector-destination-kicker","ARCHIVO TERRITORIAL / VISTA COMPLETA"));
@@ -170,7 +199,9 @@
     return outer;
   }
   function mountRoute(root,group,entries,requested) {
-    var active=entries.find(function(x){return x.key===requested;});
+    var active=entries.find(function(x){
+      return x.key===requested || x.legacyKey===requested;
+    });
     if(!active)return false;
     var board=root.querySelector(".cw-board-anchor");
     if(!board)return false;
@@ -208,7 +239,9 @@
     if(!categories.length)return;
     var seen=new Set();
     var entries=categories.map(function(cat,i){
-      return {category:cat,rows:rowsFor(cat),key:keyFor(cat,i,seen)};
+      var raw=cat.querySelector(".cw-category-header h2, .cw-category-header h3");
+      return {category:cat,rows:rowsFor(cat),key:keyFor(cat,i,seen),
+        legacyKey:raw?slug(raw.textContent):""};
     });
     var requested=new URLSearchParams(location.search).get(QUERY_KEY);
     if(requested && mountRoute(root,group,entries,requested))return;
@@ -219,7 +252,9 @@
       group.insertBefore(note,group.firstChild);
     }
   }
-  window.CWSectorPortals=Object.freeze({version:"0.23.3",slug:slug,linkTo:linkTo});
+  window.CWSectorPortals=Object.freeze({
+    version:"0.25.0",slug:slug,linkTo:linkTo,cleanTitle:cleanTitle
+  });
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});
   else init();
 })();
