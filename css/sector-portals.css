@@ -697,11 +697,11 @@ body.cw-v2 #cw-index-root.cw-sector-destination .cw-sector-selected .cw-forum-la
 }
 @media(max-width:620px) {
   body.cw-v2 #cw-index-root.cw-sector-cover-index .cw-sector-as-cover > .cw-sector-cover {
-    min-height:280px!important;
-    padding:13px!important;
+    min-height:295px!important;
+    padding:14px!important;
   }
   body.cw-v2 #cw-index-root.cw-sector-cover-index .cw-sector-cover-title {
-    font-size:clamp(28px,9vw,43px)!important;
+    font-size:clamp(35px,8.5vw,55px)!important;
   }
   body.cw-v2 #cw-index-root.cw-sector-cover-index .cw-sector-cover-preview-entry small {max-width:180px;}
   body.cw-v2 #cw-index-root.cw-sector-destination .cw-sector-destination-hero {
