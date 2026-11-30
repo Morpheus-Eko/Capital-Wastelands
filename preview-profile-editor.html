@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capital Wastelands · Configuración del expediente RobCo</title>
+<link rel="stylesheet" href="./css/legacy-foundation.css">
+<link rel="stylesheet" href="./css/wasteland.css">
+<link rel="stylesheet" href="./css/ornaments.css">
+<link rel="stylesheet" href="./css/profile-editor.css">
+</head>
+<body class="cw-v2 cw-skin-ready">
+<header id="cw-global-header">
+  <div class="cw-home-banner cw-frame cw-screen-lines">
+    <div class="cw-home-device"></div>
+    <div class="cw-home-copy"><span class="cw-kicker">TERMINAL DE ACCESO / ROBCO</span><h1>Capital Wastelands</h1><p>Área civil de gestión de expedientes</p></div>
+    <div class="cw-radial"></div>
+  </div>
+  <nav class="cw-global-nav cw-frame">
+    <a class="cw-nav-key" href="./preview.html"><span>ÍNDICE</span></a>
+    <a class="cw-nav-key" href="./preview-members.html"><span>MIEMBROS</span></a>
+    <a class="cw-nav-key is-active" href="./preview-profile-editor.html"><span>PERFIL</span></a>
+    <a class="cw-nav-key" href="./preview-rpg.html"><span>INVENTARIO</span></a>
+  </nav>
+  <div class="cw-signal-strip"><span>● ENLACE ESTABLECIDO / VISTA PREVIA DE CUENTA</span><span>ROB-CO · SESIÓN DE DEMOSTRACIÓN</span></div>
+</header>
+<main id="main-content">
+  <div class="cw-profile-demo-disclaimer" role="note">
+    <strong>VISTA PREVIA — DATOS FICTICIOS.</strong> No hay cuenta real ni cambios guardables.
+    Esta página reproduce la estructura de edición de Foroactivo para probar el diseño.
+    <a href="./preview-profile.html">Volver al perfil</a>
+  </div>
+  <nav id="tabs" aria-label="Secciones de configuración del perfil">
+    <ul>
+      <li class="activetab"><a href="#registro" aria-current="page">Informaciones</a></li>
+      <li><a href="#preferencias">Preferencias</a></li>
+      <li><a href="#avatar">Avatar</a></li>
+      <li><a href="#registro">Amigos e ignorados</a></li>
+      <li><a href="#preferencias">Miembros que sigue</a></li>
+      <li><a href="#preferencias">Notificaciones</a></li>
+      <li><a href="#registro">Temas supervisados</a></li>
+      <li><a href="#preferencias">Favoritos</a></li>
+      <li><a href="./preview-rpg.html">Inventario del personaje</a></li>
+    </ul>
+  </nav>
+  <div id="cp-main">
+    <form id="register" aria-label="Campos de demostración del perfil">
+      <section class="panel" id="registro">
+        <div class="inner">
+          <h2>Información de Registro</h2>
+          <p>Los campos marcados con un asterisco * son obligatorios.</p>
+          <fieldset>
+            <dl><dt><label for="demo-user">Nombre del Usuario · *</label></dt><dd><input type="text" id="demo-user" name="username" value="Superviviente 101" readonly></dd></dl>
+            <dl><dt><label for="demo-email">Dirección de correo electrónico · *</label></dt><dd><input type="email" id="demo-email" name="email" placeholder="usuario@ejemplo.invalid"></dd></dl>
+            <dl><dt><label for="demo-pass">Cambiar tu contraseña · *</label></dt><dd><input type="password" id="demo-pass" name="password" placeholder="••••••••"></dd></dl>
+          </fieldset>
+        </div>
+      </section>
+      <section class="panel" id="personal">
+        <div class="inner">
+          <h2>Perfil personalizado</h2>
+          <p>Estos datos definen la presentación del usuario dentro de la comunidad.</p>
+          <fieldset>
+            <dl><dt>Género</dt><dd>
+              <label><input type="radio" name="demo-gender"> Masculino</label>
+              <label><input type="radio" name="demo-gender"> Femenino</label>
+              <label><input type="radio" name="demo-gender" checked> Otro / prefiero no decirlo</label>
+            </dd></dl>
+            <dl><dt>Fecha de nacimiento</dt><dd><label>Día <select><option>Ningún</option><option>10</option></select></label><label>Mes <select><option>Ningún</option><option>Marzo</option></select></label><label>Año <input type="number" value="0" min="0" max="2099"></label></dd></dl>
+            <dl><dt><label for="demo-location">Localización</label></dt><dd><input id="demo-location" type="text" placeholder="Un asentamiento del Yermo Capital"></dd></dl>
+            <dl><dt><label for="demo-occupation">Ocupación</label></dt><dd><input id="demo-occupation" type="text" placeholder="Explorador, médico, chatarrero..."></dd></dl>
+            <dl><dt><label for="demo-description">Descripción del personaje</label></dt><dd><textarea id="demo-description" rows="4" placeholder="Breve registro civil del personaje"></textarea></dd></dl>
+          </fieldset>
+        </div>
+      </section>
+      <section class="panel" id="preferencias">
+        <div class="inner">
+          <h2>Preferencias de comunicación</h2>
+          <fieldset>
+            <dl><dt>Recibir avisos de mensajes</dt><dd><label><input type="radio" name="demo-notifications" checked> Sí</label><label><input type="radio" name="demo-notifications"> No</label></dd></dl>
+            <dl><dt>Preferencias de visualización</dt><dd><label><input type="checkbox" checked> Mostrar imágenes</label><label><input type="checkbox"> Ocultar firmas</label></dd></dl>
+          </fieldset>
+        </div>
+      </section>
+      <section class="panel" id="avatar">
+        <div class="inner">
+          <h2>Avatar</h2>
+          <p>Los controles para cargar o seleccionar imágenes siguen siendo los originales en Foroactivo.</p>
+          <fieldset>
+            <dl><dt>Retrato de demostración</dt><dd><img src="./assets/ui/personnel-badge.svg" width="140" height="140" alt="Emblema ficticio de operador"></dd></dl>
+            <dl><dt><label for="demo-avatar">Dirección del avatar</label></dt><dd><input type="url" id="demo-avatar" placeholder="https://ejemplo.invalid/mi-retrato.jpg"></dd></dl>
+          </fieldset>
+        </div>
+      </section>
+      <fieldset class="submit-buttons">
+        <button type="button" class="button1" disabled title="Solo demostración; no guarda datos">GUARDAR (DEMO)</button>
+        <a class="button2" href="./preview-profile.html">VOLVER AL PERFIL</a>
+      </fieldset>
+    </form>
+  </div>
+</main>
+<script src="./js/modules/profile-editor.js"></script>
+</body>
+</html>
