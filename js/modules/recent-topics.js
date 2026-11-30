@@ -1,0 +1,137 @@
+/* Capital Wastelands — latest topics / v0.1
+ * Prefer native Forumactivo widget; otherwise query public active-topics search.
+ * Never invent or hardcode topic activity.
+ */
+(function () {
+  "use strict";
+  var LIMIT = 10;
+  var host = document.querySelector("[data-cw-latest-side]");
+  if (!host) return;
+
+  var parent = host.closest(".cw-latest-dock") || host.parentElement;
+  var loading = false;
+
+  function topicURL(href) {
+    try {
+      var url = new URL(href, location.origin);
+      if (url.origin !== location.origin || !/^\/t\d+(?:[-/?#]|$)/i.test(url.pathname + url.search + url.hash)) return "";
+      return url.href;
+    } catch (e) { return ""; }
+  }
+  function normalizeLabel(text) { return (text || "").replace(/\s+/g, " ").trim(); }
+  function getTitle(anchor) {
+    return normalizeLabel(anchor.getAttribute("title") || anchor.textContent || "");
+  }
+  function fromLinks(root, selector, source) {
+    var list = [], known = new Set();
+    Array.prototype.forEach.call(root.querySelectorAll(selector), function (link) {
+      if (list.length >= LIMIT) return;
+      var url = topicURL(link.getAttribute("href"));
+      var title = getTitle(link);
+      if (!url || title.length < 3 || known.has(url)) return;
+      known.add(url);
+      var region = link.closest(".mod-recent-row, .topic-row, .topicslist-row, .row, li, tr") || link.parentElement;
+      var metaEl = region && region.querySelector("time, .topic-author, .topic-time, .lastpost-author, .date");
+      var meta = metaEl ? normalizeLabel(metaEl.textContent).slice(0, 80) : "";
+      list.push({ href: url, title: title, meta: meta, source: source });
+    });
+    return list;
+  }
+  function nativeWidget() {
+    var direct = document.querySelector("#recent_topics, #comments_scroll_div, [data-module='recent_topics']");
+    if (direct) {
+      var items = fromLinks(direct, "a[href*='/t']", "widget");
+      if (items.length) return items;
+    }
+    var modules = document.querySelectorAll(".module, .widget, .module-border, .portal-module");
+    for (var i = 0; i < modules.length; i += 1) {
+      var heading = modules[i].querySelector(".h3, h2, h3, .module-title");
+      if (heading && /últimos temas|ultimos temas|recent topics|latest topics/i.test(heading.textContent || "")) {
+        var topics = fromLinks(modules[i], "a[href*='/t']", "widget");
+        if (topics.length) return topics;
+      }
+    }
+    return [];
+  }
+  function draw(items, note) {
+    host.replaceChildren();
+    if (!items.length) {
+      var li = document.createElement("li");
+      var link = document.createElement("a");
+      link.href = "/search?search_id=active_topics";
+      link.textContent = "Consultar actividad del foro";
+      li.appendChild(link);
+      host.appendChild(li);
+    }
+    items.forEach(function (item) {
+      var li = document.createElement("li");
+      var link = document.createElement("a");
+      link.href = item.href;
+      link.className = "cw-latest-topic";
+      link.textContent = item.title;
+      li.appendChild(link);
+      if (item.meta) {
+        var meta = document.createElement("small");
+        meta.className = "cw-latest-meta";
+        meta.textContent = item.meta;
+        li.appendChild(meta);
+      }
+      host.appendChild(li);
+    });
+    var caption = parent.querySelector(".cw-latest-note");
+    if (!caption) {
+      caption = document.createElement("p");
+      caption.className = "cw-latest-note";
+      parent.appendChild(caption);
+    }
+    caption.textContent = note;
+    host.dataset.cwRecentState = items.length ? "ready" : "empty";
+  }
+  function publicSearch() {
+    // Search is same-origin, and respects each visitor's permissions.
+    return fetch("/search?search_id=active_topics", { credentials: "same-origin" })
+      .then(function (response) {
+        if (!response.ok) throw Error("HTTP " + response.status);
+        return response.text();
+      })
+      .then(function (html) {
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        var panel = doc.querySelector(".topicslist, .forumbg, #main-content") || doc;
+        return fromLinks(panel, "a.topictitle[href], .topic-title-container a[href], a[href*='/t']", "search");
+      });
+  }
+  function refresh() {
+    if (loading) return;
+    loading = true;
+    host.setAttribute("aria-busy", "true");
+    var own = nativeWidget();
+    var source = own.length ? Promise.resolve(own) : publicSearch();
+    source.then(function (items) {
+      draw(items, items.length
+        ? (own.length ? "Fuente: módulo Últimos temas de Foroactivo" : "Fuente: búsqueda pública de temas activos")
+        : "Sin datos recientes disponibles para esta sesión");
+    }).catch(function () {
+      draw([], "No se pudo cargar la actividad; accede a la búsqueda del foro");
+    }).finally(function () {
+      loading = false;
+      host.removeAttribute("aria-busy");
+    });
+  }
+
+  var tools = document.createElement("div");
+  tools.className = "cw-latest-heading";
+  var label = document.createElement("span");
+  label.className = "cw-latest-note";
+  label.textContent = "Frecuencia del Yermo";
+  var refreshButton = document.createElement("button");
+  refreshButton.type = "button";
+  refreshButton.className = "cw-latest-refresh";
+  refreshButton.textContent = "Actualizar";
+  refreshButton.setAttribute("aria-label", "Actualizar temas recientes");
+  refreshButton.addEventListener("click", refresh);
+  tools.appendChild(label);
+  tools.appendChild(refreshButton);
+  parent.insertBefore(tools, host);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", refresh, { once: true });
+  else refresh();
+})();
