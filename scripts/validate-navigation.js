@@ -57,13 +57,17 @@ function checkPreview(file) {
 }
 function main(){
   checkJS("js/master.js");
+  checkJS("js/runtime-master.js");
   checkJS("js/modules/navigation-terminal.js");
   checkCSS("css/navigation-terminal.css");
   checkPreview("preview-terminal.html");
   const master=read("js/master.js");
-  assert.match(master,/VERSION = "\d+\.\d+\.\d+"/,"El maestro debe declarar una versión semántica");
-  assert.match(master,/css\("css\/navigation-terminal\.css"\)/,"Falta la carga CSS");
-  assert.match(master,/js\("js\/modules\/navigation-terminal\.js"\)/,"Falta la carga JS");
+  const runtime=read("js/runtime-master.js");
+  assert.match(master,/runtime-master\\.js/,"Falta el lanzador de runtime en master.js");
+  assert.match(master,/build-info\\.js/,"Falta el identificador de despliegue");
+  assert.match(runtime,/VERSION = "\\d+\\.\\d+\\.\\d+"/,"Runtime sin versión semántica");
+  assert.match(runtime,/css\\("css\\/navigation-terminal\\.css"\\)/,"Falta la carga CSS");
+  assert.match(runtime,/js\\("js\\/modules\\/navigation-terminal\\.js"\\)/,"Falta la carga JS");
   const terminal=read("js/modules/navigation-terminal.js");
   assert.doesNotMatch(terminal,/\bfetch\s*\(|\bXMLHttpRequest\b/,
     "La terminal no debe hacer peticiones remotas");
