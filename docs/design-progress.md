@@ -103,3 +103,13 @@ El proyecto toma el lenguaje técnico y visual del retrofuturismo y el Yermo Cap
 - `js/master.js` v0.8.0 distribuye todo desde GitHub.
 - **No se modifican templates de Foroactivo ni el módulo de navegación global v0.7**.
 - Guía `docs/install-settlement-hub.md`.
+
+## Ajuste de usabilidad v0.9 — Tablón, terminal y hotkeys
+
+- `Nuevos temas` pasa a una sola columna de registros anchos con iconos/miniaturas originales y cuatro entradas visibles; avanza por registros ~cada 5,1 s, con pausa por interacción y preferencia de movimiento reducido.
+- Se restauró la visibilidad de Manual de campo, Avisos, Frecuencias y Radio por encima de las comunicaciones.
+- La botonera superior desplegable tiene hasta cinco accesos por fila en escritorio y permanece disponible en todas las páginas. Atajos Ctrl+Shift+1–9.
+- El terminal grande se hizo más alto y compacto para mostrar al menos cinco enlaces completos en ventanas de escritorio habituales, con scroll en móviles pequeños.
+- Solo GitHub: `css/settlement-hub.css`, `js/modules/settlement-hub.js`, `js/modules/activity-feed.js`, `css/global-hotkeys.css`, `js/modules/global-hotkeys.js`, `css/navigation-terminal.css` y `js/master.js` v0.9.0.
+- Vistas previas `preview.html` y `preview-terminal.html`; guía `docs/terminal-updates-v09.md`.
+- Pendiente validar visualmente en el foro real tras despliegue de GitHub Pages.
