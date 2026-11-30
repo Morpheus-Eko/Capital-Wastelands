@@ -104,3 +104,15 @@ Portada/tablón; categorías; últimos temas (widget nativo y fallbacks); navega
 - `js/master.js`: deja de cargar `global-hotkeys` y carga `sticky-navigation`. Los archivos antiguos quedan en el repositorio como histórico, sin ejecución.
 - `js/modules/recent-topics.js`: reemplaza `active_topics` (incorrecto) por `activetopics`, añade las últimas publicaciones visibles en el índice y ordena por ID de tema descendente para representar temas recién creados. Refresca sin caché.
 - Para diagnosticar la versión en el foro: `?cw_debug=1`. Se requiere verificar en la sesión real que el tema de prueba sea visible según permisos.
+
+## Actualización automática y caché (v0.13)
+
+**El único script instalado en Foroactivo permanece igual:** `https://morpheus-eko.github.io/Capital-Wastelands/js/master.js`. No hay que sustituir templates ni agregar cargadores.
+
+- `js/master.js`: bootstrap pequeño y estable. Consulta `js/build-info.js?cw_refresh=<timestamp>` mediante una etiqueta `script` para evitar depender de CORS.
+- `.github/workflows/pages.yml`: genera `js/build-info.js` en cada despliegue exitoso con el SHA exacto del commit publicado.
+- `js/runtime-master.js`: programa principal. Se carga con `?v=<SHA>` y carga **cada módulo JavaScript y hoja CSS con ese mismo SHA**, de modo que una nueva publicación no reutiliza los archivos viejos.
+- `?cw_debug=1` en el índice muestra `Capital Wastelands v0.13.0 · build <SHA>`, permitiendo distinguir una versión actual de una copia anterior. El interruptor `?cw_off=1` sigue desactivando todo el cargador.
+
+**Importante:** la primera migración puede verse retrasada porque el navegador o la CDN todavía conserven el `master.js` antiguo sin parámetro de versión. Una vez recibida esta nueva versión del bootstrap, las siguientes publicaciones utilizarán automáticamente la versión exacta de los archivos y no requerirán cambios en Foroactivo. Un refresco forzado del navegador permite comprobar la caché local, pero no confirma por sí solo el estado de la CDN.
+
