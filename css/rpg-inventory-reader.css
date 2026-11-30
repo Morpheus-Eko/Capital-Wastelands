@@ -1,209 +1,800 @@
-/*
- * CAPITAL WASTELANDS — Native RPG inventory reader v0.18
- * Additive, read-only view. Never hides the actual editor or saved fields.
- */
+/* ===============================================================
+   CAPITAL WASTELANDS / INTERACTIVE RPG PAPERDOLL v0.20
+   Classic roleplaying equipment UI with native Foroactivo data.
+   Main view: portrait + SPECIAL / 7 slots + character / HP DEF + mount.
+   Popup layers: backpack & slot lists / medallion / transport.
+   =============================================================== */
+body.cw-v2 #cw-profile-root.cw-rpg-layout-ready .cw-profile-extras,
+body.cw-v2 #cw-profile-root.cw-rpg-layout-ready [data-cw-inventory-modal] {
+  display:none!important;
+}
 body.cw-v2 #cw-rpg-inventory-reader {
-  width:min(1280px,100%);
-  margin:20px auto 28px;
-  padding:clamp(13px,2vw,26px);
-  border:4px ridge #a38b60;
-  border-top:8px double #c6af76;
+  --cw-rpg-brass:#c7ad75;
+  --cw-rpg-green:#b6d6a0;
+  width:min(1580px,100%)!important;
+  max-width:none!important;
+  min-width:0;
+  margin:20px auto 34px!important;
+  padding:clamp(10px,1.4vw,22px)!important;
+  color:#e8dfbc!important;
+  border:5px ridge #ad9467!important;
+  border-top:8px double #d2b57e!important;
   border-radius:5px;
-  color:#e7e1c6;
-  background:
-    linear-gradient(130deg,rgba(29,42,29,.98),rgba(9,26,18,.99) 72%),
-    url("../assets/ui/pipboy-console.svg") right top/auto 300px no-repeat;
-  box-shadow:inset 0 0 0 2px #c0b18638,0 22px 50px #000a;
   box-sizing:border-box;
+  background:
+    linear-gradient(125deg,rgba(43,47,33,.96),rgba(10,25,18,.98) 35%,rgba(18,38,23,.98) 78%,rgba(42,36,25,.95)),
+    url("../assets/ui/terminal-grid.svg") center/cover!important;
+  box-shadow:0 21px 54px #000d,inset 0 0 0 2px #d7bf8b32!important;
 }
 body.cw-v2 #cw-rpg-inventory-reader * {box-sizing:border-box;}
 body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-inventory-head {
-  padding:12px 16px 19px;
-  margin:0 0 16px;
+  position:relative;
   text-align:center;
-  border:2px solid #94815e;
-  border-bottom:4px double #c7af7b;
-  background:linear-gradient(105deg,rgba(40,51,36,.94),rgba(14,34,22,.94)),
+  margin:0 0 15px;
+  padding:15px 12px 17px;
+  border:2px solid #b9a174;
+  border-bottom:5px double #bca277;
+  background:
+    linear-gradient(100deg,#414a35e8,#192f20ee 50%,#414a35e8),
     url("../assets/ui/terminal-grid.svg") center/cover;
+  box-shadow:inset 0 0 0 1px #e0cc9b20,0 5px 17px #0007;
 }
-body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-inventory-kicker {
-  display:block;margin-bottom:7px;
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-inventory-kicker,
+body.cw-v2 .cw-rpg-overlay .cw-rpg-modal-titles small {
+  display:block;
+  color:#c4d9a9;
   font:800 10px/1.4 "Courier New",monospace;
-  color:#bad3a5;letter-spacing:.12em;text-transform:uppercase;
-}
-body.cw-v2 #cw-rpg-inventory-reader h2 {
-  margin:0;
-  color:#f1dfb8;
-  font:900 clamp(30px,4vw,51px)/1 var(--cw-title-font,Impact,sans-serif);
-  text-shadow:2px 2px #071109;
   text-transform:uppercase;
+  letter-spacing:.18em;
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-inventory-head h2 {
+  margin:3px 0 0;
+  color:#f1dfb4!important;
+  font:900 clamp(29px,3.3vw,48px)/1.08 var(--cw-title-font,Impact,sans-serif)!important;
+  text-transform:uppercase;
+  text-shadow:2px 3px #0a140e;
 }
 body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-inventory-head p {
-  margin:10px auto 0;
-  max-width:70ch;color:#cad9b9;
-  font:11px/1.6 "Courier New",monospace;
+  margin:8px auto 0;
+  color:#c4cdb1;
+  font:11px/1.5 "Courier New",monospace;
 }
-body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-inventory-section {
-  border:1px solid #708369;
-  border-left:4px solid #9db584;
-  margin:12px 0;
-  background:rgba(8,24,15,.88);
-  overflow:hidden;
-}
-body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-inventory-section > summary {
-  display:flex;justify-content:space-between;
-  align-items:center;gap:12px;
-  min-height:53px;padding:12px 15px;
-  cursor:pointer;
-  color:#f2e4bd;
-  background:linear-gradient(120deg,#3a4c38,#1c3223);
-  list-style-position:inside;
-}
-body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-inventory-section > summary strong {
-  font:900 20px/1.2 var(--cw-title-font,Impact,sans-serif);
-  text-transform:uppercase;
-}
-body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-inventory-section > summary small {
-  font:800 10px/1.3 "Courier New",monospace;
-  color:#bad5a6;text-align:right;
-}
-body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-inventory-grid {
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-main-layout {
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:12px;
-  padding:15px;
+  grid-template-columns:minmax(218px,.92fr) minmax(390px,1.78fr) minmax(197px,.77fr);
+  gap:clamp(10px,1.2vw,18px);
+  align-items:stretch;
+  width:100%;
 }
-body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-inventory-item {
-  display:grid;grid-template-columns:70px minmax(0,1fr);
-  gap:11px;
-  align-items:center;
-  min-height:105px;
-  padding:10px;
-  border:1px solid #8a805e;
-  border-left:3px solid #b9a271;
-  background:linear-gradient(125deg,#303d2e,#14251a);
-  box-shadow:0 6px 13px #0006;
-}
-body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-inventory-item-art {
-  display:grid;place-items:center;
-  height:77px;
-  padding:4px;
-  border:1px solid #93865e;
-  background:#112017 url("../assets/ui/equipment-slot.svg") center/cover;
-}
-body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-inventory-item-art img {
-  width:100%;height:100%;
-  object-fit:contain;
-}
-body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-inventory-fallback {
-  color:#c2d4a7;
-  font:900 33px/1 "Courier New",monospace;
-}
-body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-inventory-item-data {min-width:0;}
-body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-inventory-item-data strong {
-  display:block;
-  color:#f0e0b9;
-  font:900 13px/1.25 "Courier New",monospace;
-  overflow-wrap:anywhere;
-}
-body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-inventory-item-data p {
-  margin:5px 0 0;color:#bed0b1;
-  font:10px/1.45 "Courier New",monospace;
-  white-space:pre-wrap;overflow-wrap:anywhere;
-}
-body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-inventory-tags {
-  display:flex;flex-wrap:wrap;
-  gap:5px;margin-top:9px;
-}
-body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-inventory-tags span {
-  padding:4px 7px;
-  border:1px solid #748467;
-  color:#c7e2aa;
-  background:#182c1d;
-  font:800 9px/1.2 "Courier New",monospace;
-}
-body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-equipped-grid {
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:10px;padding:13px;
-}
-body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-equipped-slot {
-  border:1px solid #7b825c;
-  background:linear-gradient(135deg,#1f3525,#15251a);
-  padding:8px;
+body.cw-v2 #cw-rpg-inventory-reader :is(.cw-rpg-character-panel,.cw-rpg-paperdoll,.cw-rpg-right-panel) {
   min-width:0;
+  border:2px solid #8f825e;
+  background:linear-gradient(145deg,#253a28ef,#0e2619f7 64%,#293728eb),
+    url("../assets/ui/terminal-grid.svg") center/cover;
+  box-shadow:0 10px 26px #0009,inset 0 0 0 1px #d4c08c22;
 }
-body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-equipment-label {
-  display:block;
-  color:#c8d6ad;
-  text-transform:uppercase;
-  font:900 10px/1.4 "Courier New",monospace;
-  text-align:center;
-  margin-bottom:7px;
-}
-body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-equipped-slot .cw-rpg-inventory-item {
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-character-panel {
   display:flex;
   flex-direction:column;
   align-items:stretch;
+  gap:12px;
+  padding:11px;
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-section-plaque {
   text-align:center;
-  gap:7px;
-  padding:8px;
-  min-height:142px;
+  border:1px solid #a28d64;
+  border-bottom:3px double #c4a971;
+  padding:11px 6px;
+  background:#344333;
 }
-body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-equipped-slot .cw-rpg-inventory-item-art {
-  height:65px;width:100%;max-width:100px;margin:auto;
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-section-plaque small {
+  display:block;color:#b8cda7;
+  font:800 9px/1.4 "Courier New",monospace;
+  letter-spacing:.13em;text-transform:uppercase;
 }
-body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-special-strip {
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-section-plaque h3 {
+  color:#eedcb8;
+  font:900 clamp(20px,2.3vw,29px)/1.05 var(--cw-title-font,Impact,sans-serif);
+  text-transform:uppercase;overflow-wrap:anywhere;
+  margin:5px 0 0;
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-character-portrait {
+  position:relative;
+  width:100%;
+  aspect-ratio:3/4;
+  max-height:360px;
+  margin:0 auto;
+  overflow:hidden;
+  padding:5px;
+  border:4px ridge #a68f62;
+  background:#0b2118 url("../assets/ui/personnel-badge.svg") center/65% no-repeat;
+  box-shadow:0 5px 18px #000a,inset 0 0 0 1px #d2b68060;
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-character-portrait::after {
+  content:"IDENTIFICACIÓN / ROBCO";
+  position:absolute;left:6px;right:6px;bottom:6px;
+  background:#0d241acc;
+  color:#d3b77f;
+  font:800 9px/1.5 "Courier New",monospace;
+  text-align:center;
+  padding:5px;
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-character-portrait img {
+  display:block!important;
+  width:100%!important;height:100%!important;
+  object-fit:cover!important;
+  object-position:center!important;
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-specials {
+  margin:0;padding:10px 7px 13px;
+  border:1px solid #8b9066;
+  background:#101f16;
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-specials h3 {
+  margin:0 0 10px;
+  padding:6px 3px 8px;
+  border-bottom:1px dashed #9fa476;
+  text-align:center;
+  color:#dacfaa;
+  letter-spacing:.16em;
+  font:900 14px/1.4 "Courier New",monospace;
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-specials-grid {
   display:grid;
   grid-template-columns:repeat(7,minmax(0,1fr));
-  padding:15px;gap:8px;
+  gap:3px;
 }
-body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-special-stat {
-  display:grid;justify-items:center;align-content:center;
-  gap:8px;min-height:82px;
-  padding:10px 5px;
-  border:1px solid #718365;
-  background:#1c3223;
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-special-cell {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+  padding:8px 0;
+  border:1px solid #7a8060;
+  background:linear-gradient(125deg,#314938,#14281d);
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-special-cell strong {
+  font:900 15px/1 "Courier New",monospace;color:#e6d4a4;
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-special-cell span {
+  font:900 13px/1 "Courier New",monospace;color:#bce1a4;
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-relicary,
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-transport,
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-slot {
+  cursor:pointer;
+  color:#edd9a9!important;
+  font-family:"Courier New",monospace;
+  text-decoration:none;
+  border-radius:3px;
+  transition:filter .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+body.cw-v2 #cw-rpg-inventory-reader :is(.cw-rpg-relicary,.cw-rpg-transport,.cw-rpg-slot):is(:hover,:focus-visible) {
+  filter:brightness(1.18);
+  border-color:#d3c18a!important;
+  box-shadow:0 0 0 2px #9ecc8e50,inset 0 0 17px #7ac58b20;
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-relicary {
+  display:grid!important;
+  grid-template-columns:63px minmax(0,1fr);
+  gap:9px;
+  align-items:center;
+  width:100%!important;
+  margin-top:auto!important;
+  padding:9px!important;
+  border:2px solid #ab9062;
+  background:linear-gradient(125deg,#45432d,#172d20);
+  text-align:left;
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-relicary-art {
+  width:63px;height:70px;
+  display:block;
+  border:1px solid #a79061;
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-relicary-art img {width:100%;height:100%;object-fit:contain;}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-relicary-copy {min-width:0;display:grid;gap:6px;}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-relicary-copy strong {
+  font:900 12px/1.3 "Courier New",monospace;
+  overflow-wrap:anywhere;
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-relicary-copy small {
+  color:#b3c9a3;font:10px/1.3 "Courier New",monospace;
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-paperdoll {
+  display:flex;flex-direction:column;
+  align-items:stretch;
+  gap:8px;
+  padding:10px;
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-paperdoll-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:9px;
+  padding:10px 12px;
+  border:1px solid #a28c5e;
+  border-bottom:3px double #c0a774;
+  background:linear-gradient(120deg,#3d4c34,#183021);
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-paperdoll-head strong {
+  font:900 22px/1 var(--cw-title-font,Impact,sans-serif);
+  color:#e8dcba;
+  letter-spacing:.04em;
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-paperdoll-head span,
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-paperdoll-foot span {
+  font:800 9px/1.4 "Courier New",monospace;
+  color:#b4cc9d;
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-paperdoll-stage {
+  display:grid!important;
+  grid-template-columns:minmax(98px,1fr) minmax(160px,1.75fr) minmax(98px,1fr);
+  grid-template-rows:73px repeat(3,minmax(128px,1fr));
+  gap:8px;
+  min-width:0;
+  min-height:580px;
+  padding:12px 8px 15px;
+  align-items:stretch;
+  border:2px inset #6f8163;
+  background:radial-gradient(circle at 50% 45%,#32563c 0,#0e2417 72%),url("../assets/ui/terminal-grid.svg") center/cover;
+  box-shadow:inset 0 0 35px #000a;
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-paperdoll-screen {
+  position:relative;
+  grid-column:2;
+  grid-row:2 / 5;
+  min-width:0;min-height:0;
+  overflow:hidden;
+  border:1px solid #6c856b;
+  background:#0a2016;
+  box-shadow:inset 0 0 0 1px #9cc49330;
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-paperdoll-screen img {
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;height:100%;
+  object-fit:contain;
+  filter:sepia(.05) saturate(.88);
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-slot {
+  display:flex!important;
+  flex-direction:column;
+  justify-content:space-between;
+  align-items:center;
+  gap:7px;
+  width:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  height:auto!important;
+  padding:7px 5px 9px!important;
+  margin:0!important;
+  border:2px solid #918562!important;
+  background:linear-gradient(145deg,rgba(53,69,48,.97),rgba(12,33,22,.97))!important;
+  box-shadow:inset 0 0 0 1px #d5be8826,0 4px 12px #0008;
+  overflow:hidden;
   text-align:center;
 }
-body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-special-stat span {
-  color:#b7d39f;
-  font:800 9px/1.3 "Courier New",monospace;
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-slot-head {grid-area:1 / 2;}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-slot-chest {grid-area:2 / 1;}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-slot-arms {grid-area:2 / 3;}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-slot-legs {grid-area:3 / 1;}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-slot-weapon {grid-area:3 / 3;}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-slot-offhand {grid-area:4 / 1;}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-slot-backpack {grid-area:4 / 3;}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-slot-art {
+  display:grid;place-items:center;
+  flex:1;
+  width:100%;
+  max-height:72px;
+  min-height:28px;
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-slot-head .cw-rpg-slot-art {max-height:25px;}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-slot-art img {
+  display:block;
+  width:100%;
+  height:100%;
+  max-height:66px;
+  object-fit:contain;
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-slot-glyph {
+  color:#b1d79e;
+  font:900 clamp(21px,2.5vw,40px)/1 "Courier New",monospace;
+  text-shadow:0 0 9px #80bf7655;
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-slot-copy {
+  width:100%;min-width:0;
+  display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  gap:4px;
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-slot-copy strong {
+  color:#ecdaa9;
+  font:900 clamp(10px,.96vw,13px)/1.1 "Courier New",monospace;
   overflow-wrap:anywhere;
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-slot-copy small {
+  color:#b9d2a9;
+  font:9px/1.3 "Courier New",monospace;
+  overflow-wrap:anywhere;
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-paperdoll-foot {
+  margin-top:auto;
+  padding:12px 7px;
+  display:grid;
+  gap:4px;
+  border-top:1px dashed #839b74;
+  text-align:center;
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-right-panel {
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  padding:11px;
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-vitals {
+  padding:12px 8px 16px;
+  border:1px solid #96855f;
+  background:linear-gradient(130deg,#273a29,#14291c);
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-vitals h3 {
+  margin:0 0 14px;
+  padding:6px 4px 10px;
+  border-bottom:1px dashed #87946a;
+  text-align:center;
+  color:#f0ddb5;
+  font:900 17px/1.2 var(--cw-title-font,Impact,sans-serif);
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-meter {
+  display:grid;gap:7px;
+  margin:15px 0 5px;
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-meter-line {
+  display:flex;justify-content:space-between;gap:8px;
+  color:#d7e5b7;
+  font:800 10px/1.3 "Courier New",monospace;
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-meter-line span {
+  color:#efe0bc;text-align:right;
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-meter-track {
+  display:block;
+  height:22px;
+  padding:3px;
+  background:#091811;
+  border:2px inset #849275;
+  overflow:hidden;
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-meter-fill {
+  display:block;
+  width:0;height:100%;
+  background:repeating-linear-gradient(90deg,#7caf72 0 13px,#b4dba1 13px 15px,#58885c 15px 19px);
+  box-shadow:0 0 10px #8ccc8299;
+  transition:width .22s ease;
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-meter-def .cw-rpg-meter-fill {
+  background:repeating-linear-gradient(90deg,#b49869 0 13px,#e0c48c 13px 15px,#8e784c 15px 19px);
+  box-shadow:0 0 10px #b69b6099;
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-meter-track.is-unknown {
+  background:repeating-linear-gradient(120deg,#192d20 0 8px,#253c29 8px 14px);
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-transport {
+  display:grid!important;
+  align-items:stretch;
+  justify-items:center;
+  gap:8px;
+  width:100%!important;
+  min-width:0!important;
+  padding:11px!important;
+  border:2px solid #b4a06f!important;
+  background:linear-gradient(145deg,#434632,#192f20)!important;
+  text-align:center;
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-transport-kicker,
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-transport-action {
+  color:#b9d5a0;
+  font:900 9px/1.4 "Courier New",monospace;
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-transport strong {
+  color:#edd9b5;
+  font:900 17px/1.2 var(--cw-title-font,Impact,sans-serif);
   text-transform:uppercase;
 }
-body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-special-stat strong {
-  color:#f1e2bf;
-  font:900 22px/1 "Courier New",monospace;
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-transport-art {
+  display:grid;place-items:center;
+  width:100%;
+  aspect-ratio:5/4;
+  border:3px ridge #8c825e;
+  background:#142c1b;
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-transport-art img {
+  display:block;width:100%;height:100%;
+  object-fit:contain;
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-transport-label {
+  color:#d8debd;
+  font:800 11px/1.4 "Courier New",monospace;
+  overflow-wrap:anywhere;
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-console-notes {
+  margin-top:auto;
+  display:grid;gap:8px;
+  padding:13px 9px;
+  border:1px dashed #718966;
+  color:#a6c5a0;
+  font:10px/1.4 "Courier New",monospace;
+}
+body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-console-notes strong {
+  color:#dbcca8;
 }
 body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-inventory-footer {
-  border-top:1px dashed #839477;
-  margin-top:16px;padding:14px 7px 3px;
-  color:#adc2a4;
+  display:flex;
+  justify-content:space-between;
+  gap:9px;
+  padding:14px 5px 2px;
+  margin:14px 0 0;
+  border-top:1px dashed #b19b6e;
+  color:#aec7a0;
+  font:800 9px/1.5 "Courier New",monospace;
+  letter-spacing:.045em;
+}
+/* All RPG windows are portaled to BODY and layer above the fixed
+   navigation, the forum's floating controls, and the large terminal. */
+body.cw-v2 > .cw-rpg-overlay {
+  position:fixed!important;
+  inset:0!important;
+  z-index:2147483600!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:clamp(8px,2vw,24px)!important;
+  background:rgba(1,10,6,.89)!important;
+  backdrop-filter:blur(5px);
+  overflow:auto;
+}
+body.cw-v2 .cw-rpg-modal {
+  width:min(1090px,100%);
+  max-height:calc(100dvh - 36px);
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  border:5px ridge #b8a06c;
+  border-top:8px double #d5b67b;
+  border-radius:7px;
+  padding:0;
+  background:linear-gradient(128deg,#27382b,#0b2418 55%,#263927)!important;
+  box-shadow:0 36px 80px #000,inset 0 0 0 2px #dac99924;
+  color:#e7dfc4;
+  overflow:hidden;
+}
+body.cw-v2 .cw-rpg-modal * {box-sizing:border-box;}
+body.cw-v2 .cw-rpg-modal-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  padding:17px 22px;
+  border-bottom:3px double #b49a69;
+  background:linear-gradient(110deg,#46513b,#15291c);
+}
+body.cw-v2 .cw-rpg-modal-head h2 {
+  margin:4px 0 0;
+  color:#f3e3c2!important;
+  font:900 clamp(24px,3.8vw,43px)/1.1 var(--cw-title-font,Impact,sans-serif)!important;
+  text-transform:uppercase;
+}
+body.cw-v2 .cw-rpg-modal-close {
+  width:49px;height:49px;
+  flex:none;
+  border:2px solid #d4b67c!important;
+  background:#25372a!important;
+  color:#f1dfb4!important;
+  font:900 31px/1 "Courier New",monospace;
+  cursor:pointer;
+}
+body.cw-v2 .cw-rpg-modal-close:hover {background:#46533a!important;}
+body.cw-v2 .cw-rpg-list-tools {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  padding:11px 18px;
+  border-bottom:1px solid #708664;
+  color:#b4d69c;
+  font:900 11px "Courier New",monospace;
+}
+body.cw-v2 .cw-rpg-item-search {
+  width:min(370px,100%);
+  min-height:39px;
+  padding:9px 12px;
+  border:1px solid #9aae7e!important;
+  background:#0d2115!important;
+  color:#ebebce!important;
+  font:12px "Courier New",monospace;
+}
+body.cw-v2 .cw-rpg-modal-body {
+  display:grid;
+  grid-template-columns:minmax(0,1.35fr) minmax(270px,.9fr);
+  flex:1;
+  min-height:0;
+  max-height:min(620px,65dvh);
+  overflow:hidden;
+}
+body.cw-v2 .cw-rpg-list {
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:7px;
+  min-width:0;
+  padding:14px;
+  overflow-y:auto;
+  scrollbar-width:thin;
+  scrollbar-color:#ad986a #11291a;
+}
+body.cw-v2 .cw-rpg-item-row {
+  display:grid!important;
+  grid-template-columns:56px minmax(0,1fr) auto;
+  align-items:center;
+  gap:11px;
+  min-height:70px;
+  flex:0 0 auto;
+  padding:7px!important;
+  border:1px solid #7e8c6b!important;
+  border-left:4px solid #94b181!important;
+  background:linear-gradient(115deg,#344b36,#162d1e)!important;
+  text-align:left;
+  color:#ecddbc!important;
+  cursor:pointer;
+}
+body.cw-v2 .cw-rpg-item-row:is(.is-selected,:hover,:focus-visible) {
+  border-color:#d7c48e!important;
+  background:linear-gradient(110deg,#4c5e43,#26442d)!important;
+}
+body.cw-v2 .cw-rpg-item-image {
+  display:grid;
+  place-items:center;
+  width:54px;height:54px;
+  border:1px solid #baa270;
+  background:#10251a;
+}
+body.cw-v2 .cw-rpg-item-image img {display:block;width:100%;height:100%;object-fit:contain;}
+body.cw-v2 .cw-rpg-item-copy {min-width:0;display:grid;gap:5px;}
+body.cw-v2 .cw-rpg-item-copy strong {
+  font:900 14px/1.2 "Courier New",monospace;
+  color:#f3dfb8;
+  overflow-wrap:anywhere;
+}
+body.cw-v2 .cw-rpg-item-copy small {
+  color:#bdd3af;
+  font:10px/1.4 "Courier New",monospace;
+}
+body.cw-v2 .cw-rpg-item-qty {
+  border:1px solid #8ea87c;
+  background:#1b3323;
+  padding:6px 7px;
+  color:#d7e7c0;
+  font:900 12px/1 "Courier New",monospace;
+}
+body.cw-v2 .cw-rpg-item-detail {
+  min-width:0;
+  padding:15px;
+  overflow-y:auto;
+  border-left:2px solid #8d805c;
+  background:#122c1c;
+}
+body.cw-v2 .cw-rpg-item-detail-art {
+  display:grid;place-items:center;
+  width:100%;height:195px;
+  border:3px ridge #a28c61;
+  background:radial-gradient(circle,#32543b,#102419);
+}
+body.cw-v2 .cw-rpg-item-detail-art img {
+  width:100%;height:100%;object-fit:contain;
+}
+body.cw-v2 .cw-rpg-item-detail h3 {
+  margin:15px 0 8px;
+  color:#f0d8ab;
+  font:900 24px/1.2 var(--cw-title-font,Impact,sans-serif);
+}
+body.cw-v2 .cw-rpg-item-detail p {
+  margin:8px 0 12px;
+  font:12px/1.6 "Courier New",monospace;
+  color:#bbd4ac;
+  white-space:pre-wrap;overflow-wrap:anywhere;
+}
+body.cw-v2 .cw-rpg-item-detail-stats {
+  display:grid;grid-template-columns:86px minmax(0,1fr);
+  margin:15px 0;padding:10px 0;
+  gap:10px;
+  border-top:1px dashed #718767;
+  border-bottom:1px dashed #718767;
+  font:10px/1.3 "Courier New",monospace;
+}
+body.cw-v2 .cw-rpg-item-detail-stats dt {color:#b8ceae;}
+body.cw-v2 .cw-rpg-item-detail-stats dd {margin:0;color:#eedab2;overflow-wrap:anywhere;}
+body.cw-v2 .cw-rpg-inspection-status {
+  display:block;color:#a3bb97;
+  font:800 9px/1.5 "Courier New",monospace;
+}
+body.cw-v2 .cw-rpg-empty-note {
+  display:block;
+  margin:10px;
+  padding:16px;
+  color:#d0d7bb;
+  border:1px dashed #657e61;
+  font:12px/1.6 "Courier New",monospace;
+}
+body.cw-v2 .cw-rpg-empty-note small {display:block;margin-top:12px;color:#b9d69f;}
+body.cw-v2 .cw-rpg-medals-modal,
+body.cw-v2 .cw-rpg-transport-modal {
+  padding:19px;
+  overflow-y:auto;
+  max-height:min(720px,70dvh);
+}
+body.cw-v2 .cw-rpg-relicary-hero {
+  display:flex;align-items:center;gap:17px;
+  padding:11px 16px;
+  border:1px solid #a8986c;
+  background:#273c2c;
+  font:900 16px/1.3 "Courier New",monospace;
+  color:#eedfbd;
+}
+body.cw-v2 .cw-rpg-relicary-hero img {
+  width:85px;height:85px;object-fit:contain;
+}
+body.cw-v2 .cw-rpg-medals-grid {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;margin-top:16px;
+}
+body.cw-v2 .cw-rpg-medal-card {
+  padding:14px;
+  border:2px solid #9f8c64;
+  background:linear-gradient(130deg,#374330,#162c1d);
   text-align:center;
-  font:800 10px/1.45 "Courier New",monospace;
+  min-width:0;
 }
-@media(max-width:1100px) {
-  body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-inventory-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
-  body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-equipped-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
-  body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-special-strip {grid-template-columns:repeat(4,minmax(0,1fr));}
+body.cw-v2 .cw-rpg-medal-art {
+  width:110px;height:118px;max-width:100%;
+  margin:0 auto 12px;
 }
-@media(max-width:620px) {
-  body.cw-v2 #cw-rpg-inventory-reader {padding:8px;}
-  body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-inventory-grid {grid-template-columns:1fr;padding:10px;}
-  body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-equipped-grid {gap:7px;padding:9px;}
-  body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-special-strip {grid-template-columns:repeat(2,minmax(0,1fr));}
-  body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-inventory-section > summary {flex-direction:column;align-items:flex-start;}
+body.cw-v2 .cw-rpg-medal-art img {
+  width:100%;height:100%;object-fit:contain;
 }
-@media(prefers-reduced-motion:reduce){
-  body.cw-v2 #cw-rpg-inventory-reader * {scroll-behavior:auto!important;animation:none!important;}
+body.cw-v2 .cw-rpg-medal-card h3 {
+  margin:5px 0 7px;
+  color:#f0dcb4;
+  font:900 18px/1.1 var(--cw-title-font,Impact,sans-serif);
+  overflow-wrap:anywhere;
 }
-
-/* Presentation-only styles for preview-rpg.html. Production RPG pages do not use these demo classes. */
-body.cw-v2 .cw-rpg-preview-note {max-width:1180px;margin:14px auto 0;padding:12px 17px;border:1px solid #8b7d5c;background:#182a1e;color:#e8dcbd;font:11px/1.5 "Courier New",monospace}
-body.cw-v2 #main-content {width:min(1250px,calc(100% - 24px));margin:25px auto 55px}
-body.cw-v2 .cw-rpg-preview-original {padding:18px;margin-top:20px;border:2px solid #85775c;background:#1c2b20;color:#e0d7ba}
-body.cw-v2 .cw-rpg-preview-original h2 {margin:0 0 13px;font:900 28px Impact,sans-serif}
-body.cw-v2 .cw-rpg-preview-original dl {display:grid;grid-template-columns:minmax(120px,200px) 1fr;padding:9px 12px;gap:15px;border-bottom:1px dashed #7c8669;max-width:100%;overflow-wrap:anywhere}
-body.cw-v2 .cw-rpg-preview-original dt {font-weight:900;color:#aac69d}
-body.cw-v2 .cw-rpg-preview-original dd {margin:0}
+body.cw-v2 .cw-rpg-medal-card p {
+  color:#b8d2a7;
+  font:10px/1.5 "Courier New",monospace;
+}
+body.cw-v2 .cw-rpg-vehicle-record {
+  display:grid;
+  grid-template-columns:minmax(0,1.2fr) minmax(230px,.9fr);
+  gap:19px;
+  padding:17px;
+  margin-bottom:12px;
+  border:2px solid #96875d;
+  background:linear-gradient(120deg,#304331,#132a1d);
+}
+body.cw-v2 .cw-rpg-vehicle-art {
+  height:300px;max-width:100%;
+  border:4px ridge #b59c6a;
+  background:#11251a;
+}
+body.cw-v2 .cw-rpg-vehicle-art img {width:100%;height:100%;object-fit:contain;}
+body.cw-v2 .cw-rpg-vehicle-info {
+  display:flex;flex-direction:column;
+  align-items:flex-start;justify-content:center;
+  gap:12px;min-width:0;
+  color:#bed3aa;
+  font:12px/1.7 "Courier New",monospace;
+}
+body.cw-v2 .cw-rpg-vehicle-info h3 {
+  margin:0;
+  color:#ebddb9;
+  font:900 clamp(25px,3.2vw,38px)/1.1 var(--cw-title-font,Impact,sans-serif);
+}
+body.cw-v2 .cw-rpg-transport-empty {
+  text-align:center;
+  padding:26px;
+  color:#c5d3b1;
+  font:13px/1.4 "Courier New",monospace;
+}
+body.cw-v2 .cw-rpg-transport-empty img {
+  display:block;
+  width:150px;height:150px;
+  margin:0 auto 16px;
+}
+/* Preview only; no production markup/style injected into the native page. */
+body.cw-v2 .cw-rpg-preview-note {
+  max-width:1180px;
+  margin:14px auto 0;
+  padding:12px 17px;
+  border:1px solid #8b7d5c;
+  background:#182a1e;
+  color:#e8dcbd;
+  font:11px/1.5 "Courier New",monospace;
+}
+body.cw-v2 #main-content:has(.cw-rpg-preview-original) {
+  width:min(1450px,calc(100% - 24px));margin:25px auto 55px;
+}
+body.cw-v2 .cw-rpg-preview-original {
+  padding:18px;margin-top:20px;
+  border:2px solid #85775c;
+  background:#1c2b20;color:#e0d7ba;
+}
+body.cw-v2 .cw-rpg-preview-original h2 {
+  margin:0 0 13px;
+  font:900 28px Impact,sans-serif;
+}
+body.cw-v2 .cw-rpg-preview-original dl {
+  display:grid;grid-template-columns:minmax(120px,200px) 1fr;
+  padding:9px 12px;gap:15px;
+  border-bottom:1px dashed #7c8669;
+  max-width:100%;overflow-wrap:anywhere;
+}
+body.cw-v2 .cw-rpg-preview-original dt {font-weight:900;color:#aac69d;}
+body.cw-v2 .cw-rpg-preview-original dd {margin:0;}
+@media(max-width:1310px) {
+ body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-main-layout {
+  grid-template-columns:minmax(210px,.9fr) minmax(380px,1.7fr);
+ }
+ body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-right-panel {
+  grid-column:1 / -1;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ }
+ body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-console-notes {grid-column:1 / -1;}
+}
+@media(max-width:850px) {
+ body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-main-layout {grid-template-columns:1fr;}
+ body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-character-panel {display:grid;grid-template-columns:minmax(145px,.9fr) minmax(180px,1.1fr);align-items:start;}
+ body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-character-panel .cw-rpg-section-plaque {grid-column:1 / -1;}
+ body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-character-portrait {grid-row:2 / 4;max-height:290px;}
+ body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-specials {grid-column:2;}
+ body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-relicary {grid-column:2;}
+ body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-paperdoll-stage {min-height:590px;}
+ body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-right-panel {grid-column:1;grid-template-columns:repeat(2,minmax(0,1fr));}
+ body.cw-v2 .cw-rpg-medals-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:580px) {
+ body.cw-v2 #cw-rpg-inventory-reader {padding:7px!important;}
+ body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-character-panel {grid-template-columns:1fr;}
+ body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-character-portrait {grid-row:auto;width:min(240px,100%);}
+ body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-specials {grid-column:1;}
+ body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-relicary {grid-column:1;}
+ body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-paperdoll-stage {
+  min-height:540px;
+  grid-template-columns:minmax(72px,1fr) minmax(120px,1.4fr) minmax(72px,1fr);
+  grid-template-rows:66px repeat(3,minmax(110px,1fr));
+  gap:5px;padding:8px 4px;
+ }
+ body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-slot {padding:5px 2px!important;}
+ body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-slot-copy strong {font-size:10px;}
+ body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-slot-copy small {font-size:8px;}
+ body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-slot-glyph {font-size:25px;}
+ body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-paperdoll-head span {display:none;}
+ body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-paperdoll-head {justify-content:center;}
+ body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-right-panel {grid-template-columns:1fr;}
+ body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-console-notes {grid-column:1;}
+ body.cw-v2 .cw-rpg-modal {max-height:calc(100dvh - 15px);}
+ body.cw-v2 .cw-rpg-modal-head {padding:10px;}
+ body.cw-v2 .cw-rpg-modal-body {grid-template-columns:1fr;grid-template-rows:minmax(190px,1fr) minmax(180px,.65fr);max-height:72dvh;}
+ body.cw-v2 .cw-rpg-item-detail {border-left:0;border-top:2px solid #8d805c;}
+ body.cw-v2 .cw-rpg-item-detail-art {height:115px;}
+ body.cw-v2 .cw-rpg-medals-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+ body.cw-v2 .cw-rpg-medal-card {padding:7px;}
+ body.cw-v2 .cw-rpg-vehicle-record {grid-template-columns:1fr;}
+ body.cw-v2 .cw-rpg-vehicle-art {height:220px;}
+ body.cw-v2 #cw-rpg-inventory-reader .cw-rpg-inventory-footer {flex-direction:column;text-align:center;}
+}
+@media(prefers-reduced-motion:reduce) {
+ body.cw-v2 #cw-rpg-inventory-reader *,
+ body.cw-v2 .cw-rpg-overlay * {transition:none!important;animation:none!important;}
+}
