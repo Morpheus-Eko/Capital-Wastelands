@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="./css/sticky-navigation.css">
 <link rel="stylesheet" href="./css/settlement-hub.css">
 <link rel="stylesheet" href="./css/forum-centering.css">
+<link rel="stylesheet" href="./css/sidebar-control-hub.css">
 </head>
 <body class="cw-v2 cw-skin-ready">
 <header id="cw-global-header">
@@ -82,10 +83,10 @@
               <li><a href="#zonas">Guía del superviviente</a></li>
             </ul>
           </section>
-          <section class="cw-portal-card cw-panel cw-gnr-panel" id="radio">
+          <a class="cw-portal-card cw-panel cw-gnr-panel" id="radio" href="./preview-forum.html" title="Frecuencia Galaxy News Radio, demostración">
             <span class="cw-kicker">Frecuencia de radio</span>
             <h3>Galaxy News Radio</h3>
-          </section>
+          </a>
         </div>
       </section>
       <div class="cw-board-anchor" id="zonas">
@@ -144,10 +145,26 @@
     <span style="color:#b6c5a7;font:10px Courier New,monospace;">VISTA PREVIA DE LAS ZONAS Y SUS LISTADOS DE TEMAS</span>
   </div>
   <p style="font:12px monospace;color:#b4af97;margin:20px 0 60px;text-align:center">
-    <a href="./preview-topic.html" style="color:#d9c58e">Ver expediente narrativo y ficha Pip-Boy</a> · <a href="./preview-members.html" style="color:#d9c58e">Directorio de supervivientes</a> · <a href="./preview-profile.html" style="color:#d9c58e">Perfil RPG completo</a> · <a href="./preview-dispatch.html" style="color:#d9c58e">Correspondencia privada</a> · <a href="./preview-compose.html" style="color:#d9c58e">Terminal de escritura</a> · VISTA PREVIA DE SUBFOROS CENTRADOS v0.16 · No es la instalación en el foro · Assets heredados de enlaces externos
+    <a href="./preview-topic.html" style="color:#d9c58e">Ver expediente narrativo y ficha Pip-Boy</a> · <a href="./preview-members.html" style="color:#d9c58e">Directorio de supervivientes</a> · <a href="./preview-profile.html" style="color:#d9c58e">Perfil RPG completo</a> · <a href="./preview-dispatch.html" style="color:#d9c58e">Correspondencia privada</a> · <a href="./preview-compose.html" style="color:#d9c58e">Terminal de escritura</a> · VISTA PREVIA DEL PANEL LATERAL v0.17 · No es la instalación en el foro · Assets heredados de enlaces externos
   </p>
 </div>
+<div id="cw-float-stack" class="cw-float-stack" aria-label="Controles demostrativos de navegación">
+  <div class="cw-float-pager">
+    <button type="button" data-cw-page="top" title="Subir a la cabecera">UP</button>
+    <button type="button" data-cw-page="bottom" title="Bajar al final">DN</button>
+  </div>
+  <a class="cw-float-radio" href="./preview-forum.html" title="Galaxy News Radio">GNR</a>
+</div>
+<script>
+  document.querySelectorAll("#cw-float-stack [data-cw-page]").forEach(function(button) {
+    button.addEventListener("click",function() {
+      window.scrollTo({top:button.dataset.cwPage==="top" ? 0 : document.documentElement.scrollHeight,behavior:"smooth"});
+    });
+  });
+</script>
+<script src="./js/modules/navigation-terminal.js"></script>
 <script src="./js/modules/settlement-hub.js"></script>
+<script src="./js/modules/sidebar-control-hub.js"></script>
 <script src="./js/modules/activity-feed.js"></script>
 <script src="./js/modules/sticky-navigation.js"></script>
 </body>
