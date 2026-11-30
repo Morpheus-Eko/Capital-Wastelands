@@ -16,7 +16,7 @@ Skin original y modular para un foro narrativo de **Fallout**, situado antes de 
 Abre la terminal desde el botón flotante **TERMINAL** o con **Ctrl+K** (fuera de un editor). Permite localizar zonas reales desde enlaces disponibles, consultar recientes y guardar favoritos en el navegador. Sin solicitudes adicionales al servidor y sin transmitir el historial a GitHub.
 
 ## Estado
-**v0.18 — Revisión del inventario RPG original y visor Pip-Boy de solo lectura conectado a las hojas de personaje nativas de Foroactivo, preservando datos y permisos.**
+**v0.20 — Inventario RPG interactivo Pip-Boy: personaje central, siete slots filtrados por tags, mochila consultable, relicario, transporte y barras reales de vida/defensa.**
 
 ## Filosofía visual
 Retrofuturismo de preguerra + ruinas industriales del Yermo Capital: metal oxidado, papel oficial envejecido, pantallas RobCo, señales de radio, tipografía legible y acentos verdes/ámbar. No convertir cada sección en una pantalla verde; alternar materiales e intensidades.
@@ -137,3 +137,13 @@ El respaldo del sistema original permite mostrar equipo, mochila, cantidades, us
 - `scripts/validate-rpg-inventory.js` — pruebas automáticas de compatibilidad y lectura segura.
 
 El **estado de los inventarios reales y los permisos de edición no se ha podido verificar en el foro** desde esta conexión; la actualización no escribe en esos datos. GitHub gestiona la interfaz; la hoja RPG nativa continúa siendo la fuente de verdad.
+
+## Inventario RPG interactivo v0.20
+
+Se ha sustituido la presentación antigua de equipamiento por un **paper-doll RPG** con siete ranuras clicables alrededor de un superviviente, retrato y S.P.E.C.I.A.L. a la izquierda, HP/DEF y transporte a la derecha, ventanas de inventario/medallero/transporte y filtros `[head]`, `[chest]`, `[arms]`, `[legs]`, `[weapon]`, `[offhand]`. Conserva los datos RPG nativos y no inventa objetos.
+
+- [Probar la interfaz interactiva](https://morpheus-eko.github.io/Capital-Wastelands/preview-rpg.html)
+- [Probarla dentro del perfil](https://morpheus-eko.github.io/Capital-Wastelands/preview-profile.html)
+- [Documentación y tags](docs/rpg-interactive-v020.md)
+
+**Alcance:** lectura y exploración interactivas. Equipar o guardar cambios aún requiere validar el editor/los permisos reales de Foroactivo. Sin modificación de templates.
