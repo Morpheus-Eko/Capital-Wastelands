@@ -16,7 +16,7 @@ Skin original y modular para un foro narrativo de **Fallout**, situado antes de 
 Abre la terminal desde el botón flotante **TERMINAL** o con **Ctrl+K** (fuera de un editor). Permite localizar zonas reales desde enlaces disponibles, consultar recientes y guardar favoritos en el navegador. Sin solicitudes adicionales al servidor y sin transmitir el historial a GitHub.
 
 ## Estado
-**v0.23 — Portadas artísticas enlazadas para cada sector (sin desplegables), navegación a vistas propias y subforos completos con botones y actividad nativos.**
+**v0.23c (0.23.3) — Portadas de sectores en una sola columna, imagen cinematográfica más visible, títulos Fallout grandes, indicadores al pie y botón de entrada compacto.**
 
 ## Filosofía visual
 Retrofuturismo de preguerra + ruinas industriales del Yermo Capital: metal oxidado, papel oficial envejecido, pantallas RobCo, señales de radio, tipografía legible y acentos verdes/ámbar. No convertir cada sección en una pantalla verde; alternar materiales e intensidades.
@@ -178,3 +178,7 @@ El índice usa **portadas clicables completas** en lugar de acordeones: imagen s
 - `js/modules/sector-portals.js`, `css/sector-portals.css`, `js/modules/subforum-interior.js`, `css/subforum-interior.css`, `scripts/validate-sector-portals.js`.
 
 Las páginas se alimentan de los foros y enlaces reales que entrega Foroactivo; **no se editan sus templates**, no se crean categorías ficticias y el inventario RPG permanece sin cambios. Los antiguos `sector-tabs.js` y `sector-tabs.css` han dejado de cargarse.
+
+### Ajuste cinematográfico v0.23c
+
+Las portadas del índice ocupan **una sola columna de rectángulos anchos**, conservando una altura cercana a 310 px en escritorio. El arte de fondo gana contraste y visibilidad, el nombre del sector se muestra con tipografía grande, los subforos aparecen como pequeñas etiquetas en la parte inferior y la acción **Entrar al sector** ocupa solo el espacio necesario. La vista interior y los enlaces reales de Foroactivo no cambian. Se incorporó un título de respaldo para categorías cuyo encabezado nativo venga vacío.
