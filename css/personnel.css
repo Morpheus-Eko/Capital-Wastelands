@@ -525,3 +525,24 @@ body.cw-v2 #cw-profile-root .cw-inventory-empty {color:#d5c9a6;font-size:12px;}
 @media (prefers-reduced-motion:reduce) {
   body.cw-v2 #cw-memberlist-root .cw-member-card:hover {transform:none;}
 }
+/* The archive separator is an independent SVG so it stays sharp on retina screens. */
+body.cw-v2 #cw-profile-root .cw-profile-section-heading::after {
+  content:"";
+  display:block;
+  width:min(100%,620px);
+  height:40px;
+  margin:12px 0 5px;
+  background:url("../assets/ui/personnel-divider.svg") center / 100% 100% no-repeat;
+  opacity:.8;
+  pointer-events:none;
+}
+body.cw-v2 #cw-memberlist-root .cw-personnel-titlebar::before {
+  content:"";
+  position:absolute;
+  right:94px;
+  top:40px;
+  width:min(28%,260px);
+  height:26px;
+  background:url("../assets/ui/personnel-divider.svg") center/contain no-repeat;
+  opacity:.6;
+}
