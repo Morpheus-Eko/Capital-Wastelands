@@ -165,3 +165,9 @@ El proyecto toma el lenguaje técnico y visual del retrofuturismo y el Yermo Cap
 - Se conservan todos los formularios, inputs, permisos, validaciones, botones y rutas originales de Foroactivo. No hay envío, lectura de datos a red ni interceptación de guardados.
 - Adaptación responsive para dispositivos pequeños. Vistas previas: `preview-profile-editor.html` con valores ficticios y sin guardado.
 - Archivos: `js/modules/profile-editor.js`, `css/profile-editor.css`, `scripts/validate-profile-editor.js`, `docs/profile-editor-v021.md`. Sin cambios en templates.
+
+## v0.22 — Sectorización desplegable y reducción de recuadros
+
+- Categorías cerradas por defecto, con título y hasta tres enlaces de vista previa; recuadro alrededor de 50 % más bajo que antes, ajustando tipografía, márgenes, iconos y controles sin escalar la interacción.
+- Apertura del sector para consultar la lista completa de foros. Los subforos reales aparecen inmediatamente como botones con relieve; botón independiente ACTIVIDAD muestra estadísticas y último post.
+- Compatibilidad con enlaces y contenido nativo de Foroactivo; solo se aplica en índice y desde GitHub. Añadido `sector-tabs.js`, `sector-tabs.css`, `scripts/validate-sector-tabs.js` y `docs/sector-tabs-v022.md`; vista previa en `preview.html`.
