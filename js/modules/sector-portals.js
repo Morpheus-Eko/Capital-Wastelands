@@ -61,12 +61,18 @@
     return "";
   }
   function coverTone(title,rows,index) {
-    var words=slug(title+" "+rows.slice(0,2).map(function(r){
+    var label=slug(title);
+    // The CATEGORY name outranks subforum names. In particular,
+    // "Comunidad" may contain "Avisos Administrativos" without being
+    // an administrative sector itself.
+    if(/admin|norma|reglamento|sistema|codigo|guia|protocolo|soporte|staff/.test(label))return "admin";
+    if(/comunidad|presentacion|bienvenida|buzon|off-rol|social/.test(label))return "community";
+    if(/refugio|vault|bunker|tecnolog|subterraneo/.test(label))return "vault";
+    var words=slug(rows.slice(0,2).map(function(r){
       var a=r.querySelector(".forumtitle");return a ? a.textContent : "";
     }).join(" "));
-    if(/admin|norma|reglamento|sistema|codigo|guia|protocolo|soporte|staff/.test(words))return "admin";
-    if(/comunidad|presentacion|bienvenida|buzon|rol|usuario|social|off-rol/.test(words))return "community";
-    if(/refugio|vault|bunker|tecnolog|subterraneo/.test(words))return "vault";
+    if(/refugio|vault|bunker|tecnolog/.test(words))return "vault";
+    if(/admin|norma|reglamento|sistema/.test(words))return "admin";
     return index%2 ? "community" : "wasteland";
   }
   function imageFor(rows,category,index) {
