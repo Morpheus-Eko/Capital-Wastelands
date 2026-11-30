@@ -86,3 +86,21 @@ Vistas previas con datos ficticios:
 - https://morpheus-eko.github.io/Capital-Wastelands/preview-forum.html
 
 Implementación: js/modules/subforum-interior.js; css/subforum-interior.css; js/runtime-master.js v0.24; scripts/validate-sector-portals.js. Sin modificación de templates. No se copia código de terceros.
+
+
+## v0.25 — Portadas de categorías con composición editorial
+
+Se renovaron **las portadas del índice**, no los subforos interiores. Referencia compositiva: Stardust de Ana Codes, manteniendo código original y estética Fallout/RobCo.
+
+- Los nombres de las categorías se limpian de encabezados literales escapados, por ejemplo <H2>ZONA ADMIN</H2> se visualiza como ZONA ADMIN. El texto se trata como texto, nunca se interpreta como HTML.
+- Las portadas permanecen en una sola columna y conservan una altura similar a la aprobada, con un título Fallout legible sin cubrir toda la ilustración.
+- Composición en tres áreas: barra de identificación, gran título sobre imagen, y una banda inferior ordenada con los nombres de subforos y el control Entrar al sector.
+- Los nombres de subforos dejan de ser rectángulos pesados y aparecen como un directorio de indicadores con ornamentación fina. La portada completa sigue siendo un enlace, sin desplegables.
+- Se añadieron cuatro ilustraciones SVG originales (sector-admin.svg, sector-community.svg, sector-wasteland.svg, sector-vault.svg) que sirven como fondos temáticos si el foro no aporta una ilustración escénica.
+- Si hay imágenes escénicas en la descripción de un foro o una propiedad --cw-forum-image, se priorizan. No se amplían los iconos de estado pequeños para evitar pixelación.
+- La selección del tema se basa primero en el título de la categoría; Comunidad mantiene su estética propia aunque contenga Avisos Administrativos.
+- Se mantienen los accesos antiguos a rutas que pudieran tener nombres con H2 sin limpiar, el perfil, el inventario y las páginas interiores del foro.
+- Se actualizaron las pruebas automáticas y la vista previa contiene Zona Admin y Comunidad con los mismos encabezados HTML literales de la captura.
+
+Vista previa: https://morpheus-eko.github.io/Capital-Wastelands/preview.html
+Archivos: js/modules/sector-portals.js; css/sector-portals.css; js/runtime-master.js v0.25.0; assets/ui/sector-*.svg; scripts/validate-sector-portals.js.
