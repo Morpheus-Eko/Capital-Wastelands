@@ -22,6 +22,18 @@
     if(!find()) return;
     var dock=right.querySelector(".cw-profile-access-dock");
     if(!dock) return;
+    var dockUp=dock.querySelector("[data-cw-dock-up]");
+    var dockDown=dock.querySelector("[data-cw-dock-down]");
+    // Distinguish shortcut-list navigation from the page-wide UP/DN pair.
+    // Only labels change; original scrolling listeners remain attached.
+    if(dockUp) {
+      dockUp.textContent="▲";
+      dockUp.setAttribute("aria-label","Desplazar accesos rápidos hacia arriba");
+    }
+    if(dockDown) {
+      dockDown.textContent="▼";
+      dockDown.setAttribute("aria-label","Desplazar accesos rápidos hacia abajo");
+    }
     if(!group) {
       group=make("section","cw-sidebar-follow");
       group.id="cw-sidebar-follow-controls";
