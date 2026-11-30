@@ -205,7 +205,7 @@
       group.insertBefore(note,group.firstChild);
     }
   }
-  window.CWSectorPortals=Object.freeze({version:"0.23.0",slug:slug});
+  window.CWSectorPortals=Object.freeze({version:"0.23.0",slug:slug,linkTo:linkTo});
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});
   else init();
 })();
