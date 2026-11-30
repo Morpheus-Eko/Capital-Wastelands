@@ -140,7 +140,8 @@
     holder.appendChild(grid);
   }
   function isSheet() {
-    return /^\/u\d+rpg(?:sheet)?(?:[-\/]|$)/i.test(location.pathname) ||
+    return (window.CW_RPG_PREVIEW === true && /\/preview-rpg\.html$/i.test(location.pathname)) ||
+      /^\/u\d+rpg(?:sheet)?(?:[-\/]|$)/i.test(location.pathname) ||
       /rpg_sheet/i.test(location.pathname) ||
       (/^\/profile(?:\.forum)?$/i.test(location.pathname) &&
        /(?:^|&)page_profil=rpg(?:&|$)/i.test(location.search.slice(1)));
