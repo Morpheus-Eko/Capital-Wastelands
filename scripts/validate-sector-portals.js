@@ -27,7 +27,11 @@ vm.runInNewContext(source,{
 });
 const api=mock.CWSectorPortals;
 assert.ok(api);
-assert.equal(api.version,"0.23.3");
+assert.equal(api.version,"0.25.0");
+assert.equal(api.cleanTitle("<H2> ZONA ADMIN </H2>"),"ZONA ADMIN");
+assert.equal(api.cleanTitle("&lt;H2&gt; COMUNIDAD &lt;/H2&gt;"),"COMUNIDAD");
+assert.equal(api.cleanTitle("Refugios y Supervivencia"),"Refugios y Supervivencia");
+assert.equal(api.slug(api.cleanTitle("<H2>ZONA ADMIN</H2>")),"zona-admin");
 assert.equal(api.slug("El Yermo Capital"),"el-yermo-capital");
 assert.equal(api.slug("Refugios y Supervivencia"),"refugios-y-supervivencia");
 assert.equal(api.slug("  Río de la Plata  "),"rio-de-la-plata");
@@ -47,8 +51,16 @@ assert.ok(source.includes('row.querySelector(\'.cw-forum-last a[href*="/t"]\')')
 assert.ok(source.includes('root.dataset.cwSectorActive=active.key'));
 assert.ok(source.includes("buildRouteHeading(active.category,active.rows,active.key)"));
 assert.ok(source.includes('titleFor(active.category)'));
-assert.ok(source.includes('title=first&&first.textContent.trim() || "SECTOR "+number'),
+assert.ok(source.includes('title=first&&cleanTitle(first.textContent) || "SECTOR "+number'),
   "Una categoría vacía no puede producir un título invisible");
+assert.ok(source.includes("x.legacyKey===requested"),
+  "Los enlaces anteriores con H2 literal deben seguir abriendo el sector");
+assert.ok(source.includes("cover.dataset.cwCoverTone=tone"),
+  "Cada portada debe obtener su tono visual distintivo");
+assert.ok(source.includes('make("span","cw-sector-cover-bottom")'),
+  "La navegación de subforos debe ubicarse en una franja inferior");
+assert.ok(source.includes('make("span","cw-sector-cover-meta"'),
+  "La portada debe incluir un dato breve del directorio");
 assert.doesNotMatch(source,/aria-expanded|toggleBody|\.hidden\s*=\s*!/, "No se deben crear acordeones");
 assert.doesNotMatch(source,/\bfetch\s*\(|XMLHttpRequest|\.submit\s*\(|\.post\s*\(/, "Nunca extraer ni modificar datos externos");
 const portalCSS=read("css/sector-portals.css");
@@ -64,16 +76,18 @@ for(const c of [
 const coverCSS=portalCSS.split("/* Dedicated URL:")[0];
 assert.ok(coverCSS.includes("grid-template-columns:minmax(0,1fr)!important"),
   "Las portadas del índice deben ocupar una sola columna");
-assert.ok(coverCSS.includes("min-height:310px!important"),
-  "Conservar el alto aprobado de los rectángulos");
-assert.ok(coverCSS.includes("font:900 clamp(40px,5.1vw,78px)"),
-  "El título debe ser el protagonista en tipografía Fallout");
-assert.ok(coverCSS.includes("opacity:.85!important"),
-  "La imagen de fondo debe ser mucho más visible");
-assert.ok(coverCSS.includes("margin:auto 0 0!important"),
-  "Los indicadores de subforos deben estar en la zona inferior");
-assert.ok(coverCSS.includes("width:auto!important") && coverCSS.includes("align-self:flex-end!important"),
+assert.ok(coverCSS.includes("min-height:312px!important"),
+  "Conservar aproximadamente el alto aprobado de los rectángulos");
+assert.ok(coverCSS.includes("font:900 clamp(37px,4.6vw,67px)"),
+  "El título Fallout debe ser protagonista pero evitar tamaños excesivos");
+assert.ok(coverCSS.includes("opacity:.94!important"),
+  "La ilustración debe permanecer visible");
+assert.ok(coverCSS.includes(".cw-sector-cover-bottom"),
+  "La vista previa y la entrada deben compartir un pie bien alineado");
+assert.ok(coverCSS.includes("width:auto!important") && coverCSS.includes("min-width:170px!important"),
   "El control Entrar al sector debe ser compacto, no a todo lo ancho");
+assert.ok(coverCSS.includes(".cw-sector-cover-preview-entry::before"),
+  "Los subforos deben verse como indicadores editoriales");
 assert.ok(coverCSS.includes(".cw-sector-cover-preview-entry small"),
   "Ocultar el texto secundario de última actividad dentro de los indicadores");
 assert.ok(portalCSS.includes("cw-sector-cover-index .cw-sector-as-cover > :is(.cw-category-header,.cw-category-body)"),
@@ -126,8 +140,22 @@ const index=read("preview.html"),forum=read("preview-forum.html");
 assert.ok(index.includes('id="cw-index-root"'));
 assert.ok(index.includes("sector-portals.css")&&index.includes("sector-portals.js"));
 assert.ok(!index.includes('js/modules/sector-tabs.js'));
-assert.ok((index.match(/class="cw-category cw-frame"/g)||[]).length>=3,
-  "La vista previa debe mostrar al menos tres portadas distintas");
+assert.ok((index.match(/class="cw-category cw-frame"/g)||[]).length>=5,
+  "La vista previa debe mostrar los dos casos reales junto a otras tres portadas");
+assert.ok(index.includes("&lt;H2&gt;ZONA ADMIN&lt;/H2&gt;"),
+  "La vista previa debe reproducir la etiqueta H2 escapada del reporte");
+assert.ok(index.includes("&lt;H2&gt;COMUNIDAD&lt;/H2&gt;"),
+  "La vista previa debe reproducir la categoría Comunidad");
+for(const name of ["admin","community","wasteland","vault"]){
+  const file="assets/ui/sector-"+name+".svg";
+  const art=read(file);
+  assert.match(art,/<svg[^>]*viewBox="0 0 1600 480"/);
+  assert.ok(art.includes("</svg>"),"Ilustración de sector incompleta: "+file);
+}
+assert.ok(source.includes(".cw-forum-desc img"),
+  "Si existe una imagen definida por el foro, debe tener prioridad");
+assert.ok(source.includes("img.naturalWidth>=260"),
+  "No hay que ampliar los iconos de estado como fondos fotográficos");
 assert.ok(forum.includes("subforum-interior.css")&&forum.includes("subforum-interior.js"));
 assert.ok(index.includes("subforum-interior.css")&&index.includes("subforum-interior.js"));
 assert.ok((forum.match(/<article class="cw-forum-card"/g)||[]).length>=3,
@@ -140,4 +168,4 @@ for(const t of [
   "catrow.forumrow.TOPICS","catrow.forumrow.POSTS",
   "catrow.forumrow.U_LATEST_TOPIC"
 ])assert.ok(template.includes(t),"Falta fuente nativa: "+t);
-process.stdout.write("✓ v0.24: portadas preservadas y subforos editoriales tipo dossier, alternancia, información nativa y dos rutas.\n");
+process.stdout.write("✓ v0.25: cinco portadas, títulos H2 corregidos, cuatro fondos originales, indicadores alineados y subforos nativos.\n");
