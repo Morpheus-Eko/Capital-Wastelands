@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capital Wastelands · Terminal de escritura</title>
+<link rel="stylesheet" href="./css/legacy-foundation.css"><link rel="stylesheet" href="./css/wasteland.css"><link rel="stylesheet" href="./css/ornaments.css"><link rel="stylesheet" href="./css/dispatch.css"></head>
+<body class="cw-v2 cw-skin-ready cw-page-posting cw-composer-v2">
+<header id="cw-global-header"><div class="cw-home-banner cw-frame cw-screen-lines"><div class="cw-home-device"></div><div class="cw-home-copy"><span class="cw-kicker">Editor de comunicaciones / Capital Wastelands</span><h1>Capital Wastelands</h1><p>Terminal de escritura · Yermo Capital antes de 2277</p></div><div class="cw-radial"></div></div><nav class="cw-global-nav cw-frame"><a class="cw-nav-key" href="./preview.html"><span>Índice</span></a><a class="cw-nav-key" href="./preview-topic.html"><span>Temas</span></a><a class="cw-nav-key" href="./preview-dispatch.html"><span>Mensajes</span></a><a class="cw-nav-key is-active" href="#cw-composer-header"><span>Redactar</span></a><a class="cw-nav-key" href="./preview-letter.html"><span>Leer</span></a></nav><div class="cw-signal-strip"><span>● TERMINAL DE DEMOSTRACIÓN · NO SE ENVIARÁ NINGÚN MENSAJE</span><span><b>ROB-CO</b> · COMPOSER</span></div></header>
+<div id="page-body">
+  <div class="cw-composer-page" id="cw-composer-header">
+    <header class="cw-composer-hero cw-dispatch-hero cw-frame"><div class="cw-composer-hero-copy">
+      <span class="cw-kicker">Registro narrativo / Nueva transmisión</span><h1>Terminal de escritura</h1>
+      <p>Una superficie de escritura amplia para historias, comunicados y correspondencia privada.</p>
+      <nav class="cw-composer-nav" aria-label="Herramientas de redacción"><a href="#cw-composer-subject">Asunto</a><a href="#postingbox">Contenido</a><a href="#cw-demo-attachment">Adjuntos</a><a href="#pollbox">Encuesta</a><a href="#cw-demo-publish">Publicar</a></nav>
+    </div></header>
+    <div class="cw-composer-hint">Demostración estática. El editor SCEditor, las cargas de archivos y las acciones de publicación reales pertenecen a Foroactivo.</div>
+  </div>
+  <form action="#" method="post" name="post" onsubmit="event.preventDefault()">
+    <h1 class="page-title">Redactar un nuevo expediente</h1>
+    <div class="panel" id="postingbox"><div class="h3">Datos de la transmisión</div><fieldset class="fields1">
+      <dl><dt><label for="cw-composer-subject">Título del expediente</label></dt><dd><input id="cw-composer-subject" class="inputbox" type="text" name="subject" value="La señal de la carretera vieja"></dd></dl>
+      <dl><dt><label for="cw-demo-topic-icon">Clasificación</label></dt><dd><select id="cw-demo-topic-icon"><option>Expediente narrativo</option><option>Comunicación</option><option>Archivo personal</option></select></dd></dl>
+      <div class="h3">Texto de la comunicación</div>
+      <div class="sceditor-container"><div class="sceditor-toolbar" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" disabled>Negrita</button><button type="button" disabled>Cursiva</button><button type="button" disabled>Subrayado</button><button type="button" disabled>Cita</button><button type="button" disabled>Insertar imagen</button><button type="button" disabled>Enlace</button><button type="button" disabled>Lista</button></div><textarea name="message" aria-label="Texto de demostración" style="display:block;width:100%;min-height:320px;padding:24px;resize:vertical;line-height:1.8">La radio crepitó en medio de las ruinas. Bajo la luz rojiza del atardecer, el explorador observó el puente que atravesaba la vieja carretera.
+
+Ninguna señal de vida. Solo la frecuencia 109.8 repitiendo una secuencia de coordenadas que nadie parecía recordar.</textarea></div>
+    </fieldset></div>
+    <div id="cw-demo-attachment" class="panel" style="margin-top:16px"><div class="h3">Archivos adjuntos</div><fieldset><p>Los archivos adjuntos se cargarán desde el formulario nativo de Foroactivo. En esta demostración no se admiten cargas.</p><button type="button" disabled>Adjuntar archivo</button></fieldset></div>
+    <div class="panel" id="pollbox" style="margin-top:16px"><div class="h3">Encuesta</div><fieldset><dl><dt><label>Pregunta</label></dt><dd><input class="inputbox" type="text" disabled placeholder="Disponible en el editor real"></dd></dl><p>La edición de encuestas permanece bajo control del foro.</p></fieldset></div>
+    <fieldset class="submit-buttons" id="cw-demo-publish"><button disabled type="button">Vista previa</button><button disabled type="button">Publicar expediente</button><button disabled type="button">Guardar borrador</button></fieldset>
+  </form>
+</div>
+<p style="text-align:center;margin:0 0 55px;color:#d7c69e;font:11px 'Courier New',monospace">DEMO VISUAL · NO HAY ENVÍO, PREVISUALIZACIÓN NATIVA NI GUARDADO DESDE ESTA PÁGINA</p>
+</body></html>
