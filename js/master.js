@@ -13,7 +13,7 @@
   if (!document.head || !document.createElement) return;
 
   var BASE = "https://morpheus-eko.github.io/Capital-Wastelands/";
-  var VERSION = "0.1.0";
+  var VERSION = "0.2.0";
   var DEBUG = /(?:^|[?&])cw_debug=1(?:&|$)/.test(location.search);
   window.CW_USE_RECENT_V2 = true;
 
@@ -76,7 +76,7 @@
   // Keep the old behavior available while the ModernBB templates are
   // progressively rebuilt. Never inject third-party skin code.
   css("css/legacy-foundation.css")
-    .then(function () { return css("css/wasteland.css"); })
+    .then(function () { return css("css/wasteland.css").then(function () { return css("css/ornaments.css"); }); })
     .then(function () {
       markStylesPreloaded();
       document.documentElement.classList.add("cw-assets-loaded");
