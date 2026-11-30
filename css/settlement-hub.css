@@ -620,3 +620,56 @@ body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-recent-panel ul.cw-latest-l
   column-count:1!important;
   columns:auto 1!important;
 }
+
+
+/* v0.10 — Access terminal: 2×2 visible cards + internal scroll.
+   Rest of the shortcuts remain available, never removed. */
+body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-access-panel .cw-dock-scroll {
+  height: 168px !important;
+  max-height: 168px !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior: contain;
+  scroll-snap-type: y proximity;
+  scrollbar-width: thin;
+  scrollbar-color: #b9a16e #14271b;
+}
+body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-access-panel .cw-dock-links {
+  display: grid !important;
+  grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  grid-auto-rows: minmax(72px,auto);
+  gap: 8px !important;
+  align-content: start !important;
+}
+body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-access-panel .cw-dock-link {
+  min-height: 72px !important;
+  max-height: none !important;
+  padding: 7px 9px !important;
+  scroll-snap-align: start;
+}
+body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-access-panel .cw-dock-controls {
+  display: flex !important;
+  align-items: center;
+  gap: 9px;
+  margin: 7px 0 !important;
+}
+body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-access-panel .cw-dock-controls button {
+  min-height: 34px !important;
+  padding: 6px 14px !important;
+}
+@media (max-width:1040px) and (min-width:471px) {
+  body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-access-panel .cw-dock-scroll {
+    height: 168px !important;
+    max-height: 168px !important;
+  }
+}
+@media (max-width:470px) {
+  body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-access-panel .cw-dock-links {
+    grid-template-columns: 1fr !important;
+  }
+  body.cw-v2 .cw-index.cw-settlement-merged .cw-portal-access-panel .cw-dock-scroll {
+    height: 322px !important;
+    max-height: 322px !important;
+  }
+}
