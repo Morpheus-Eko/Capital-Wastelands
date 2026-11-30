@@ -1,0 +1,573 @@
+/* ==============================================================
+   CAPITAL WASTELANDS / ORNAMENTAL PASS 01 / v0.2
+   Real assets: ../assets/ui/*.svg
+   No copied third-party skin CSS. This file loads after wasteland.css.
+   ============================================================== */
+
+body.cw-v2 {
+  --cw-ui-bronze: #c6a574;
+  --cw-ui-cream: #f1e4c5;
+  --cw-ui-olive: #74816b;
+  --cw-ui-rust: #844938;
+  --cw-ui-shadow: rgba(0,0,0,.58);
+}
+
+/* Two side docks remain useful: center is where the narrative happens. */
+@media (min-width: 1301px) {
+  body.cw-v2 .cw-index-layout {
+    grid-template-columns: minmax(215px,250px) minmax(0,1fr) minmax(200px,240px) !important;
+  }
+}
+@media (min-width: 1041px) and (max-width: 1300px) {
+  body.cw-v2 .cw-index-layout {
+    grid-template-columns: minmax(200px,222px) minmax(0,1fr) minmax(180px,205px) !important;
+  }
+}
+
+/* Steel-plated buttons, designed as actual controls rather than flat text. */
+body.cw-v2 :is(
+  .cw-nav-key,
+  .cw-index-actions a,
+  .cw-new-shortcuts a,
+  .cw-latest-refresh,
+  .cw-carousel-controls button,
+  .cw-dock-controls button,
+  .cw-topic-actions .button1,
+  .cw-topic-actions .button2,
+  .cw-topic-actions .cw-button
+) {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid #a68a5c !important;
+  border-radius: 3px !important;
+  color: #f1e5c9 !important;
+  background: #242922 url("../assets/ui/plate-rivet.svg") center / 100% 100% no-repeat !important;
+  box-shadow: 0 3px 0 #0c0f0d, 0 7px 16px rgba(0,0,0,.43), inset 0 1px 0 #d6c9a42e !important;
+  text-shadow: 0 2px 2px #101410;
+  text-decoration: none !important;
+  transition: filter .17s ease, border-color .17s ease, translate .17s ease;
+  cursor: pointer;
+  font-family: "Courier New", monospace;
+  font-weight: 800;
+  letter-spacing: .045em;
+}
+body.cw-v2 :is(
+  .cw-nav-key,
+  .cw-index-actions a,
+  .cw-new-shortcuts a,
+  .cw-latest-refresh,
+  .cw-carousel-controls button,
+  .cw-dock-controls button,
+  .cw-topic-actions .button1,
+  .cw-topic-actions .button2,
+  .cw-topic-actions .cw-button
+):is(:hover,:focus-visible) {
+  border-color: #e1c487 !important;
+  filter: brightness(1.22) saturate(1.15);
+  translate: 0 -2px;
+  color: #fff1ce !important;
+  box-shadow: 0 5px 0 #0c0f0d, 0 10px 21px rgba(0,0,0,.56), 0 0 0 1px #d6b16a44 !important;
+}
+body.cw-v2 :is(
+  .cw-nav-key,
+  .cw-index-actions a,
+  .cw-new-shortcuts a,
+  .cw-latest-refresh,
+  .cw-carousel-controls button,
+  .cw-dock-controls button,
+  .cw-topic-actions .button1,
+  .cw-topic-actions .button2
+):active {
+  translate: 0 2px;
+  box-shadow: 0 1px 0 #0c0f0d, 0 2px 6px rgba(0,0,0,.43) !important;
+}
+body.cw-v2 .cw-nav-key {
+  display: flex !important;
+  min-height: 64px !important;
+  min-width: 88px !important;
+  padding: 13px 15px !important;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  text-align: center;
+}
+body.cw-v2 .cw-nav-key::before { display: none !important; }
+body.cw-v2 .cw-nav-key span { display: block; color: inherit; font: 800 11px/1.3 "Courier New",monospace; }
+body.cw-v2 .cw-nav-key:is(.is-active,[aria-current="page"]) {
+  border-color: #b6d096 !important;
+  background-image:
+    linear-gradient(rgba(16,59,37,.37),rgba(11,44,30,.46)),
+    url("../assets/ui/plate-rivet.svg") !important;
+  color: #f1f7db !important;
+}
+body.cw-v2 .cw-global-nav {
+  gap: 7px !important;
+  padding: 12px 14px 16px !important;
+  border: 1px solid #80704e !important;
+  background: linear-gradient(180deg,#45473a,#1b231c) !important;
+}
+body.cw-v2 .cw-index-actions { gap: 10px; padding: 14px; }
+body.cw-v2 .cw-index-actions a { padding: 11px 15px; font-size: 10px; }
+body.cw-v2 .cw-new-shortcuts { margin-bottom: 23px; gap: 10px; }
+body.cw-v2 .cw-new-shortcuts a { min-height: 48px; padding: 13px 17px; }
+body.cw-v2 .cw-topic-actions .button1,
+body.cw-v2 .cw-topic-actions .button2 { padding: 11px 19px !important; }
+body.cw-v2 .cw-dock-controls button,
+body.cw-v2 .cw-carousel-controls button {
+  width: 52px;
+  height: 45px;
+  color: #eee4c8 !important;
+  font: 900 15px "Courier New", monospace;
+}
+
+/* Dock headings are structural plaques, not naked text. */
+body.cw-v2 .cw-dock-title {
+  position: relative;
+  padding: 16px 15px 16px 22px;
+  border-bottom: 3px solid #a58d60;
+  background: linear-gradient(135deg,#54513c 0%,#30392d 47%,#181f19 100%);
+  color: #f0dfb9;
+  font-size: 21px;
+  letter-spacing: .04em;
+  text-shadow: 1px 2px 1px #161613;
+}
+body.cw-v2 .cw-dock-title::before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin-right: 7px;
+  vertical-align: -2px;
+  background: url("../assets/ui/document-mark.svg") center / contain no-repeat;
+}
+body.cw-v2 .cw-dock-title::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  border: 2px solid #c6b383;
+  background: #443f31;
+  box-shadow: 0 -12px 0 -1px #c6b383, 0 12px 0 -1px #c6b383;
+  transform: translateY(-50%);
+}
+
+/* Much taller, denser recent transmissions panel with independent scrolling. */
+body.cw-v2 .cw-latest-dock {
+  position: relative;
+  margin-top: 20px;
+  padding: 16px 15px 18px;
+  border-color: #8b835e;
+  background:
+    linear-gradient(155deg,rgba(41,46,32,.98),rgba(13,24,17,.98)),
+    url("../assets/ui/terminal-grid.svg") center / cover;
+  box-shadow: 0 16px 37px rgba(0,0,0,.53), inset 0 0 0 2px #e7ce8030;
+}
+body.cw-v2 .cw-latest-dock::before {
+  content: "";
+  position: absolute;
+  right: 14px;
+  top: 63px;
+  width: 21px;
+  height: 21px;
+  opacity: .85;
+  pointer-events: none;
+  background: url("../assets/ui/signal-glyph.svg") center / contain no-repeat;
+}
+body.cw-v2 .cw-latest-heading { margin: 8px 0 14px; align-items: center; }
+body.cw-v2 .cw-latest-heading .cw-latest-note {
+  margin: 0;
+  max-width: 110px;
+  color: #cfbd8b;
+  font: 700 10px/1.35 "Courier New",monospace;
+}
+body.cw-v2 .cw-latest-refresh { min-height: 40px; padding: 8px 12px; font-size: 10px; }
+body.cw-v2 .cw-latest-dock .cw-latest-list {
+  counter-reset: cw-transmission;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  height: 700px;
+  min-height: 540px;
+  max-height: min(70vh,820px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 3px 4px 3px 0;
+  scrollbar-width: thin;
+  scrollbar-color: #968c62 #19271d;
+  overscroll-behavior: contain;
+}
+body.cw-v2 .cw-latest-list li {
+  counter-increment: cw-transmission;
+  position: relative;
+  min-height: 72px;
+  padding: 12px 10px 11px 38px;
+  margin: 0;
+  border: 1px solid #697352;
+  border-left: 3px solid #a9be8e;
+  border-radius: 2px;
+  background:
+    linear-gradient(100deg,rgba(31,51,37,.95),rgba(16,27,23,.96));
+  box-shadow: inset 0 0 0 1px #eedcaf0c, 0 4px 10px rgba(0,0,0,.25);
+}
+body.cw-v2 .cw-latest-list li::before {
+  content: counter(cw-transmission, decimal-leading-zero);
+  position: absolute;
+  top: 14px;
+  left: 9px;
+  color: #d7c590;
+  font: 900 12px/1 "Courier New",monospace;
+  letter-spacing: -.04em;
+}
+body.cw-v2 .cw-latest-list li::after {
+  content: "";
+  position: absolute;
+  left: 32px;
+  top: 13px;
+  bottom: 12px;
+  width: 1px;
+  background: #637957;
+  pointer-events: none;
+}
+body.cw-v2 .cw-latest-list li:hover {
+  border-color: #c5ae79;
+  border-left-color: #edc677;
+  background: linear-gradient(105deg,#314c34,#18271e);
+}
+body.cw-v2 .cw-latest-list a,
+body.cw-v2 .cw-latest-list a.cw-latest-topic {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #f3e6c9;
+  font: 800 12px/1.45 "Trebuchet MS","Segoe UI",sans-serif;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+body.cw-v2 .cw-latest-meta {
+  display: block;
+  margin-top: 6px;
+  color: #bdc69b;
+  font: 10px/1.3 "Courier New",monospace;
+  overflow-wrap: anywhere;
+}
+body.cw-v2 .cw-latest-dock > .cw-latest-note {
+  margin: 10px 0 0;
+  color: #b6af94;
+  font: 10px/1.5 "Courier New",monospace;
+}
+body.cw-v2 .cw-latest-list[aria-busy="true"] { opacity: .65; }
+
+/* Hero quest cards: framed photographs, signal stamps, a paper label. */
+body.cw-v2 .cw-search-card {
+  isolation: isolate;
+  min-height: 210px;
+  border: 4px solid #5e6650 !important;
+  border-bottom: 9px solid #7b7154 !important;
+  border-radius: 3px !important;
+  overflow: hidden;
+  background-position: center !important;
+  background-size: cover !important;
+  box-shadow: inset 0 -115px 70px rgba(2,6,4,.88),inset 0 0 0 2px #d9c8925c,0 9px 18px #0008 !important;
+  transition: filter .18s ease, transform .18s ease, border-color .18s ease;
+}
+body.cw-v2 .cw-search-card::before {
+  content: "● OPERACIÓN DISPONIBLE";
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  left: 10px;
+  padding: 5px 8px;
+  border: 1px solid #cab88f88;
+  background: rgba(13,28,19,.88);
+  color: #dfdbb7;
+  font: 900 9px/1.2 "Courier New",monospace;
+  letter-spacing: .08em;
+}
+body.cw-v2 .cw-search-card::after {
+  content: "";
+  position: absolute;
+  right: 9px;
+  bottom: 10px;
+  width: 37px;
+  height: 37px;
+  background: url("../assets/ui/document-mark.svg") center / contain no-repeat;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px #000);
+}
+body.cw-v2 .cw-search-card span {
+  bottom: 12px;
+  left: 13px;
+  right: 57px;
+  font-size: clamp(24px,2.4vw,36px);
+  line-height: .94;
+  text-shadow: 2px 3px 1px #11180f;
+}
+body.cw-v2 .cw-search-card:is(:hover,:focus-visible) {
+  filter: saturate(1.12) brightness(1.12);
+  border-color: #e2c182 !important;
+  transform: translateY(-3px);
+}
+
+/* Forum/sector cards: more space for image, text, last reply, and category. */
+body.cw-v2 .cw-category {
+  border: 2px solid #826f4e;
+  border-top: 4px solid #c4a369;
+  box-shadow: 0 16px 33px #0007, inset 0 0 0 1px #e6d19a1b;
+}
+body.cw-v2 .cw-category-header {
+  min-height: 178px;
+  padding: 38px 30px 29px;
+  background:
+    linear-gradient(110deg,rgba(18,30,21,.96),rgba(25,32,24,.81) 62%,rgba(40,28,20,.91)),
+    var(--cw-metal) center/cover !important;
+}
+body.cw-v2 .cw-category-header::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  right: 2px;
+  width: 70px;
+  height: 70px;
+  background: url("../assets/ui/corner-bracket.svg") center / contain no-repeat;
+  transform: scaleX(-1);
+  pointer-events: none;
+  opacity: .87;
+}
+body.cw-v2 .cw-category-body {
+  gap: 16px;
+  padding: 18px;
+  background: linear-gradient(#101911,#161c16);
+}
+body.cw-v2 .cw-forum-card {
+  position: relative;
+  isolation: isolate;
+  grid-template-columns: minmax(128px,38%) minmax(0,1fr);
+  min-height: 280px;
+  height: auto !important;
+  grid-template-rows: minmax(182px,1fr) auto;
+  border: 2px solid #777058;
+  border-radius: 3px;
+  background:
+    linear-gradient(120deg,rgba(23,32,24,.94),rgba(24,30,23,.88)),
+    var(--cw-forum-image,var(--cw-metal)) center/cover !important;
+  box-shadow: inset 0 0 0 1px #d8c5971c, 0 10px 22px #0007;
+  transition: transform .18s ease,border-color .18s ease;
+}
+body.cw-v2 .cw-forum-card::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 7px;
+  background: url("../assets/ui/hazard-stripe.svg") left center / auto 100% repeat-x;
+  opacity: .63;
+  pointer-events: none;
+}
+body.cw-v2 .cw-forum-card::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 9px;
+  right: 8px;
+  width: 35px;
+  height: 35px;
+  background: url("../assets/ui/corner-bracket.svg") center / contain no-repeat;
+  transform: scaleX(-1);
+  opacity: .8;
+  pointer-events: none;
+}
+body.cw-v2 .cw-forum-card:hover { border-color: #d5b67a; transform: translateY(-2px); }
+body.cw-v2 .cw-forum-media {
+  display: block;
+  grid-row: 1 / -1;
+  min-height: 0;
+  padding: 13px 9px 9px;
+  border-right: 1px solid #a68c5f;
+  background: #0d1613;
+}
+body.cw-v2 .cw-forum-media img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  border: 3px solid #8d805b;
+  outline: 1px solid #171b13;
+  filter: sepia(.11) saturate(.72) contrast(1.06);
+  transition: filter .2s ease;
+}
+body.cw-v2 .cw-forum-card:hover .cw-forum-media img { filter: sepia(0) saturate(.97) contrast(1.08); }
+body.cw-v2 .cw-forum-main { padding: 26px 20px 16px; overflow: visible; }
+body.cw-v2 .cw-forum-main .forumtitle {
+  font: 900 clamp(24px,2.8vw,41px)/.93 var(--cw-title-font);
+  color: #f2e4c5 !important;
+  text-shadow: 1px 2px #0b150c;
+}
+body.cw-v2 .cw-forum-desc {
+  min-height: 0;
+  max-height: none;
+  margin-top: 10px;
+  overflow: visible;
+  color: #d8d5b8;
+  font: 12px/1.55 "Trebuchet MS",Arial,sans-serif;
+}
+body.cw-v2 .cw-forum-links { margin-top: 14px; color: #c6c5a8; font-size: 10px; }
+body.cw-v2 .cw-subforum-links { padding-top: 9px; border-top: 1px dashed #878468; }
+body.cw-v2 .cw-subforum-links a {
+  padding: 5px 8px;
+  background: #253426;
+  color: #dce5b9 !important;
+  border: 1px solid #73836a;
+  font: 700 10px/1.4 "Courier New",monospace;
+}
+body.cw-v2 .cw-forum-footer {
+  grid-column: 2;
+  grid-template-columns: auto minmax(0,1fr);
+  min-height: 76px;
+  padding: 11px;
+  border-top: 2px solid #8a7855;
+  background: linear-gradient(100deg,#121e16,#263026);
+}
+body.cw-v2 .cw-forum-stats span {
+  min-width: 48px;
+  padding: 7px 3px;
+  border: 1px solid #63715b;
+  background: rgba(5,12,8,.7);
+}
+body.cw-v2 .cw-forum-stats strong { color: #edcb89; font: 900 17px/1 var(--cw-title-font); }
+body.cw-v2 .cw-forum-stats em { margin-top: 3px; color: #c2c9a8; font-size: 8px; }
+body.cw-v2 .cw-forum-last {
+  min-width: 0;
+  padding: 5px 0;
+  color: #c6bfa0;
+  font: 10px/1.5 "Trebuchet MS",sans-serif;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+body.cw-v2 .cw-forum-last a { color: #e2d7ae; font-weight: 800; }
+body.cw-v2 .cw-forum-last a:hover { color: #e7c17d; }
+body.cw-v2 .cw-forum-last .lastpost-avatar img {
+  width: 36px;
+  height: 36px;
+  margin-left: 9px;
+  border: 2px solid #a38a5c;
+  border-radius: 2px;
+}
+
+/* Individual topic list cards in viewforum (not just the home cards). */
+body.cw-v2 .cw-topic-card {
+  isolation: isolate;
+  position: relative;
+  min-height: 126px;
+  padding: 15px 17px 16px;
+  gap: 14px;
+  border: 2px solid #727058;
+  border-left: 5px solid #a4b78e;
+  background:
+    linear-gradient(104deg,rgba(39,45,33,.96),rgba(17,27,22,.97)),
+    url("../assets/ui/terminal-grid.svg") center / cover;
+  box-shadow: 0 8px 19px #0007, inset 0 0 0 1px #dfd29c10;
+}
+body.cw-v2 .cw-topic-card::before {
+  content: "";
+  position: absolute;
+  width: 25%;
+  left: 0;
+  top: 0;
+  height: 6px;
+  background: url("../assets/ui/hazard-stripe.svg") left / auto 100% repeat-x;
+  opacity: .46;
+}
+body.cw-v2 .cw-topic-card:hover { border-color: #d5b678; border-left-color: #d5b678; background-color: #273a29; }
+body.cw-v2 .cw-topic-icon { border: 3px solid #9f8a61; border-radius: 4px; box-shadow: inset 0 0 14px #000, 0 3px 12px #0007; }
+body.cw-v2 .cw-topic-title .topictitle {
+  color: #f0e0b8;
+  font: 900 clamp(23px,2.3vw,34px)/1.05 var(--cw-title-font);
+}
+body.cw-v2 .cw-topic-meta { margin-top: 7px; color: #b8bda1; font-size: 11px; line-height: 1.5; }
+body.cw-v2 .cw-topic-stat { min-height: 57px; border: 1px solid #656b55; background: #18221a; }
+body.cw-v2 .cw-topic-stat b { color: #edc780; font: 900 20px var(--cw-title-font); }
+body.cw-v2 .cw-topic-last { font-size: 11px; color: #d2c5a9; }
+body.cw-v2 .cw-topic-head {
+  padding: 20px;
+  border: 2px solid #887953;
+  border-top: 5px solid #c6a474;
+  background: linear-gradient(90deg,rgba(55,50,37,.94),rgba(21,36,25,.95)),var(--cw-rust-image) center / cover;
+}
+
+/* Decorative accents used sparingly in the feature panels. */
+body.cw-v2 .cw-portal-card:not(.cw-searches) {
+  position: relative;
+  border-top: 3px solid #b29a6b;
+  box-shadow: 0 10px 24px #0007, inset 0 0 0 1px #eee1b40d;
+}
+body.cw-v2 .cw-portal-card:not(.cw-searches)::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 45px;
+  height: 45px;
+  opacity: .47;
+  background: url("../assets/ui/corner-bracket.svg") center / contain no-repeat;
+  transform: scaleX(-1);
+  pointer-events: none;
+}
+body.cw-v2 .cw-portal-title {
+  border: 3px double #c6a676;
+  padding: 19px 26px;
+  background: linear-gradient(120deg,#595039,#2c3727);
+}
+body.cw-v2 .cw-portal-title::before,
+body.cw-v2 .cw-portal-title::after {
+  content: "●";
+  position: absolute;
+  top: 50%;
+  color: #f3dfaf;
+  font-size: 10px;
+  transform: translateY(-50%);
+}
+body.cw-v2 .cw-portal-title::before { left: 11px; }
+body.cw-v2 .cw-portal-title::after { right: 11px; }
+
+@media (max-width: 1100px) {
+  body.cw-v2 .cw-latest-dock .cw-latest-list {
+    height: 520px;
+    min-height: 360px;
+    max-height: 550px;
+  }
+  body.cw-v2 .cw-forum-card { grid-template-columns: minmax(105px,34%) minmax(0,1fr); }
+  body.cw-v2 .cw-forum-main { padding: 20px 13px 10px; }
+}
+@media (max-width: 760px) {
+  body.cw-v2 .cw-global-nav { gap: 6px !important; }
+  body.cw-v2 .cw-nav-key { flex: 0 0 100px; min-width: 100px !important; min-height: 56px !important; }
+  body.cw-v2 .cw-category-header { padding: 43px 17px 23px; }
+  body.cw-v2 .cw-category-body { padding: 12px; }
+  body.cw-v2 .cw-forum-card { grid-template-columns: minmax(95px,32%) minmax(0,1fr); }
+  body.cw-v2 .cw-forum-main { padding: 22px 12px 10px; }
+  body.cw-v2 .cw-forum-footer { grid-column: 2; grid-template-columns: 1fr; gap: 6px; }
+  body.cw-v2 .cw-forum-last { text-align: left; }
+  body.cw-v2 .cw-search-card { min-height: 175px; }
+  body.cw-v2 .cw-topic-card { grid-template-columns: 50px minmax(0,1fr); }
+  body.cw-v2 .cw-topic-card > :is(.cw-topic-stat,.cw-topic-last) { grid-column: 2; }
+  body.cw-v2 .cw-latest-dock .cw-latest-list { height: 530px; }
+}
+@media (max-width: 490px) {
+  body.cw-v2 .cw-forum-card { grid-template-columns: 100px minmax(0,1fr) !important; }
+  body.cw-v2 .cw-forum-media { grid-row: 1 / -1; }
+  body.cw-v2 .cw-forum-main .forumtitle { font-size: clamp(20px,6vw,29px); }
+  body.cw-v2 .cw-forum-desc { font-size: 11px; }
+  body.cw-v2 .cw-forum-footer { grid-column: 2; }
+  body.cw-v2 .cw-latest-dock .cw-latest-list { height: 500px; }
+  body.cw-v2 .cw-search-card { min-height: 160px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.cw-v2 :is(.cw-nav-key,.cw-search-card,.cw-forum-card,.cw-topic-card) { transition: none !important; }
+  body.cw-v2 :is(.cw-nav-key,.cw-search-card,.cw-forum-card,.cw-topic-card):hover { translate: 0; transform: none; }
+}
