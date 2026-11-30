@@ -1,0 +1,93 @@
+#!/usr/bin/env node
+/* Capital Wastelands v0.23 — illustrated sector portal regression checks.
+ * Source of sector titles, forum links, descriptions and activity: Foroactivo.
+ * The only custom sector URL is a same-origin query parameter on the index.
+ */
+"use strict";
+const fs=require("node:fs");
+const path=require("node:path");
+const assert=require("node:assert/strict");
+const vm=require("node:vm");
+const {URL,URLSearchParams}=require("node:url");
+const root=path.resolve(__dirname,"..");
+const read=p=>fs.readFileSync(path.join(root,p),"utf8");
+const source=read("js/modules/sector-portals.js");
+const native=read("js/modules/subforum-interior.js");
+const runtime=read("js/runtime-master.js");
+new vm.Script(source,{filename:"js/modules/sector-portals.js"});
+new vm.Script(native,{filename:"js/modules/subforum-interior.js"});
+new vm.Script(runtime,{filename:"js/runtime-master.js"});
+const mock={};
+const origin="https://wastelands-purebas1.foroactivo.com";
+vm.runInNewContext(source,{
+  window:mock,
+  document:{readyState:"loading",addEventListener(){}},
+  location:{origin,href:origin+"/",pathname:"/",search:""},
+  URL,URLSearchParams
+});
+const api=mock.CWSectorPortals;
+assert.ok(api);
+assert.equal(api.version,"0.23.0");
+assert.equal(api.slug("El Yermo Capital"),"el-yermo-capital");
+assert.equal(api.slug("Refugios y Supervivencia"),"refugios-y-supervivencia");
+assert.equal(api.slug("  Río de la Plata  "),"rio-de-la-plata");
+assert.equal(api.linkTo("el-yermo-capital"),"/?cw_sector=el-yermo-capital");
+assert.equal(api.linkTo(""),"/");
+assert.ok(source.includes("new URL(location.pathname,location.origin)"),"Los enlaces deben permanecer en Foroactivo");
+assert.ok(source.includes('QUERY_KEY = "cw_sector"'));
+assert.ok(source.includes("var requested=new URLSearchParams(location.search).get(QUERY_KEY)"));
+assert.ok(source.includes("mountRoute(root,group,entries,requested)"));
+assert.ok(source.includes("buildCover(cat,entry.rows,index,entry.key)"));
+assert.ok(source.includes('make("a","cw-sector-cover")'),"Las portadas deben ser enlaces, no botones desplegables");
+assert.ok(source.includes("cover.href=linkTo(key)"));
+assert.ok(source.includes('make("span","cw-sector-cover-art")'),"Falta imagen por portada");
+assert.ok(source.includes("previewsFor(rows)"),"Faltan los nombres reales de subforos");
+assert.ok(source.includes('row.querySelector(".cw-subforum-links a")'),"No se reconocen subforos reales");
+assert.ok(source.includes('row.querySelector(\'.cw-forum-last a[href*="/t"]\')'),"Falta vista previa de últimos temas");
+assert.ok(source.includes('root.dataset.cwSectorActive=active.key'));
+assert.ok(source.includes("buildRouteHeading(active.category,active.rows,active.key)"));
+assert.ok(source.includes('titleFor(active.category)'));
+assert.doesNotMatch(source,/aria-expanded|toggleBody|\.hidden\s*=\s*!/, "No se deben crear acordeones");
+assert.doesNotMatch(source,/\bfetch\s*\(|XMLHttpRequest|\.submit\s*\(|\.post\s*\(/, "Nunca extraer ni modificar datos externos");
+const portalCSS=read("css/sector-portals.css");
+const interiorCSS=read("css/subforum-interior.css");
+for(const c of [
+  ".cw-sector-cover-index",".cw-sector-cover-art",".cw-sector-cover-preview",
+  ".cw-sector-cover-preview-entry",".cw-sector-cover-action",
+  ".cw-sector-destination",".cw-sector-destination-back",
+  ".cw-sector-selected",".cw-forum-card"
+])assert.ok(portalCSS.includes(c),"Falta CSS de portadas/rutas: "+c);
+assert.ok(portalCSS.includes("grid-template-columns:repeat(2,minmax(0,1fr))"),
+  "Las portadas deben organizarse en filas responsivas");
+assert.ok(portalCSS.includes("cw-sector-cover-index .cw-sector-as-cover > :is(.cw-category-header,.cw-category-body)"),
+  "No se oculta el contenido nativo únicamente en portada");
+for(const c of [
+  ".cw-subforum-archive",".cw-subforum-archive-intro",
+  ".cw-subforum-poster",".cw-subforum-enter",
+  ".cw-forum-stats",".cw-forum-last"
+])assert.ok(interiorCSS.includes(c),"Falta CSS del foro interior: "+c);
+assert.ok(native.includes(".cw-sector-subforums"));
+assert.ok(native.includes('link.href=title.href'),"Los enlaces interiores deben usar la ruta original");
+assert.ok(native.includes("if(!cards.length)return"),"No mostrar módulo si no hay subforos");
+assert.ok(!runtime.includes('optionalJS("js/modules/sector-tabs.js")'),"Sigue cargándose el acordeón antiguo");
+assert.ok(!runtime.includes('optionalCSS("css/sector-tabs.css")'),"Sigue cargándose el CSS del acordeón");
+assert.ok(runtime.includes('IS_INDEX ? optionalJS("js/modules/sector-portals.js")'));
+assert.ok(runtime.includes('IS_INDEX ? optionalCSS("css/sector-portals.css")'));
+assert.ok(runtime.includes('IS_FORUM ? optionalJS("js/modules/subforum-interior.js")'));
+assert.ok(runtime.includes('IS_FORUM ? optionalCSS("css/subforum-interior.css")'));
+const index=read("preview.html"),forum=read("preview-forum.html");
+assert.ok(index.includes('id="cw-index-root"'));
+assert.ok(index.includes("sector-portals.css")&&index.includes("sector-portals.js"));
+assert.ok(!index.includes('js/modules/sector-tabs.js'));
+assert.ok((index.match(/class="cw-category cw-frame"/g)||[]).length>=3,
+  "La vista previa debe mostrar al menos tres portadas distintas");
+assert.ok(forum.includes("subforum-interior.css")&&forum.includes("subforum-interior.js"));
+assert.ok(forum.includes('class="cw-sector-subforums"'));
+const template=read("templates/modernbb/index_box.tpl");
+for(const t of [
+  "catrow.tablehead.L_FORUM","catrow.forumrow.FORUM_NAME",
+  "catrow.forumrow.U_VIEWFORUM","catrow.forumrow.SUBFORUMS",
+  "catrow.forumrow.TOPICS","catrow.forumrow.POSTS",
+  "catrow.forumrow.U_LATEST_TOPIC"
+])assert.ok(template.includes(t),"Falta fuente nativa: "+t);
+process.stdout.write("✓ v0.23: portadas con enlaces reales, vista separada por URL, interior nativo y ninguna pestaña desplegable.\n");
