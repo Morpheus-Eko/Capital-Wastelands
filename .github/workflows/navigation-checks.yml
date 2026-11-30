@@ -1,4 +1,4 @@
-name: Validate navigation, RPG inventory, profile editor and sectors
+name: Validate navigation, RPG, profile and linked sectors
 
 on:
   push:
@@ -19,10 +19,13 @@ on:
       - "css/profile-editor.css"
       - "preview-profile-editor.html"
       - "scripts/validate-profile-editor.js"
-      - "js/modules/sector-tabs.js"
-      - "css/sector-tabs.css"
+      - "js/modules/sector-portals.js"
+      - "css/sector-portals.css"
+      - "js/modules/subforum-interior.js"
+      - "css/subforum-interior.css"
+      - "preview-forum.html"
+      - "scripts/validate-sector-portals.js"
       - "preview.html"
-      - "scripts/validate-sector-tabs.js"
       - ".github/workflows/navigation-checks.yml"
   pull_request:
     paths:
@@ -41,10 +44,13 @@ on:
       - "css/profile-editor.css"
       - "preview-profile-editor.html"
       - "scripts/validate-profile-editor.js"
-      - "js/modules/sector-tabs.js"
-      - "css/sector-tabs.css"
+      - "js/modules/sector-portals.js"
+      - "css/sector-portals.css"
+      - "js/modules/subforum-interior.js"
+      - "css/subforum-interior.css"
+      - "preview-forum.html"
+      - "scripts/validate-sector-portals.js"
       - "preview.html"
-      - "scripts/validate-sector-tabs.js"
       - ".github/workflows/navigation-checks.yml"
 
 permissions:
@@ -65,5 +71,5 @@ jobs:
         run: node scripts/validate-rpg-inventory.js
       - name: Validate profile editor without extra dependencies
         run: node scripts/validate-profile-editor.js
-      - name: Validate expandable sector navigation
-        run: node scripts/validate-sector-tabs.js
+      - name: Validate linked sectors and native subforum interiors
+        run: node scripts/validate-sector-portals.js
