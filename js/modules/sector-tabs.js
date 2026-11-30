@@ -22,11 +22,13 @@
     var links = main.querySelector(".cw-forum-links");
     if (!footer && !links) return;
     card.classList.add("cw-forum-tab");
+    if (links) links.classList.add("cw-forum-inline-links");
     var id = "cw-sector-forum-detail-" + categoryIndex + "-" + forumIndex;
     var tray = make("div", "cw-forum-detail-tray");
     tray.id = id;
     tray.hidden = true;
-    if (links) tray.appendChild(links);
+    // Child subforum shortcuts remain in the visible forum row as soon
+    // as the sector opens. The optional tray only hides noisy activity.
     if (footer) tray.appendChild(footer);
     card.appendChild(tray);
 
@@ -34,19 +36,19 @@
     button.type = "button";
     button.setAttribute("aria-controls", id);
     button.setAttribute("aria-expanded", "false");
-    var caption = make("span", "cw-forum-reveal-label", "EXPLORAR");
+    var caption = make("span", "cw-forum-reveal-label", "ACTIVIDAD");
     button.appendChild(caption);
     button.appendChild(make("span", "cw-forum-reveal-chevron", "+"));
-    button.setAttribute("aria-label", "Mostrar subforos y actividad de " + title.textContent.trim());
+    button.setAttribute("aria-label", "Mostrar última actividad de " + title.textContent.trim());
     button.addEventListener("click", function () {
       var opening = tray.hidden;
       tray.hidden = !opening;
       card.classList.toggle("cw-forum-expanded", opening);
       button.setAttribute("aria-expanded", String(opening));
-      caption.textContent = opening ? "PLEGAR" : "EXPLORAR";
+      caption.textContent = opening ? "PLEGAR" : "ACTIVIDAD";
       button.querySelector(".cw-forum-reveal-chevron").textContent = opening ? "−" : "+";
       button.setAttribute("aria-label", (opening ? "Ocultar" : "Mostrar") +
-        " subforos y actividad de " + title.textContent.trim());
+        " última actividad de " + title.textContent.trim());
     });
     card.appendChild(button);
   }
