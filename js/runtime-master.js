@@ -13,7 +13,7 @@
   if (!document.head || !document.createElement) return;
 
   var BASE = "https://morpheus-eko.github.io/Capital-Wastelands/";
-  var VERSION = "0.15.0";
+  var VERSION = "0.16.0";
   window.CW_VERSION = VERSION;
   var IS_INDEX = /^(?:\/|\/index(?:\.forum)?|\/forum)$/i.test(location.pathname);
   var IS_FORUM = /^\/f\d+(?:p\d+)?(?:-|\/|$)/i.test(location.pathname);
@@ -104,6 +104,7 @@
     .then(function () { return (IS_PRIVMSG || IS_POSTING) ? css("css/dispatch.css") : Promise.resolve(); })
     .then(function () { return css("css/navigation-terminal.css"); })
     .then(function () { return optionalCSS("css/settlement-hub.css"); })
+    .then(function () { return IS_INDEX ? optionalCSS("css/forum-centering.css") : Promise.resolve(); })
     .then(function () { return optionalCSS("css/sticky-navigation.css"); })
     .then(function () {
       markStylesPreloaded();
