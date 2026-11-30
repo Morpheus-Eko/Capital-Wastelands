@@ -263,6 +263,9 @@ body.cw-v2 #cw-viewforum-root .cw-filter-empty {
 
 /* CONTENT: native ModernBB topics_list_box is left in charge of topic data. */
 body.cw-v2 #cw-viewforum-root .cw-topics-native { min-width: 0; margin-top: 12px; }
+body.cw-v2 #cw-viewforum-root .cw-topics-native > .forumbg.cw-group-filter-empty {
+  display: none !important;
+}
 body.cw-v2 #cw-viewforum-root .cw-topics-native > .forumbg {
   min-width: 0;
   margin: 18px 0;
