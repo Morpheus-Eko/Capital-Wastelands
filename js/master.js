@@ -14,8 +14,8 @@
 
   var BASE = "https://morpheus-eko.github.io/Capital-Wastelands/";
   var VERSION = "0.4.0";
-  var IS_FORUM = /^\/f\d+(?:-|\/|$)/i.test(location.pathname);
-  var IS_TOPIC = /^\/t\d+(?:-|\/|$)/i.test(location.pathname);
+  var IS_FORUM = /^\/f\d+(?:p\d+)?(?:-|\/|$)/i.test(location.pathname);
+  var IS_TOPIC = /^\/t\d+(?:p\d+)?(?:-|\/|$)/i.test(location.pathname);
   var DEBUG = /(?:^|[?&])cw_debug=1(?:&|$)/.test(location.search);
   window.CW_USE_RECENT_V2 = true;
 
