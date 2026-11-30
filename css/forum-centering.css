@@ -1,0 +1,215 @@
+/* =========================================================
+   CAPITAL WASTELANDS v0.16 — SUBFOROS CENTRADOS
+   Layout-only CSS from GitHub; no Foroactivo template changes.
+   Extend the middle column into unused card space without taking
+   away the latest-post data or the right profile/sidebar modules.
+   ========================================================= */
+
+body.cw-v2 #cw-index-root.cw-settlement-merged > .cw-index-layout {
+  grid-template-columns:minmax(0,1fr) minmax(205px,224px) !important;
+  column-gap:clamp(12px,1.3vw,22px) !important;
+}
+body.cw-v2 #cw-index-root .cw-index-center,
+body.cw-v2 #cw-index-root .cw-board-anchor,
+body.cw-v2 #cw-index-root .cw-indexbox,
+body.cw-v2 #cw-index-root .cw-category {
+  width:100%;
+  max-width:none;
+  min-width:0;
+  box-sizing:border-box;
+}
+body.cw-v2 #cw-index-root .cw-category > .cw-category-header {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  text-align:center !important;
+}
+body.cw-v2 #cw-index-root .cw-category > .cw-category-header > .cw-category-heading {
+  width:min(790px,100%) !important;
+  margin:0 auto !important;
+  padding:11px clamp(14px,2vw,33px) !important;
+  text-align:center !important;
+  border:2px solid #b29b70 !important;
+  outline:1px solid rgba(210,186,130,.25);
+  outline-offset:-6px;
+  background:linear-gradient(120deg,rgba(34,42,30,.96),rgba(17,31,23,.96)),
+    url("../assets/ui/terminal-grid.svg") center/cover !important;
+  box-shadow:inset 0 0 0 1px #dfc59424,0 6px 15px #0007;
+}
+body.cw-v2 #cw-index-root .cw-category > .cw-category-header .cw-category-heading h2 {
+  margin:4px 0 !important;
+  text-align:center !important;
+}
+
+/* A single full-width row for each subforum. Three functional regions:
+   image / centered identity and child links / compact activity. */
+body.cw-v2 #cw-index-root .cw-category > .cw-category-body {
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) !important;
+  justify-items:stretch !important;
+  gap:8px !important;
+  padding:12px clamp(9px,1.4vw,19px) 16px !important;
+}
+body.cw-v2 #cw-index-root .cw-category-body > .cw-forum-card {
+  display:grid !important;
+  grid-template-columns:clamp(76px,8vw,102px) minmax(0,1fr) minmax(135px,18%) !important;
+  grid-template-rows:minmax(88px,auto) !important;
+  grid-column:1 / -1 !important;
+  align-items:stretch !important;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  min-height:94px !important;
+  height:auto !important;
+  box-sizing:border-box;
+}
+body.cw-v2 #cw-index-root .cw-category-body > .cw-forum-card > .cw-forum-media {
+  grid-column:1 !important;
+  grid-row:1 !important;
+  min-width:0;
+}
+body.cw-v2 #cw-index-root .cw-category-body > .cw-forum-card > .cw-forum-main {
+  display:flex !important;
+  flex-direction:column;
+  align-items:center !important;
+  justify-content:center !important;
+  grid-column:2 !important;
+  grid-row:1 !important;
+  min-width:0 !important;
+  width:100% !important;
+  padding:11px clamp(10px,1.75vw,26px) !important;
+  text-align:center !important;
+  overflow-wrap:anywhere;
+}
+body.cw-v2 #cw-index-root .cw-forum-main > .cw-kicker,
+body.cw-v2 #cw-index-root .cw-forum-main > .hierarchy,
+body.cw-v2 #cw-index-root .cw-forum-main .forumtitle,
+body.cw-v2 #cw-index-root .cw-forum-main > .cw-forum-desc,
+body.cw-v2 #cw-index-root .cw-forum-main > .cw-forum-links {
+  width:100%;
+  margin-left:auto !important;
+  margin-right:auto !important;
+  text-align:center !important;
+}
+body.cw-v2 #cw-index-root .cw-forum-main .forumtitle {
+  line-height:1.07 !important;
+  white-space:normal !important;
+  max-width:100% !important;
+}
+body.cw-v2 #cw-index-root .cw-forum-main > .cw-forum-desc {
+  max-width:75ch !important;
+  margin-top:4px !important;
+  margin-bottom:0 !important;
+  overflow:visible !important;
+}
+body.cw-v2 #cw-index-root .cw-forum-main > .cw-forum-links {
+  max-width:100%;
+  margin-top:6px !important;
+}
+/* Center every native subforum link, instead of leaving a ragged list
+   aligned to the left while the main card keeps unused right-side space. */
+body.cw-v2 #cw-index-root .cw-forum-main .cw-subforum-links {
+  display:flex !important;
+  flex-wrap:wrap !important;
+  align-items:center !important;
+  justify-content:center !important;
+  align-content:center !important;
+  gap:5px !important;
+  width:100% !important;
+  max-width:100% !important;
+  margin:5px auto 0 !important;
+  padding:7px 4px 0 !important;
+  text-align:center !important;
+  box-sizing:border-box;
+}
+body.cw-v2 #cw-index-root .cw-subforum-links > strong {
+  margin:0 4px 0 0 !important;
+}
+body.cw-v2 #cw-index-root .cw-subforum-links a {
+  display:inline-flex !important;
+  align-items:center;
+  justify-content:center;
+  min-height:27px;
+  max-width:100%;
+  margin:0 !important;
+  padding:5px 10px !important;
+  line-height:1.35 !important;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  text-align:center !important;
+}
+body.cw-v2 #cw-index-root .cw-category-body > .cw-forum-card > .cw-forum-footer {
+  grid-column:3 !important;
+  grid-row:1 !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:6px;
+  min-width:0 !important;
+  padding:8px 9px !important;
+  border-top:0 !important;
+  border-left:1px solid #86775a !important;
+  text-align:center !important;
+}
+body.cw-v2 #cw-index-root .cw-forum-footer .cw-forum-stats {
+  display:flex;
+  justify-content:center;
+  max-width:100%;
+}
+body.cw-v2 #cw-index-root .cw-forum-footer .cw-forum-last {
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  text-align:center !important;
+  overflow-wrap:anywhere;
+}
+/* Restore the complete central canvas at tablet widths, letting the
+   profile and shortcut panels stack rather than steal text width. */
+@media(max-width:1100px) {
+  body.cw-v2 #cw-index-root.cw-settlement-merged > .cw-index-layout {
+    grid-template-columns:minmax(0,1fr) !important;
+  }
+}
+@media(max-width:850px) {
+  body.cw-v2 #cw-index-root .cw-category-body > .cw-forum-card {
+    grid-template-columns:clamp(68px,12vw,95px) minmax(0,1fr) !important;
+    grid-template-rows:auto auto !important;
+  }
+  body.cw-v2 #cw-index-root .cw-category-body > .cw-forum-card > .cw-forum-media {
+    grid-column:1 !important;
+    grid-row:1 !important;
+  }
+  body.cw-v2 #cw-index-root .cw-category-body > .cw-forum-card > .cw-forum-main {
+    grid-column:2 !important;
+    grid-row:1 !important;
+  }
+  body.cw-v2 #cw-index-root .cw-category-body > .cw-forum-card > .cw-forum-footer {
+    grid-column:1 / -1 !important;
+    grid-row:2 !important;
+    flex-direction:row !important;
+    justify-content:space-between !important;
+    align-items:center !important;
+    border-left:0 !important;
+    border-top:1px solid #86775a !important;
+  }
+  body.cw-v2 #cw-index-root .cw-forum-footer .cw-forum-last {
+    width:auto;
+    flex:1;
+    text-align:right !important;
+  }
+}
+@media(max-width:510px) {
+  body.cw-v2 #cw-index-root .cw-category-body > .cw-forum-card > .cw-forum-main {
+    padding:10px 7px !important;
+  }
+  body.cw-v2 #cw-index-root .cw-forum-main .forumtitle {
+    font-size:clamp(17px,5vw,23px) !important;
+  }
+  body.cw-v2 #cw-index-root .cw-forum-main > .cw-forum-desc {
+    font-size:10px !important;
+  }
+  body.cw-v2 #cw-index-root .cw-forum-footer .cw-forum-last {
+    font-size:9px !important;
+  }
+}
