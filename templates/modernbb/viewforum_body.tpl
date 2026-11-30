@@ -114,7 +114,7 @@
   </section>
 
   <form action="{S_JUMPBOX_ACTION}" method="get" name="jumpbox" onsubmit="if(document.jumpbox.f.value == -1){return false;}" class="cw-zone-jump">
-    <label for="cw-jump-target">{L_JUMP_TO}:</label>
+    <span>{L_JUMP_TO}:</span>
     <span class="cw-zone-jump-select">{S_JUMPBOX_SELECT}</span>
     <input type="submit" class="button2" value="{L_GO}" />
   </form>
