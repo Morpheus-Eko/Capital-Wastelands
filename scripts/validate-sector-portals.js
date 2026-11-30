@@ -27,7 +27,7 @@ vm.runInNewContext(source,{
 });
 const api=mock.CWSectorPortals;
 assert.ok(api);
-assert.equal(api.version,"0.23.0");
+assert.equal(api.version,"0.23.3");
 assert.equal(api.slug("El Yermo Capital"),"el-yermo-capital");
 assert.equal(api.slug("Refugios y Supervivencia"),"refugios-y-supervivencia");
 assert.equal(api.slug("  Río de la Plata  "),"rio-de-la-plata");
@@ -47,6 +47,8 @@ assert.ok(source.includes('row.querySelector(\'.cw-forum-last a[href*="/t"]\')')
 assert.ok(source.includes('root.dataset.cwSectorActive=active.key'));
 assert.ok(source.includes("buildRouteHeading(active.category,active.rows,active.key)"));
 assert.ok(source.includes('titleFor(active.category)'));
+assert.ok(source.includes('title=first&&first.textContent.trim() || "SECTOR "+number'),
+  "Una categoría vacía no puede producir un título invisible");
 assert.doesNotMatch(source,/aria-expanded|toggleBody|\.hidden\s*=\s*!/, "No se deben crear acordeones");
 assert.doesNotMatch(source,/\bfetch\s*\(|XMLHttpRequest|\.submit\s*\(|\.post\s*\(/, "Nunca extraer ni modificar datos externos");
 const portalCSS=read("css/sector-portals.css");
@@ -57,8 +59,23 @@ for(const c of [
   ".cw-sector-destination",".cw-sector-destination-back",
   ".cw-sector-selected",".cw-forum-card"
 ])assert.ok(portalCSS.includes(c),"Falta CSS de portadas/rutas: "+c);
-assert.ok(portalCSS.includes("grid-template-columns:repeat(2,minmax(0,1fr))"),
-  "Las portadas deben organizarse en filas responsivas");
+// The INDEX must now be a single column. The separate sector interior
+// may legitimately use two columns for its individual subforum cards.
+const coverCSS=portalCSS.split("/* Dedicated URL:")[0];
+assert.ok(coverCSS.includes("grid-template-columns:minmax(0,1fr)!important"),
+  "Las portadas del índice deben ocupar una sola columna");
+assert.ok(coverCSS.includes("min-height:310px!important"),
+  "Conservar el alto aprobado de los rectángulos");
+assert.ok(coverCSS.includes("font:900 clamp(40px,5.1vw,78px)"),
+  "El título debe ser el protagonista en tipografía Fallout");
+assert.ok(coverCSS.includes("opacity:.85!important"),
+  "La imagen de fondo debe ser mucho más visible");
+assert.ok(coverCSS.includes("margin:auto 0 0!important"),
+  "Los indicadores de subforos deben estar en la zona inferior");
+assert.ok(coverCSS.includes("width:auto!important") && coverCSS.includes("align-self:flex-end!important"),
+  "El control Entrar al sector debe ser compacto, no a todo lo ancho");
+assert.ok(coverCSS.includes(".cw-sector-cover-preview-entry small"),
+  "Ocultar el texto secundario de última actividad dentro de los indicadores");
 assert.ok(portalCSS.includes("cw-sector-cover-index .cw-sector-as-cover > :is(.cw-category-header,.cw-category-body)"),
   "No se oculta el contenido nativo únicamente en portada");
 for(const c of [
@@ -90,4 +107,4 @@ for(const t of [
   "catrow.forumrow.TOPICS","catrow.forumrow.POSTS",
   "catrow.forumrow.U_LATEST_TOPIC"
 ])assert.ok(template.includes(t),"Falta fuente nativa: "+t);
-process.stdout.write("✓ v0.23: portadas con enlaces reales, vista separada por URL, interior nativo y ninguna pestaña desplegable.\n");
+process.stdout.write("✓ v0.23c: una columna, títulos grandes, imágenes visibles, indicadores inferiores y páginas enlazadas.\n");
