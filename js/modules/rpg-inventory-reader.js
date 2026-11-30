@@ -16,7 +16,7 @@
   function safeImage(value) {
     if(!value)return "";
     try {
-      var u=new URL(String(value).trim(),location.origin);
+      var u=new URL(String(value).trim(),location.href || location.origin);
       return /^https?:$/.test(u.protocol) ? u.href : "";
     } catch(e) {return "";}
   }
