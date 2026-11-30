@@ -1,4 +1,4 @@
-name: Validate navigation and RPG inventory
+name: Validate navigation, RPG inventory and profile editor
 
 on:
   push:
@@ -15,6 +15,10 @@ on:
       - "css/rpg-inventory-reader.css"
       - "preview-rpg.html"
       - "scripts/validate-rpg-inventory.js"
+      - "js/modules/profile-editor.js"
+      - "css/profile-editor.css"
+      - "preview-profile-editor.html"
+      - "scripts/validate-profile-editor.js"
       - ".github/workflows/navigation-checks.yml"
   pull_request:
     paths:
@@ -29,6 +33,10 @@ on:
       - "css/rpg-inventory-reader.css"
       - "preview-rpg.html"
       - "scripts/validate-rpg-inventory.js"
+      - "js/modules/profile-editor.js"
+      - "css/profile-editor.css"
+      - "preview-profile-editor.html"
+      - "scripts/validate-profile-editor.js"
       - ".github/workflows/navigation-checks.yml"
 
 permissions:
@@ -47,3 +55,5 @@ jobs:
         run: node scripts/validate-navigation.js
       - name: Validate RPG inventory without extra dependencies
         run: node scripts/validate-rpg-inventory.js
+      - name: Validate profile editor without extra dependencies
+        run: node scripts/validate-profile-editor.js
