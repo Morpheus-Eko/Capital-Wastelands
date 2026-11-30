@@ -43,6 +43,12 @@
       document.head.appendChild(script);
     });
   }
+  function whenDOM() {
+    return new Promise(function (resolve) {
+      if (document.body) resolve();
+      else document.addEventListener("DOMContentLoaded", resolve, { once: true });
+    });
+  }
   function markStylesPreloaded() {
     // The migrated legacy runtime looks for this marker to skip the old
     // /h2-estilos-1 CSS fetch. Actual CSS is already served from GitHub.
@@ -77,8 +83,10 @@
       return js("js/legacy-runtime.js");
     })
     .then(function () {
-      document.body.classList.add("cw-v2");
-      return js("js/modules/recent-topics.js");
+      return whenDOM().then(function () {
+        document.body.classList.add("cw-v2");
+        return js("js/modules/recent-topics.js");
+      });
     })
     .then(function () { return js("js/modules/enhancements.js"); })
     .then(function () {
