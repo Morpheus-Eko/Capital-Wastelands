@@ -16,7 +16,7 @@ Skin original y modular para un foro narrativo de **Fallout**, situado antes de 
 Abre la terminal desde el botón flotante **TERMINAL** o con **Ctrl+K** (fuera de un editor). Permite localizar zonas reales desde enlaces disponibles, consultar recientes y guardar favoritos en el navegador. Sin solicitudes adicionales al servidor y sin transmitir el historial a GitHub.
 
 ## Estado
-**v0.21 — Renovación de la edición de perfil de Foroactivo: Terminal de Identidad RobCo, retícula, pestañas y formularios nativos pulidos. Inventario RPG interactivo v0.20 conservado.**
+**v0.22 — Índice de sectores desplegables con título y vista previa mínima, subforos accesibles al abrir, botones Fallout renovados y recuadros compactos (~50 % menos altura).**
 
 ## Filosofía visual
 Retrofuturismo de preguerra + ruinas industriales del Yermo Capital: metal oxidado, papel oficial envejecido, pantallas RobCo, señales de radio, tipografía legible y acentos verdes/ámbar. No convertir cada sección en una pantalla verde; alternar materiales e intensidades.
@@ -157,3 +157,13 @@ Las páginas privadas de edición (`/profile?mode=editprofile`) ahora tienen cab
 - `css/profile-editor.css`, `js/modules/profile-editor.js` y `scripts/validate-profile-editor.js`.
 
 No afecta el perfil público ni el inventario RPG interactivo v0.20. Sin editar templates de Foroactivo.
+
+## Sectores compactos y subforos en pestañas (v0.22)
+
+Las grandes fichas repetidas del índice se sustituyeron por **sectores plegables**. Cada categoría cerrada muestra título, contador y hasta tres accesos reales. Al abrirla aparecen las localidades y sus subforos como botones compactos; la actividad detallada sigue disponible con un botón secundario. Se ha reducido aproximadamente un 50 % el alto del recuadro cerrado, sin reducir el ancho útil ni romper la interacción.
+
+- [Vista previa interactiva](https://morpheus-eko.github.io/Capital-Wastelands/preview.html)
+- [Guía y comprobaciones](docs/sector-tabs-v022.md)
+- `js/modules/sector-tabs.js` y `css/sector-tabs.css` (solo índice).
+
+No cambian los enlaces reales, el inventario RPG, el perfil ni las plantillas nativas de Foroactivo.
