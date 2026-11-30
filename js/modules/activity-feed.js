@@ -54,6 +54,11 @@
     });
     if (rows.length <= 4 || list.scrollHeight <= list.clientHeight + 12) return;
     var current = list.scrollTop;
+    var bottom = list.scrollHeight-list.clientHeight;
+    if (current >= bottom-4) {
+      list.scrollTo({top:0,behavior:"auto"});
+      return;
+    }
     var listTop=list.getBoundingClientRect().top;
     var next = rows.find(function(row) {
       var position=row.getBoundingClientRect().top-listTop+list.scrollTop;
