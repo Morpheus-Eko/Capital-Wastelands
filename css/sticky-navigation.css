@@ -1,4 +1,4 @@
-/* Capital Wastelands / Sticky navigation v0.11
+/* Capital Wastelands / Sticky navigation v0.12
    Retain the existing horizontal metallic hotkey bar in exactly the same
    place at the top of the forum. Only after scrolling past its original
    position does it become fixed to the viewport. */
@@ -7,12 +7,12 @@ body.cw-v2 .cw-nav-spacer {
   width:100%;
   pointer-events:none;
 }
-body.cw-v2 #cw-global-header .cw-global-nav.cw-nav-following {
+body.cw-v2 > .cw-global-nav.cw-nav-following {
   position:fixed!important;
   top:0!important;
   left:12px!important;
   right:12px!important;
-  z-index:2147466000!important;
+  z-index:2147483000!important;
   box-sizing:border-box!important;
   width:calc(100% - 24px)!important;
   max-width:none!important;
@@ -32,12 +32,12 @@ body.cw-v2 #cw-global-header .cw-global-nav.cw-nav-following {
   scrollbar-width:thin;
   scrollbar-color:#9b865a #17251b;
 }
-body.cw-v2 #cw-global-header .cw-global-nav.cw-nav-following .cw-nav-key {
+body.cw-v2 > .cw-global-nav.cw-nav-following .cw-nav-key {
   flex:1 0 auto!important;
   min-width:82px!important;
   max-width:none;
 }
-body.cw-v2 #cw-global-header .cw-global-nav.cw-nav-following .cw-nav-key:is(:hover,:focus-visible) {
+body.cw-v2 > .cw-global-nav.cw-nav-following .cw-nav-key:is(:hover,:focus-visible) {
   filter:brightness(1.15);
 }
 @keyframes cw-nav-settle {
@@ -45,29 +45,37 @@ body.cw-v2 #cw-global-header .cw-global-nav.cw-nav-following .cw-nav-key:is(:hov
   to {transform:translateY(0);opacity:1;}
 }
 @media(max-width:940px) {
-  body.cw-v2 #cw-global-header .cw-global-nav.cw-nav-following {
+  body.cw-v2 > .cw-global-nav.cw-nav-following {
     justify-content:flex-start!important;
   }
-  body.cw-v2 #cw-global-header .cw-global-nav.cw-nav-following .cw-nav-key {
+  body.cw-v2 > .cw-global-nav.cw-nav-following .cw-nav-key {
     flex:0 0 112px!important;
     min-width:98px!important;
   }
 }
 @media(max-width:570px) {
-  body.cw-v2 #cw-global-header .cw-global-nav.cw-nav-following {
+  body.cw-v2 > .cw-global-nav.cw-nav-following {
     left:5px!important;
     right:5px!important;
     width:calc(100% - 10px)!important;
     padding:5px!important;
     gap:5px!important;
   }
-  body.cw-v2 #cw-global-header .cw-global-nav.cw-nav-following .cw-nav-key {
+  body.cw-v2 > .cw-global-nav.cw-nav-following .cw-nav-key {
     flex:0 0 90px!important;
     min-width:90px!important;
   }
 }
 @media(prefers-reduced-motion:reduce) {
-  body.cw-v2 #cw-global-header .cw-global-nav.cw-nav-following {
+  body.cw-v2 > .cw-global-nav.cw-nav-following {
     animation:none!important;
   }
+}
+/* The navbar is portaled to the BODY only while following the scroll.
+   This selector has no header ancestor, preventing its stacking context from
+   trapping the fixed bar underneath cards, widgets or the main terminal. */
+body.cw-v2 > nav.cw-global-nav.cw-nav-following {
+  isolation:isolate;
+  visibility:visible!important;
+  pointer-events:auto!important;
 }
