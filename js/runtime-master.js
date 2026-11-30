@@ -22,7 +22,7 @@
   var IS_PRIVMSG = /^\/privmsg(?:\/|$)/i.test(location.pathname);
   var IS_POSTING = /^\/post(?:\/|$)/i.test(location.pathname);
   var IS_RPG = /^\/u\d+rpg(?:sheet)?(?:-|\/|$)/i.test(location.pathname) ||
-    /^\/rpg_sheet(?:_edit)?(?:\.forum)?$/i.test(location.pathname) ||
+    /^\/rpg_sheet(?:_edit)?(?:\.php|\.forum)?$/i.test(location.pathname) ||
     (/^\/profile(?:\.forum)?$/i.test(location.pathname) &&
       /(?:^|&)page_profil=rpg(?:&|$)/i.test(location.search.slice(1)));
   var IS_PROFILE = /^\/u\d+(?:-|\/|$)/i.test(location.pathname) ||
