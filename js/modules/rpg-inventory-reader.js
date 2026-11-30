@@ -488,7 +488,7 @@
     if(window.CW_RPG_PREVIEW===true && /preview-(?:rpg|profile)\.html$/i.test(location.pathname))return true;
     if(document.getElementById("cw-profile-rpg")&&document.getElementById("cw-profile-root"))return true;
     return /^\/u\d+rpg(?:sheet)?(?:[-\/]|$)/i.test(location.pathname)||
-      /^\/rpg_sheet(?:_edit)?(?:\.forum)?$/i.test(location.pathname)||
+      /^\/rpg_sheet(?:_edit)?(?:\.php|\.forum)?$/i.test(location.pathname)||
       (/^\/profile(?:\.forum)?$/i.test(location.pathname)&&/(?:^|&)page_profil=rpg(?:&|$)/i.test(location.search.slice(1)));
   }
   function start() {
