@@ -5,7 +5,7 @@
    Only the index gets the sticky cockpit; other pages keep defaults.
    ============================================================== */
 body.cw-v2 .cw-index.cw-right-cockpit-mounted > .cw-index-layout {
-  grid-template-columns:minmax(0,1fr) minmax(232px,260px) !important;
+  grid-template-columns:minmax(0,1fr) minmax(292px,312px) !important;
   column-gap:clamp(12px,1.35vw,23px) !important;
   align-items:stretch !important;
 }
@@ -320,5 +320,94 @@ body.cw-v2 .cw-index.cw-right-cockpit-mounted .cw-portal-grid > .cw-portal-card:
 @media(prefers-reduced-motion:reduce) {
   body.cw-v2 .cw-index.cw-right-cockpit-mounted .cw-sidebar-follow #cw-terminal-launcher {
     transition:none !important;
+  }
+}
+
+/* v0.19 — Restaurar el retrato y recuadro del operador en el índice.
+   El rediseño comprimió el lateral; la imagen debe ocupar el ancho de
+   su propia ficha, conservando el nombre REAL del usuario conectado. */
+body.cw-v2 #cw-index-root.cw-right-cockpit-mounted .cw-index-right > .cw-user-card {
+  display:block !important;
+  position:relative;
+  width:100% !important;
+  max-width:100% !important;
+  min-width:0 !important;
+  margin:0 !important;
+  padding:12px !important;
+  box-sizing:border-box;
+  overflow:hidden;
+  border:2px solid #a99467;
+  background:linear-gradient(150deg,rgba(38,47,33,.9),rgba(12,25,17,.97)),
+    url("../assets/ui/terminal-grid.svg") center/cover;
+  box-shadow:inset 0 0 0 1px rgba(223,199,146,.25),0 8px 24px #0009;
+  align-self:stretch;
+}
+body.cw-v2 #cw-index-root.cw-right-cockpit-mounted .cw-index-right > .cw-user-card > .cw-dock-title {
+  width:100%;
+  margin:0 0 11px !important;
+  padding:9px 8px !important;
+  border:1px solid #bca573;
+  border-bottom:3px double #bba375;
+  background:linear-gradient(120deg,#344335,#1a2d20);
+  text-align:center !important;
+  color:#eeddb6;
+}
+body.cw-v2 #cw-index-root.cw-right-cockpit-mounted .cw-index-right > .cw-user-card > .cw-user-card-avatar {
+  display:block !important;
+  width:100% !important;
+  max-width:none !important;
+  min-width:0 !important;
+  height:auto !important;
+  aspect-ratio:3/4 !important;
+  margin:0 auto !important;
+  padding:5px !important;
+  overflow:hidden !important;
+  box-sizing:border-box;
+  border:3px ridge #a99366 !important;
+  background:#0c1d14 url("../assets/ui/personnel-badge.svg") center/60% no-repeat !important;
+  box-shadow:0 5px 15px #000a,inset 0 0 0 1px #d9c38f66;
+}
+body.cw-v2 #cw-index-root.cw-right-cockpit-mounted .cw-index-right > .cw-user-card > .cw-user-card-avatar img[data-cw-user-avatar] {
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  max-width:none !important;
+  max-height:none !important;
+  object-fit:cover !important;
+  object-position:center center !important;
+  border:0 !important;
+  margin:0 !important;
+}
+body.cw-v2 #cw-index-root.cw-right-cockpit-mounted .cw-index-right > .cw-user-card > .cw-user-card-name {
+  display:block !important;
+  width:100% !important;
+  margin:12px 0 5px !important;
+  padding:8px 5px !important;
+  border:1px solid #82785a;
+  background:rgba(12,27,19,.83);
+  text-align:center !important;
+  color:#f0dfb9 !important;
+  font:900 clamp(21px,2vw,29px)/1.1 var(--cw-title-font,Impact,sans-serif) !important;
+  overflow-wrap:anywhere;
+  text-transform:uppercase;
+}
+body.cw-v2 #cw-index-root.cw-right-cockpit-mounted .cw-index-right > .cw-user-card > .cw-user-card-state {
+  display:block !important;
+  margin:6px 0 !important;
+  text-align:center !important;
+}
+body.cw-v2 #cw-index-root.cw-right-cockpit-mounted .cw-index-right > .cw-user-card > .cw-user-card-actions {
+  display:flex !important;
+  justify-content:center !important;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:10px !important;
+  min-width:0;
+}
+@media(max-width:1100px) {
+  body.cw-v2 #cw-index-root.cw-right-cockpit-mounted .cw-index-right > .cw-user-card {
+    width:min(100%,360px) !important;
+    max-width:360px !important;
+    margin:0 auto !important;
   }
 }
