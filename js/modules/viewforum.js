@@ -83,8 +83,8 @@
         if (icon) icon.classList.add("cw-native-folder-icon");
         var data = normalized(
           (topicLink.textContent || "") + " " +
-          (row.querySelector(".topic-description") || {}).textContent + " " +
-          (row.querySelector(".topic-author") || {}).textContent
+          ((row.querySelector(".topic-description") || {}).textContent || "") + " " +
+          ((row.querySelector(".topic-author") || {}).textContent || "")
         );
         row.dataset.cwFilterText = data;
         rows.push(row);
