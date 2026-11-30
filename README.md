@@ -16,7 +16,7 @@ Skin original y modular para un foro narrativo de **Fallout**, situado antes de 
 Abre la terminal desde el botón flotante **TERMINAL** o con **Ctrl+K** (fuera de un editor). Permite localizar zonas reales desde enlaces disponibles, consultar recientes y guardar favoritos en el navegador. Sin solicitudes adicionales al servidor y sin transmitir el historial a GitHub.
 
 ## Estado
-**v0.20 — Inventario RPG interactivo Pip-Boy: personaje central, siete slots filtrados por tags, mochila consultable, relicario, transporte y barras reales de vida/defensa.**
+**v0.21 — Renovación de la edición de perfil de Foroactivo: Terminal de Identidad RobCo, retícula, pestañas y formularios nativos pulidos. Inventario RPG interactivo v0.20 conservado.**
 
 ## Filosofía visual
 Retrofuturismo de preguerra + ruinas industriales del Yermo Capital: metal oxidado, papel oficial envejecido, pantallas RobCo, señales de radio, tipografía legible y acentos verdes/ámbar. No convertir cada sección en una pantalla verde; alternar materiales e intensidades.
@@ -147,3 +147,13 @@ Se ha sustituido la presentación antigua de equipamiento por un **paper-doll RP
 - [Documentación y tags](docs/rpg-interactive-v020.md)
 
 **Alcance:** lectura y exploración interactivas. Equipar o guardar cambios aún requiere validar el editor/los permisos reales de Foroactivo. Sin modificación de templates.
+
+## Editor de perfil RobCo v0.21
+
+Las páginas privadas de edición (`/profile?mode=editprofile`) ahora tienen cabecera RobCo, fondo técnico de retícula, pestañas y títulos enmarcados, filas de formulario compactas y controles más legibles, conservando todos los campos, permisos y guardados nativos.
+
+- [Vista previa del editor (datos ficticios)](https://morpheus-eko.github.io/Capital-Wastelands/preview-profile-editor.html)
+- [Guía de implementación](docs/profile-editor-v021.md)
+- `css/profile-editor.css`, `js/modules/profile-editor.js` y `scripts/validate-profile-editor.js`.
+
+No afecta el perfil público ni el inventario RPG interactivo v0.20. Sin editar templates de Foroactivo.
