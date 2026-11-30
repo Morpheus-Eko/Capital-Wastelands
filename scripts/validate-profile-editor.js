@@ -53,7 +53,8 @@ assert.ok(preview.includes('Información de Registro'));
 assert.ok(preview.includes('Perfil personalizado'));
 assert.ok(preview.includes('js/modules/profile-editor.js'));
 assert.ok(preview.includes('css/profile-editor.css'));
-assert.ok(preview.includes('type="button" disabled'),'La vista previa no debe guardar datos');
+assert.match(preview,/<button[^>]*type="button"[^>]*disabled[^>]*>/,'La vista previa debe tener Guardar deshabilitado');
+assert.ok(!preview.includes("<form"),"La demostración no debe enviar formularios reales");
 assert.doesNotMatch(source,/fetch\s*\(|XMLHttpRequest|\.submit\s*\(|\.post\s*\(|requestSubmit\s*\(/,
   "El adaptador no debe enviar ni editar datos de la cuenta");
 assert.ok(!source.includes("innerHTML="),"No reemplazar contenido nativo");
