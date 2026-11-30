@@ -13,8 +13,9 @@
   if (!document.head || !document.createElement) return;
 
   var BASE = "https://morpheus-eko.github.io/Capital-Wastelands/";
-  var VERSION = "0.3.0";
+  var VERSION = "0.4.0";
   var IS_FORUM = /^\/f\d+(?:-|\/|$)/i.test(location.pathname);
+  var IS_TOPIC = /^\/t\d+(?:-|\/|$)/i.test(location.pathname);
   var DEBUG = /(?:^|[?&])cw_debug=1(?:&|$)/.test(location.search);
   window.CW_USE_RECENT_V2 = true;
 
@@ -79,6 +80,7 @@
   css("css/legacy-foundation.css")
     .then(function () { return css("css/wasteland.css").then(function () { return css("css/ornaments.css"); }); })
     .then(function () { return IS_FORUM ? css("css/viewforum.css") : Promise.resolve(); })
+    .then(function () { return IS_TOPIC ? css("css/viewtopic.css") : Promise.resolve(); })
     .then(function () {
       markStylesPreloaded();
       document.documentElement.classList.add("cw-assets-loaded");
@@ -92,6 +94,7 @@
     })
     .then(function () { return js("js/modules/enhancements.js"); })
     .then(function () { return IS_FORUM ? js("js/modules/viewforum.js") : Promise.resolve(); })
+    .then(function () { return IS_TOPIC ? js("js/modules/viewtopic.js") : Promise.resolve(); })
     .then(function () {
       document.dispatchEvent(new CustomEvent("cw:modules-loaded", { detail: { version: VERSION } }));
       log("Skin cargada correctamente");
