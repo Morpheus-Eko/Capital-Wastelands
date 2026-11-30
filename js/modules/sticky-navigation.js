@@ -1,7 +1,7 @@
-/* Capital Wastelands / Sticky navigation v0.11
- * Preserve the ORIGINAL nine horizontal navigation keys. The bar is
- * stationary in the masthead and follows the reader only once scrolled
- * past its starting position. No drawer, duplicate links or new templates.
+/* Capital Wastelands / Original horizontal hotkeys v0.12
+ * Same nine links, no duplication or popup. On scroll, move the live
+ * navigation node to document.body so header stacking/overflow cannot
+ * paint the buttons BEHIND cards, terminal panels or forum widgets.
  */
 (function () {
   "use strict";
@@ -13,56 +13,69 @@
     if (!nav || nav.dataset.cwStickyAttached === "true") return;
     nav.dataset.cwStickyAttached = "true";
 
+    var originalParent = nav.parentNode;
     var marker = document.createElement("div");
     marker.className = "cw-nav-spacer";
-    marker.setAttribute("aria-hidden","true");
-    nav.parentNode.insertBefore(marker,nav);
+    marker.setAttribute("aria-hidden", "true");
+    originalParent.insertBefore(marker, nav);
 
     var following = false, raf = 0;
-    function spacerHeight() {
-      var st = getComputedStyle(nav);
-      var m1 = parseFloat(st.marginTop) || 0;
-      var m2 = parseFloat(st.marginBottom) || 0;
-      return Math.ceil(nav.getBoundingClientRect().height + (following ? 10 : m1) + m2);
+    function reserveHeight() {
+      // Reserve the navigation's original footprint to prevent the page
+      // jumping when its one and only DOM node moves to the body.
+      return Math.ceil(nav.getBoundingClientRect().height);
+    }
+    function enterFollow() {
+      if (following) return;
+      var height = reserveHeight();
+      marker.style.height = height + "px";
+      // Moving the node out of the header escapes ancestor stacking
+      // contexts. Existing listeners, links and attributes are preserved.
+      document.body.appendChild(nav);
+      nav.classList.add("cw-nav-following");
+      following = true;
+      document.body.classList.add("cw-nav-is-following");
+    }
+    function leaveFollow() {
+      if (!following) return;
+      nav.classList.remove("cw-nav-following");
+      originalParent.insertBefore(nav, marker.nextSibling);
+      marker.style.height = "0";
+      following = false;
+      document.body.classList.remove("cw-nav-is-following");
     }
     function paint() {
       raf = 0;
-      // The marker is in the original document flow. Its position remains
-      // stable when the navigation switches between static and fixed.
-      var shouldFollow = marker.getBoundingClientRect().top <= 0 && window.scrollY > 0;
-      if (shouldFollow === following) {
-        if(following) marker.style.height = spacerHeight() + "px";
-        return;
+      if (marker.getBoundingClientRect().top <= 0 && window.scrollY > 0) {
+        enterFollow();
+        if (following) marker.style.height = reserveHeight() + "px";
+      } else {
+        leaveFollow();
       }
-      following = shouldFollow;
-      nav.classList.toggle("cw-nav-following",following);
-      marker.style.height = following ? spacerHeight() + "px" : "0";
-      document.body.classList.toggle("cw-nav-is-following",following);
     }
-    function schedule() {
-      if (!raf) raf=requestAnimationFrame(paint);
-    }
-    window.addEventListener("scroll",schedule,{passive:true});
-    window.addEventListener("resize",schedule,{passive:true});
-    document.addEventListener("cw:modules-loaded",schedule);
+    function schedule() { if (!raf) raf = window.requestAnimationFrame(paint); }
+    window.addEventListener("scroll", schedule, {passive:true});
+    window.addEventListener("resize", schedule, {passive:true});
+    document.addEventListener("cw:modules-loaded", schedule);
     schedule();
 
-    // Reuse the same visible navigation links as keyboard hotkeys.
-    document.addEventListener("keydown",function(e){
-      if (!e.ctrlKey || !e.shiftKey || e.altKey || e.metaKey) return;
-      var codeMatch=/^Digit([1-9])$/.exec(e.code||"");
-      var keyMatch=/^([1-9])$/.exec(e.key||"");
-      var n=Number((codeMatch||keyMatch||[])[1]);
-      if (!n || e.repeat) return;
-      var el=document.activeElement;
-      if (el && (el.matches("input,textarea,select") || el.isContentEditable ||
-        el.closest("[contenteditable],.sceditor-container"))) return;
-      var links=nav.querySelectorAll("a.cw-nav-key[href]");
-      if (!links[n-1]) return;
-      e.preventDefault();
-      links[n-1].click();
+    // The existing buttons serve as keyboard hotkeys everywhere, including
+    // during the body-level fixed position. Never invent destinations.
+    document.addEventListener("keydown", function (event) {
+      if (!event.ctrlKey || !event.shiftKey || event.altKey || event.metaKey || event.repeat) return;
+      var digit = /^Digit([1-9])$/.exec(event.code || "") || /^([1-9])$/.exec(event.key || "");
+      if (!digit) return;
+      var active = document.activeElement;
+      if (active && (active.matches("input,textarea,select") || active.isContentEditable ||
+        active.closest("[contenteditable],.sceditor-container"))) return;
+      var links = nav.querySelectorAll("a.cw-nav-key[href]");
+      var link = links[Number(digit[1]) - 1];
+      if (!link) return;
+      event.preventDefault();
+      link.click();
     });
   }
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, {once:true});
   else init();
 })();
