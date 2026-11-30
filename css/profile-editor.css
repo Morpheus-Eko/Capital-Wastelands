@@ -1,0 +1,533 @@
+/* ============================================================
+   CAPITAL WASTELANDS / ROBCO PROFILE EDITOR v0.21
+   Native ModernBB account/profile configuration screen.
+   Scope: /profile?mode=editprofile and editing sub-tabs only.
+   No user fields, password values or form markup are replaced.
+   ============================================================ */
+body.cw-v2.cw-page-profile-edit {
+  --cw-edit-paper:#f3e1b7;
+  --cw-edit-brass:#cbb27b;
+  --cw-edit-sage:#c4dda9;
+  --cw-edit-outline:#81765a;
+  background:
+    radial-gradient(ellipse at 80% 0%,rgba(89,116,77,.17),transparent 43%),
+    linear-gradient(160deg,rgba(15,27,19,.93),rgba(8,21,15,.98)),
+    url("../assets/ui/terminal-grid.svg") left top / 340px 340px repeat !important;
+  color:#dfddbe!important;
+}
+body.cw-v2.cw-page-profile-edit :is(#page-body,#main-content,.cw-profile-edit-surface) {
+  max-width:1500px;
+  min-width:0;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface {
+  width:min(1470px,calc(100% - 24px));
+  margin:0 auto 48px;
+  padding:clamp(8px,1.5vw,20px);
+  border:1px solid rgba(166,151,109,.48);
+  background:
+    repeating-linear-gradient(0deg,rgba(137,193,132,.026) 0 1px,transparent 1px 27px),
+    repeating-linear-gradient(90deg,rgba(137,193,132,.026) 0 1px,transparent 1px 27px),
+    linear-gradient(135deg,rgba(31,48,35,.92),rgba(10,27,19,.97));
+  box-shadow:inset 0 0 0 2px #dbc99213,0 24px 48px #0008;
+  box-sizing:border-box;
+  isolation:isolate;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface * {
+  box-sizing:border-box;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-editor-hero {
+  position:relative;
+  display:grid;
+  grid-template-columns:clamp(95px,11vw,160px) minmax(0,1fr) minmax(135px,175px);
+  align-items:center;
+  gap:clamp(12px,2vw,32px);
+  min-height:188px;
+  margin:0 0 17px;
+  padding:clamp(17px,2.6vw,34px);
+  border:3px ridge #ae9869;
+  border-top:7px double #d2b681;
+  overflow:hidden;
+  background:
+    linear-gradient(115deg,rgba(52,58,40,.97),rgba(19,44,28,.96) 57%,rgba(38,42,30,.97)),
+    url("../assets/ui/terminal-grid.svg") center/cover;
+  box-shadow:0 12px 30px #0009,inset 0 0 0 2px #e2d4a52b;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-editor-hero::before {
+  content:"CIVILIAN REGISTRY   /   2077-R";
+  position:absolute;
+  top:0;left:0;right:0;
+  padding:5px 16px;
+  border-bottom:1px solid #ad986e;
+  color:#c6d8aa;
+  background:rgba(8,23,15,.72);
+  font:800 9px/1.2 "Courier New",monospace;
+  letter-spacing:.16em;
+  text-align:right;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-editor-insignia {
+  align-self:stretch;
+  min-height:112px;
+  background:
+    url("../assets/ui/compass-dial.svg") center/contain no-repeat,
+    radial-gradient(circle,#b2a87b18,transparent 70%);
+  filter:drop-shadow(0 6px 7px #0008);
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-editor-heading {min-width:0;}
+body.cw-v2.cw-page-profile-edit .cw-profile-editor-kicker {
+  display:block;
+  margin:0 0 7px;
+  color:#c4dca8;
+  font:900 clamp(9px,.8vw,11px)/1.45 "Courier New",monospace;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-editor-heading h1 {
+  margin:0;
+  padding:0;
+  color:#f1dfb7!important;
+  text-shadow:3px 4px #10180f;
+  font:900 clamp(32px,4.8vw,67px)/.99 var(--cw-title-font,Impact,sans-serif)!important;
+  letter-spacing:.025em;
+  text-transform:uppercase;
+  overflow-wrap:anywhere;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-editor-heading p {
+  max-width:61ch;
+  margin:10px 0 0;
+  color:#d4d8bd;
+  font:12px/1.6 "Trebuchet MS",Arial,sans-serif;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-editor-status {
+  display:grid;
+  justify-items:center;
+  gap:8px;
+  padding:17px 9px;
+  border:1px solid #9c9a76;
+  outline:1px solid #b3ba8740;
+  outline-offset:-6px;
+  background:#0c2017;
+  text-align:center;
+  text-transform:uppercase;
+  font-family:"Courier New",monospace;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-editor-status span {
+  color:#bdd5ae;
+  font-size:9px;
+  letter-spacing:.12em;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-editor-status strong {
+  color:#f3d7a2;
+  font-size:11px;
+  line-height:1.4;
+}
+/* Original tabs are real links and retain Foroactivo routing. */
+body.cw-v2.cw-page-profile-edit :is(#tabs,.tabs,.profile-tabs,.ucp-tabs) {
+  float:none!important;
+  clear:both!important;
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  height:auto!important;
+  overflow:visible!important;
+  margin:0 0 18px!important;
+  padding:8px!important;
+  border:2px solid #897955;
+  border-top:4px double #c5ab7a;
+  background:
+    linear-gradient(130deg,rgba(45,59,41,.97),rgba(18,35,24,.96)),
+    url("../assets/ui/terminal-grid.svg") center/cover!important;
+  box-shadow:0 8px 18px #0007,inset 0 0 0 1px #caba8d20;
+}
+body.cw-v2.cw-page-profile-edit :is(#tabs,.tabs,.profile-tabs,.ucp-tabs) > ul,
+body.cw-v2.cw-page-profile-edit :is(#tabs,.tabs,.profile-tabs,.ucp-tabs) ul {
+  display:flex!important;
+  flex-wrap:wrap!important;
+  justify-content:center!important;
+  align-items:stretch!important;
+  gap:7px!important;
+  width:100%!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  list-style:none!important;
+}
+body.cw-v2.cw-page-profile-edit :is(#tabs,.tabs,.profile-tabs,.ucp-tabs) li {
+  float:none!important;
+  display:flex!important;
+  width:auto!important;
+  height:auto!important;
+  max-width:100%;
+  margin:0!important;
+  padding:0!important;
+  list-style:none!important;
+  background:transparent!important;
+}
+body.cw-v2.cw-page-profile-edit :is(#tabs,.tabs,.profile-tabs,.ucp-tabs) li a,
+body.cw-v2.cw-page-profile-edit :is(#tabs,.tabs,.profile-tabs,.ucp-tabs) > a {
+  display:flex!important;
+  justify-content:center!important;
+  align-items:center!important;
+  min-width:0;
+  min-height:39px!important;
+  padding:10px clamp(10px,1.15vw,18px)!important;
+  margin:0!important;
+  border:1px solid #84785a!important;
+  border-bottom:3px solid #796b4b!important;
+  border-radius:2px!important;
+  background:linear-gradient(135deg,#364638,#172b1d)!important;
+  color:#ded9b6!important;
+  text-decoration:none!important;
+  font:900 10px/1.3 "Courier New",monospace!important;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  text-align:center;
+  white-space:normal;
+  text-shadow:none!important;
+}
+body.cw-v2.cw-page-profile-edit :is(#tabs,.tabs,.profile-tabs,.ucp-tabs) :is(.activetab,.active,.selected,[aria-current="page"]) a,
+body.cw-v2.cw-page-profile-edit :is(#tabs,.tabs,.profile-tabs,.ucp-tabs) a[aria-current="page"] {
+  color:#fff1c8!important;
+  border-color:#d5b984!important;
+  border-bottom-color:#cfb17b!important;
+  background:linear-gradient(135deg,#6c724c,#354b35)!important;
+  box-shadow:inset 0 0 0 1px #f4df9c29,0 2px 12px #0006;
+}
+body.cw-v2.cw-page-profile-edit :is(#tabs,.tabs,.profile-tabs,.ucp-tabs) a:is(:hover,:focus-visible) {
+  filter:brightness(1.22);
+  outline:2px solid #b7d39b;
+  outline-offset:2px;
+}
+/* Remove default editor sidebar floats, but not any actual option fields. */
+body.cw-v2.cw-page-profile-edit :is(#cp-main,.cp-main,.ucp-main) {
+  display:block!important;
+  float:none!important;
+  clear:both!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  background:transparent!important;
+}
+body.cw-v2.cw-page-profile-edit :is(#cp-main,.cp-main,.ucp-main) > * {min-width:0;}
+body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface :is(.panel,.main,.block,.inner) {
+  color:#d8dfbf;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface .panel {
+  position:relative;
+  margin:0 0 18px!important;
+  padding:clamp(16px,2vw,29px)!important;
+  border:2px solid #91815f!important;
+  border-top:5px double #c7ad77!important;
+  border-radius:3px!important;
+  background:
+    linear-gradient(135deg,rgba(40,55,38,.97),rgba(16,37,25,.99) 55%,rgba(24,42,29,.97)),
+    url("../assets/ui/terminal-grid.svg") center/cover!important;
+  box-shadow:0 9px 22px #0008,inset 0 0 0 1px #e8d59b18!important;
+  overflow:visible;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface .panel > .inner {
+  width:100%;
+  margin:0!important;
+  padding:0!important;
+  background:transparent!important;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface :is(h1.page-title,.page-title,h2,h3,.h3,.cw-editor-section-title) {
+  color:#f2e1b8!important;
+  text-shadow:1px 2px #10170e;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface :is(h1.page-title,.page-title) {
+  display:block;
+  width:100%;
+  margin:8px 0 18px!important;
+  padding:14px 19px!important;
+  border:2px solid #ad9567;
+  border-bottom:4px double #cbb17c;
+  background:linear-gradient(125deg,#4d5139,#1a3524);
+  font:900 clamp(25px,2.7vw,39px)/1.13 var(--cw-title-font,Impact,sans-serif)!important;
+  text-transform:uppercase;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface :is(.panel h2,.panel h3,.panel .h3,.panel .cw-editor-section-title) {
+  display:block;
+  width:100%;
+  min-height:46px;
+  margin:0 0 17px!important;
+  padding:11px 16px!important;
+  border:1px solid #a79165;
+  border-left:6px solid #d0b27a;
+  border-bottom:2px solid #a68d63;
+  background:linear-gradient(125deg,#48533b,#203927)!important;
+  font:900 clamp(18px,2.2vw,28px)/1.14 var(--cw-title-font,Impact,sans-serif)!important;
+  letter-spacing:.035em;
+  text-transform:uppercase;
+  box-shadow:0 5px 12px #0006;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface :is(.panel p,.panel .explain,.panel .help) {
+  color:#c8d6b7;
+  font-size:12px;
+  line-height:1.7;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface :is(.panel fieldset,.panel .fieldset) {
+  min-width:0;
+  margin:0 0 11px!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface fieldset legend {
+  display:block;
+  width:auto;
+  margin:10px 0 13px;
+  padding:8px 14px;
+  border:1px solid #ab986d;
+  background:#263d2a;
+  color:#efdbad!important;
+  font:900 16px/1.3 "Courier New",monospace;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface :is(.panel dl, fieldset dl) {
+  display:grid!important;
+  grid-template-columns:minmax(155px,31%) minmax(0,1fr);
+  gap:9px clamp(16px,2.3vw,36px);
+  align-items:center;
+  float:none!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:auto!important;
+  min-height:65px;
+  margin:0 0 8px!important;
+  padding:13px clamp(10px,1.7vw,22px)!important;
+  border:1px solid rgba(133,148,110,.43);
+  border-left:3px solid #a3a07a;
+  background:linear-gradient(95deg,rgba(47,62,43,.76),rgba(13,34,23,.83))!important;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface :is(.panel dl,fieldset dl):hover {
+  border-left-color:#d1b879;
+  background:linear-gradient(95deg,rgba(58,75,50,.79),rgba(19,41,28,.86))!important;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface :is(.panel dl,fieldset dl) > dt {
+  float:none!important;
+  display:block!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:none!important;
+  grid-column:1;
+  margin:0!important;
+  padding:4px 0!important;
+  color:#e4d7ad!important;
+  font:900 12px/1.48 "Trebuchet MS",Arial,sans-serif!important;
+  overflow-wrap:anywhere;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface :is(.panel dl,fieldset dl) > dt :is(label,span,strong) {
+  color:#e6d8b7!important;
+  font-weight:800!important;
+  line-height:1.4!important;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface :is(.panel dl,fieldset dl) > dd {
+  float:none!important;
+  grid-column:2;
+  display:block;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  margin:0!important;
+  padding:0!important;
+  text-align:left!important;
+  color:#d6e4c7!important;
+  line-height:1.6;
+  overflow-wrap:anywhere;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface :is(.panel dl,fieldset dl) > dd > p {
+  margin:4px 0 9px;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface :is(input[type="text"],input[type="password"],input[type="email"],input[type="url"],input[type="number"],input[type="search"],input:not([type]),textarea,select,.inputbox) {
+  width:min(100%,820px);
+  max-width:100%;
+  min-width:0;
+  min-height:44px;
+  padding:10px 13px!important;
+  border:1px solid #8a9675!important;
+  border-radius:2px!important;
+  background:linear-gradient(#122a1c,#0c1e15)!important;
+  color:#e5ead1!important;
+  font:12px/1.5 "Trebuchet MS",Arial,sans-serif!important;
+  box-shadow:inset 0 2px 9px #0008!important;
+  outline-offset:2px;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface textarea {
+  display:block;
+  min-height:128px;
+  resize:vertical;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface :is(input,select,textarea):focus-visible {
+  outline:2px solid #bad29b!important;
+  border-color:#c6d795!important;
+  box-shadow:0 0 0 4px #b4da8a20!important;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface :is(input,textarea)::placeholder {
+  color:#9ba991!important;
+  opacity:.95;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface :is(input[type="radio"],input[type="checkbox"]) {
+  display:inline-block!important;
+  flex:0 0 auto;
+  width:17px!important;
+  height:17px!important;
+  margin:0 7px 0 0!important;
+  padding:0!important;
+  vertical-align:middle;
+  accent-color:#b6d99b!important;
+  cursor:pointer;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface label {
+  color:#dfe3c6;
+  cursor:pointer;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface dd label {
+  display:inline-flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:4px;
+  min-height:27px;
+  margin:2px 13px 2px 0;
+  color:#dae2c7!important;
+  line-height:1.45!important;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface :is(input[type="file"],input[type="color"]) {
+  max-width:100%;
+  color:#d9e3c9;
+  background:transparent;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface select {
+  width:auto;
+  min-width:130px;
+  cursor:pointer;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface :is(select option,select optgroup) {
+  background:#14281c!important;
+  color:#e7e6c5!important;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface :is(.submit-buttons,.button-row,fieldset.submit-buttons) {
+  display:flex!important;
+  justify-content:center!important;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  width:100%;
+  padding:18px 15px!important;
+  margin:18px 0!important;
+  border:1px solid #8e8965!important;
+  background:linear-gradient(120deg,#2e4330,#152b1d);
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface :is(input[type="submit"],input[type="button"],input[type="reset"],button.button1,button.button2,.button1,.button2) {
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  width:auto!important;
+  min-width:150px;
+  min-height:42px;
+  padding:10px 17px!important;
+  border:2px solid #c4a878!important;
+  border-bottom:4px solid #a48852!important;
+  border-radius:2px!important;
+  color:#faebc7!important;
+  background:linear-gradient(125deg,#6b7050,#374937)!important;
+  font:900 11px/1.3 "Courier New",monospace!important;
+  text-transform:uppercase;
+  text-decoration:none;
+  cursor:pointer;
+  box-shadow:inset 0 0 0 1px #faeac82a,0 5px 12px #0007;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface :is(input[type="submit"],input[type="button"],button.button1,button.button2,.button1,.button2):hover {
+  filter:brightness(1.17);
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface :is(hr,.separator,.divider) {
+  clear:both;
+  border:0;
+  border-top:1px dashed #958567;
+  height:0;
+  margin:16px 0;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface :is(.error,.errorbox,.error-message) {
+  padding:11px 15px;
+  color:#f3d9b4!important;
+  border:1px solid #c18a61;
+  background:#38281e;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface :is(.success,.successbox,.message) {
+  border:1px solid #9fbb89;
+  background:#1b3925;
+  color:#d9e8c8;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface :is(a:not(.cw-nav-key)) {
+  color:#c5dba6;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface :is(a:not(.cw-nav-key)):hover {
+  color:#f1dfac;
+}
+/* Existing avatar/gallery UI, preference toggles, followed topics and
+   notification rows remain accessible; their natural grouping is preserved. */
+body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface :is(.avatar, .avatar-gallery, .avatar-display) img {
+  display:inline-block;
+  max-width:min(100%,240px)!important;
+  height:auto!important;
+  border:3px ridge #ac9268;
+  padding:4px;
+  background:#16291c;
+}
+body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface :is(.notification,.preferences,.friend,.foe) {
+  color:#d7e3c5;
+}
+@media(max-width:950px) {
+  body.cw-v2.cw-page-profile-edit .cw-profile-editor-hero {
+    grid-template-columns:95px minmax(0,1fr);
+    gap:14px;
+  }
+  body.cw-v2.cw-page-profile-edit .cw-profile-editor-status {grid-column:1 / -1;grid-row:2;}
+  body.cw-v2.cw-page-profile-edit :is(#tabs,.tabs,.profile-tabs,.ucp-tabs) li {
+    flex:1 1 auto;
+  }
+  body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface :is(.panel dl,fieldset dl) {
+    grid-template-columns:minmax(110px,36%) minmax(0,1fr);
+    gap:7px 12px;
+  }
+}
+@media(max-width:610px) {
+  body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface {width:calc(100% - 10px);padding:6px;}
+  body.cw-v2.cw-page-profile-edit .cw-profile-editor-hero {
+    grid-template-columns:1fr;
+    padding:20px 12px 16px;
+    text-align:center;
+  }
+  body.cw-v2.cw-page-profile-edit .cw-profile-editor-insignia {
+    min-height:75px;max-height:80px;
+    background-size:contain;
+  }
+  body.cw-v2.cw-page-profile-edit .cw-profile-editor-status {grid-column:1;grid-row:auto;}
+  body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface .panel {padding:12px!important;}
+  body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface :is(.panel dl,fieldset dl) {
+    display:block!important;
+    min-height:0;
+    padding:12px!important;
+    margin-bottom:8px!important;
+  }
+  body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface :is(.panel dl,fieldset dl) > dt {
+    display:block!important;margin-bottom:8px!important;
+  }
+  body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface :is(.panel dl,fieldset dl) > dd {
+    display:block!important;
+    margin:0!important;
+  }
+  body.cw-v2.cw-page-profile-edit :is(#tabs,.tabs,.profile-tabs,.ucp-tabs) li {flex:1 1 42%;}
+  body.cw-v2.cw-page-profile-edit :is(#tabs,.tabs,.profile-tabs,.ucp-tabs) a {
+    width:100%;
+    font-size:9px!important;
+  }
+  body.cw-v2.cw-page-profile-edit .cw-profile-edit-surface :is(input[type="text"],input[type="password"],input[type="email"],textarea,.inputbox) {
+    width:100%!important;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  body.cw-v2.cw-page-profile-edit * {scroll-behavior:auto!important;animation:none!important;transition:none!important;}
+}
