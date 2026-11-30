@@ -69,3 +69,15 @@ El proyecto toma el lenguaje técnico y visual del retrofuturismo y el Yermo Cap
 - El maestro v0.5 carga recursos solo en `/memberlist` o `/uN...` y `/profile?mode=viewprofile`.
 - **Instalación manual pendiente:** actualizar las plantillas nativas `memberlist_body` y `profile_view_body` tras respaldarlas.
 - Guía completa: `docs/install-personnel.md`. No se alteró Aeternalis.
+
+## Fase 5: correspondencia privada y editor de redacción (v0.6)
+
+- `templates/modernbb/privmsgs_body.tpl`: bandeja rediseñada con carpetas, selección, filtros temporales y acciones de Foroactivo.
+- `templates/modernbb/privmsgs_read_body.tpl`: lectura como carta de archivo, avatar, contactos, acciones permitidas y contenido nativo.
+- `css/dispatch.css` y `js/modules/dispatch.js`: diseño industrial, filtro local de mensajes y ornamentación progresiva de editor de publicaciones sin reemplazar su formulario.
+- `assets/ui/mail-terminal.svg`, `dispatch-stamp.svg`, `typewriter-bar.svg`: nuevos SVG originales.
+- Vistas previas ficticias `preview-dispatch.html`, `preview-letter.html` y `preview-compose.html`.
+- `js/master.js` v0.6 carga estos módulos en `/privmsg` y `/post`.
+- **No es necesario sustituir `posting_body` ni `posting_poll_body`.**
+- Instalación y pruebas: `docs/install-dispatch.md`.
+- Pendiente validar en foro real carpetas, borrado, cotas de permisos, editor SCEditor, adjuntos y encuestas.
