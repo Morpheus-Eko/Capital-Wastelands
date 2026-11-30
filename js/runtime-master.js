@@ -13,7 +13,7 @@
   if (!document.head || !document.createElement) return;
 
   var BASE = "https://morpheus-eko.github.io/Capital-Wastelands/";
-  var VERSION = "0.22.0";
+  var VERSION = "0.23.0";
   window.CW_VERSION = VERSION;
   var IS_INDEX = /^(?:\/|\/index(?:\.forum)?|\/forum)$/i.test(location.pathname);
   var IS_FORUM = /^\/f\d+(?:p\d+)?(?:-|\/|$)/i.test(location.pathname);
@@ -114,10 +114,11 @@
     .then(function () { return (IS_PRIVMSG || IS_POSTING) ? css("css/dispatch.css") : Promise.resolve(); })
     .then(function () { return css("css/navigation-terminal.css"); })
     .then(function () { return optionalCSS("css/settlement-hub.css"); })
-    .then(function () { return IS_INDEX ? optionalCSS("css/forum-centering.css") : Promise.resolve(); })
-    .then(function () { return IS_INDEX ? optionalCSS("css/sector-tabs.css") : Promise.resolve(); })
+
     .then(function () { return optionalCSS("css/sticky-navigation.css"); })
     .then(function () { return IS_INDEX ? optionalCSS("css/sidebar-control-hub.css") : Promise.resolve(); })
+    .then(function () { return IS_INDEX ? optionalCSS("css/sector-portals.css") : Promise.resolve(); })
+    .then(function () { return IS_FORUM ? optionalCSS("css/subforum-interior.css") : Promise.resolve(); })
     .then(function () {
       markStylesPreloaded();
       document.documentElement.classList.add("cw-assets-loaded");
@@ -133,10 +134,12 @@
     .then(function () { return js("js/modules/navigation-terminal.js"); })
     .then(function () { return optionalJS("js/modules/sticky-navigation.js"); })
     .then(function () { return optionalJS("js/modules/settlement-hub.js"); })
-    .then(function () { return IS_INDEX ? optionalJS("js/modules/sector-tabs.js") : Promise.resolve(); })
+
     .then(function () { return IS_INDEX ? optionalJS("js/modules/sidebar-control-hub.js") : Promise.resolve(); })
+    .then(function () { return IS_INDEX ? optionalJS("js/modules/sector-portals.js") : Promise.resolve(); })
     .then(function () { return IS_INDEX ? optionalJS("js/modules/activity-feed.js") : Promise.resolve(); })
     .then(function () { return IS_FORUM ? js("js/modules/viewforum.js") : Promise.resolve(); })
+    .then(function () { return IS_FORUM ? optionalJS("js/modules/subforum-interior.js") : Promise.resolve(); })
     .then(function () { return IS_TOPIC ? js("js/modules/viewtopic.js") : Promise.resolve(); })
     .then(function () { return (IS_MEMBERS || IS_PROFILE) ? js("js/modules/personnel.js") : Promise.resolve(); })
     .then(function () { return (IS_RPG || IS_PROFILE) ? optionalJS("js/modules/rpg-inventory-reader.js") : Promise.resolve(); })
