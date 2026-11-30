@@ -13,7 +13,7 @@
   if (!document.head || !document.createElement) return;
 
   var BASE = "https://morpheus-eko.github.io/Capital-Wastelands/";
-  var VERSION = "0.20.0";
+  var VERSION = "0.21.0";
   window.CW_VERSION = VERSION;
   var IS_INDEX = /^(?:\/|\/index(?:\.forum)?|\/forum)$/i.test(location.pathname);
   var IS_FORUM = /^\/f\d+(?:p\d+)?(?:-|\/|$)/i.test(location.pathname);
@@ -25,6 +25,10 @@
     /^\/rpg_sheet(?:_edit)?(?:\.php|\.forum)?$/i.test(location.pathname) ||
     (/^\/profile(?:\.forum)?$/i.test(location.pathname) &&
       /(?:^|&)page_profil=rpg(?:&|$)/i.test(location.search.slice(1)));
+  var IS_PROFILE_EDIT = /^\/profile(?:\.forum|\.php)?$/i.test(location.pathname) &&
+    (/(?:^|[?&])mode=edit_?profile(?:&|$)/i.test(location.search) ||
+      (/(?:^|[?&])page_profil=(?:preferences|signature|avatar|friendsfoes|notifications|watched|favourites|rpg|inventory)(?:&|$)/i.test(location.search) &&
+       !/(?:^|[?&])mode=viewprofile(?:&|$)/i.test(location.search)));
   var IS_PROFILE = /^\/u\d+(?:-|\/|$)/i.test(location.pathname) ||
     (location.pathname === "/profile" && /(?:^|&)mode=viewprofile(?:&|$)/i.test(location.search.slice(1)));
   var DEBUG = /(?:^|[?&])cw_debug=1(?:&|$)/.test(location.search);
@@ -106,6 +110,7 @@
     .then(function () { return IS_TOPIC ? css("css/viewtopic.css") : Promise.resolve(); })
     .then(function () { return (IS_MEMBERS || IS_PROFILE) ? css("css/personnel.css") : Promise.resolve(); })
     .then(function () { return (IS_RPG || IS_PROFILE) ? optionalCSS("css/rpg-inventory-reader.css") : Promise.resolve(); })
+    .then(function () { return IS_PROFILE_EDIT ? optionalCSS("css/profile-editor.css") : Promise.resolve(); })
     .then(function () { return (IS_PRIVMSG || IS_POSTING) ? css("css/dispatch.css") : Promise.resolve(); })
     .then(function () { return css("css/navigation-terminal.css"); })
     .then(function () { return optionalCSS("css/settlement-hub.css"); })
@@ -133,6 +138,7 @@
     .then(function () { return IS_TOPIC ? js("js/modules/viewtopic.js") : Promise.resolve(); })
     .then(function () { return (IS_MEMBERS || IS_PROFILE) ? js("js/modules/personnel.js") : Promise.resolve(); })
     .then(function () { return (IS_RPG || IS_PROFILE) ? optionalJS("js/modules/rpg-inventory-reader.js") : Promise.resolve(); })
+    .then(function () { return IS_PROFILE_EDIT ? optionalJS("js/modules/profile-editor.js") : Promise.resolve(); })
     .then(function () { return (IS_PRIVMSG || IS_POSTING) ? js("js/modules/dispatch.js") : Promise.resolve(); })
     .then(function () {
       document.dispatchEvent(new CustomEvent("cw:modules-loaded", { detail: { version: VERSION } }));
