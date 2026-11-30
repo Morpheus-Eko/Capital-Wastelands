@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capital Wastelands · Terminal de navegación v0.7</title>
+<link rel="stylesheet" href="./css/legacy-foundation.css">
+<link rel="stylesheet" href="./css/wasteland.css">
+<link rel="stylesheet" href="./css/ornaments.css">
+<link rel="stylesheet" href="./css/navigation-terminal.css">
+</head>
+<body class="cw-v2 cw-skin-ready cw-page-index">
+<header id="cw-global-header">
+  <div class="cw-home-banner cw-frame cw-screen-lines">
+    <div class="cw-home-device" aria-hidden="true"></div>
+    <div class="cw-home-copy">
+      <span class="cw-kicker">RobCo / Red civil de accesos</span>
+      <h1>Capital Wastelands</h1>
+      <p>Accede a los archivos del Yermo desde un único panel de comunicaciones.</p>
+    </div>
+    <div class="cw-radial" aria-hidden="true"></div>
+  </div>
+  <nav class="cw-global-nav cw-frame" aria-label="Navegación de ejemplo">
+    <a href="./preview.html" class="cw-nav-key"><span>Índice</span></a>
+    <a href="./preview-forum.html" class="cw-nav-key"><span>Localidades</span></a>
+    <a href="./preview-topic.html" class="cw-nav-key"><span>Expedientes</span></a>
+    <a href="./preview-members.html" class="cw-nav-key"><span>Miembros</span></a>
+    <a href="./preview-dispatch.html" class="cw-nav-key"><span>Mensajería</span></a>
+  </nav>
+  <div class="cw-signal-strip">
+    <span>● VISTA PREVIA / TERMINAL LOCAL DE NAVEGACIÓN</span>
+    <span><b>ROB-CO</b> / ARCHIVE SYSTEM v0.7</span>
+  </div>
+</header>
+
+<main class="cw-terminal-preview">
+  <section class="cw-terminal-preview-hero cw-frame">
+    <div class="cw-terminal-preview-copy">
+      <span class="cw-kicker">Acceso al archivo / Nueva interfaz global</span>
+      <h2>Una sola terminal. Todo el Yermo.</h2>
+      <p>Busca localidades, consulta accesos recientes y guarda tus destinos frecuentes sin abrir un menú diferente en cada página.</p>
+      <button class="cw-terminal-preview-open" type="button" id="cw-terminal-demo-open">ABRIR TERMINAL DE ACCESO</button>
+      <p class="cw-terminal-preview-note">El botón fijo <strong>TERMINAL</strong> estará presente en todo el foro. También podrás abrirlo con <kbd>Ctrl</kbd> + <kbd>K</kbd> o con <kbd>/</kbd> cuando no estés escribiendo.</p>
+    </div>
+    <div class="cw-terminal-preview-console" aria-hidden="true"></div>
+  </section>
+
+  <section class="cw-terminal-preview-board cw-frame" aria-label="Destinos de demostración">
+    <div class="cw-terminal-preview-board-heading">
+      <span class="cw-kicker">Registros de prueba / No son datos del foro real</span>
+      <h2>Enlaces de muestra</h2>
+      <p>Estos accesos permiten probar la terminal en GitHub Pages. En Foroactivo aparecen únicamente enlaces válidos detectados en las páginas reales.</p>
+    </div>
+    <div class="cw-terminal-preview-grid">
+      <a data-cw-preview-place="zone" href="./preview-forum.html">
+        <img src="./assets/ui/compass-dial.svg" alt="" loading="lazy"/>
+        <strong>Megaton · Vista de localidad</strong>
+        <span>Zona / Demostración</span>
+      </a>
+      <a data-cw-preview-place="topic" href="./preview-topic.html">
+        <img src="./assets/ui/document-mark.svg" alt="" loading="lazy"/>
+        <strong>Una señal desde la carretera vieja</strong>
+        <span>Expediente / Demostración</span>
+      </a>
+      <a data-cw-preview-place="zone" href="./preview-members.html">
+        <img src="./assets/ui/personnel-badge.svg" alt="" loading="lazy"/>
+        <strong>Registro de supervivientes</strong>
+        <span>Directorio / Demostración</span>
+      </a>
+      <a data-cw-preview-place="topic" href="./preview-letter.html">
+        <img src="./assets/ui/mail-terminal.svg" alt="" loading="lazy"/>
+        <strong>Transmisión personal recuperada</strong>
+        <span>Correspondencia / Demostración</span>
+      </a>
+    </div>
+  </section>
+  <p class="cw-terminal-preview-disclaimer">
+    DEMOSTRACIÓN VISUAL · NO SE HAN CREADO FOROS NI TEMAS EN FOROACTIVO. LOS FAVORITOS SOLO SE GUARDAN EN ESTE NAVEGADOR.
+  </p>
+</main>
+
+<script>
+document.addEventListener("cw:terminal-ready", function () {
+  var opener = document.getElementById("cw-terminal-demo-open");
+  var launcher = document.getElementById("cw-terminal-launcher");
+  if (opener && launcher) {
+    opener.addEventListener("click", function () { launcher.click(); });
+    launcher.click();
+  }
+});
+</script>
+<script src="./js/modules/navigation-terminal.js"></script>
+</body>
+</html>
