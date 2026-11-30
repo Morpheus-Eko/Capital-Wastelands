@@ -13,10 +13,12 @@
   if (!document.head || !document.createElement) return;
 
   var BASE = "https://morpheus-eko.github.io/Capital-Wastelands/";
-  var VERSION = "0.5.0";
+  var VERSION = "0.6.0";
   var IS_FORUM = /^\/f\d+(?:p\d+)?(?:-|\/|$)/i.test(location.pathname);
   var IS_TOPIC = /^\/t\d+(?:p\d+)?(?:-|\/|$)/i.test(location.pathname);
   var IS_MEMBERS = /^\/memberlist(?:\/|$)/i.test(location.pathname);
+  var IS_PRIVMSG = /^\/privmsg(?:\/|$)/i.test(location.pathname);
+  var IS_POSTING = /^\/post(?:\/|$)/i.test(location.pathname);
   var IS_PROFILE = /^\/u\d+(?:-|\/|$)/i.test(location.pathname) ||
     (location.pathname === "/profile" && /(?:^|&)mode=viewprofile(?:&|$)/i.test(location.search.slice(1)));
   var DEBUG = /(?:^|[?&])cw_debug=1(?:&|$)/.test(location.search);
@@ -87,6 +89,7 @@
     .then(function () { return IS_FORUM ? css("css/viewforum.css") : Promise.resolve(); })
     .then(function () { return IS_TOPIC ? css("css/viewtopic.css") : Promise.resolve(); })
     .then(function () { return (IS_MEMBERS || IS_PROFILE) ? css("css/personnel.css") : Promise.resolve(); })
+    .then(function () { return (IS_PRIVMSG || IS_POSTING) ? css("css/dispatch.css") : Promise.resolve(); })
     .then(function () {
       markStylesPreloaded();
       document.documentElement.classList.add("cw-assets-loaded");
@@ -102,6 +105,7 @@
     .then(function () { return IS_FORUM ? js("js/modules/viewforum.js") : Promise.resolve(); })
     .then(function () { return IS_TOPIC ? js("js/modules/viewtopic.js") : Promise.resolve(); })
     .then(function () { return (IS_MEMBERS || IS_PROFILE) ? js("js/modules/personnel.js") : Promise.resolve(); })
+    .then(function () { return (IS_PRIVMSG || IS_POSTING) ? js("js/modules/dispatch.js") : Promise.resolve(); })
     .then(function () {
       document.dispatchEvent(new CustomEvent("cw:modules-loaded", { detail: { version: VERSION } }));
       log("Skin cargada correctamente");
